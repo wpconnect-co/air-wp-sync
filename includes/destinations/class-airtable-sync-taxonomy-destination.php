@@ -1,0 +1,82 @@
+<?php
+
+/**
+ * Taxonomy Destination
+ */
+class Airtable_Sync_Taxonomy_Destination extends Airtable_Sync_Abstract_Destination {
+	protected $slug = 'taxonomy';
+
+	/**
+	 * Constructor
+	 */
+	public function __construct() {
+		parent::__construct();
+		add_action( 'airtable_sync_import_record_after', array( $this, 'import' ), 10, 4 );
+	}
+
+
+	protected function get_group() {
+		return array(
+			'label' => __( 'Taxonomy' ),
+			'slug'  => 'taxonomy',
+		);
+	}
+
+
+	protected function get_mapping_fields() {
+		$taxonomies       = get_taxonomies(
+			array(
+				'show_ui' => 1,
+			),
+			'objects'
+		);
+		$taxonomy_options = array();
+
+		foreach ( $taxonomies as $taxonomy ) {
+			$taxonomy_options[ $taxonomy->name ] = $taxonomy->labels->singular_name;
+		}
+
+		return $taxonomy_options;
+	}
+
+	public function import( $settings, $fields, $record, $post_id ) {
+		$mapped_fields = $this->get_my_mapping( $settings, $fields );
+		foreach ( $mapped_fields as $mapped_field ) {
+			$value = $fields[ $mapped_field['airtable'] ] ?? false;
+			if ( ! empty( $value ) ) {
+				$this->import_terms( $post_id, $value, $mapped_field['wordpress'] );
+			}
+		}
+	}
+
+	/**
+	 * Import array of values as taxonomy terms
+	 */
+	protected function import_terms( $post_id, $values, $taxonomy ) {
+		$values = is_string( $values ) ? explode( ',', $values ) : $values;
+		$terms  = array();
+		foreach ( $values as $value ) {
+			$value = wp_strip_all_tags( $value );
+			$term  = $this->get_object_term( $post_id, $value, $taxonomy );
+			if ( is_wp_error( $term ) ) {
+				Airtable_Sync_Helpers::log( sprintf( '- Cannot get term \'%s\' (taxonomy: \'%s\'), error: %s', $value, $taxonomy, $term->get_error_message() ) );
+			} else {
+				$terms[] = (int) $term['term_id'];
+			}
+		}
+		wp_set_object_terms( $post_id, $terms, $taxonomy );
+	}
+
+	/**
+	 * Set terms to object, create term if new
+	 */
+	protected function get_object_term( $object_id, $value, $taxonomy ) {
+		$term = term_exists( $value, $taxonomy );
+		if ( 0 === $term || null === $term ) {
+			$term = wp_insert_term( $value, $taxonomy );
+		}
+		return $term;
+	}
+}
+
+new Airtable_Sync_Taxonomy_Destination();

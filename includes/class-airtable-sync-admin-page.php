@@ -1,0 +1,245 @@
+<?php
+
+/**
+ * Admin Page class
+ */
+class Airtable_Sync_Admin_Page {
+	/** @var array List of available importers */
+	protected $importers = array();
+
+	/**
+	 * Constructor
+	 */
+	public function __construct( $importers ) {
+		$this->importers = $importers;
+
+		add_action( 'admin_menu', array( $this, 'add_menu' ), 100 );
+		add_filter( 'plugin_action_links_' . AIRTABLE_SYNC_BASENAME, array( $this, 'plugin_action_links' ) );
+		add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'register_styles_scripts' ) );
+		add_action( 'in_admin_header', array( $this, 'in_admin_header' ) );
+		add_action( 'edit_form_top', array( $this, 'add_header' ) );
+		add_action( 'dbx_post_sidebar', array( $this, 'add_footer' ) );
+		add_action( 'wp_ajax_airtable_sync_trigger_update', array( $this, 'trigger_update' ) );
+	}
+
+	/**
+	 * Display plugin header
+	 */
+	public function in_admin_header() {
+		$screen = get_current_screen();
+		if ( 'atsync-importer' === $screen->post_type ) {
+			include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/header.php';
+		}
+	}
+
+	/**
+	 * Output wrapper opening for alpinejs x-data
+	 */
+	public function add_header( $post ) {
+		if ( 'atsync-importer' === get_post_type() ) {
+			$json = $post->post_content ? $post->post_content : '{}';
+			// TODO escape output?
+			echo '<script>window.atSyncImporterData = ' . $json . ';</script>';
+			echo '<div x-data="airtableSyncSettingsHandler">';
+		}
+	}
+
+	/**
+	 * Output wrapper closing for alpinejs x-data
+	 */
+	public function add_footer() {
+		if ( 'atsync-importer' === get_post_type() ) {
+			echo '</div>';
+		}
+	}
+
+	/**
+	 * Add menu
+	 */
+	public function add_menu() {
+		add_menu_page(
+			__( 'Airtable Sync', 'airtable-sync' ),
+			__( 'Airtable Sync', 'airtable-sync' ),
+			apply_filters( 'airtable_sync_manage_options_capability', 'manage_options' ),
+			'edit.php?post_type=atsync-importer',
+			false,
+			'data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHZpZXdCb3g9IjAgMCA0MyAzNiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+CiAgICA8cGF0aCBkPSJNMTksMC40TDMuMSw3Yy0wLjksMC40LTAuOSwxLjYsMCwyTDE5LDE1LjNjMS40LDAuNiwzLDAuNiw0LjMsMEwzOS4zLDljMC45LTAuNCwwLjktMS42LDAtMkwyMy41LDAuNCBDMjItMC4xLDIwLjQtMC4xLDE5LDAuNCAiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgogICAgPHBhdGggZD0iTTIyLjYsMTguN3YxNS43YzAsMC43LDAuOCwxLjMsMS41LDFsMTcuNy02LjkgYzAuNC0wLjIsMC43LTAuNiwwLjctMVYxMS44YzAtMC43LTAuOC0xLjMtMS41LTFsLTE3LjcsNi45QzIyLjksMTcuOSwyMi42LDE4LjMsMjIuNiwxOC43IiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KICAgIDxwYXRoIGQ9Ik0xOC41LDE5LjVsLTUuMywyLjVsLTAuNSwwLjNMMS42LDI3LjYgQzAuOSwyOCwwLDI3LjUsMCwyNi43VjExLjljMC0wLjMsMC4xLTAuNSwwLjMtMC43QzAuNCwxMS4xLDAuNSwxMSwwLjYsMTFjMC4zLTAuMiwwLjYtMC4yLDEtMC4xbDE2LjgsNi43IEMxOS4zLDE3LjksMTkuMywxOS4xLDE4LjUsMTkuNSIgZmlsbD0iY3VycmVudENvbG9yIi8+Cjwvc3ZnPg=='
+		);
+	}
+
+	/**
+	 * Show action links on the plugin screen
+	 */
+	public function plugin_action_links( $links ) {
+		return array(
+			'settings' => '<a href="' . admin_url( 'edit.php?post_type=atsync-importer' ) . '">' . esc_html__( 'Settings', 'airtable-sync' ) . '</a>',
+		);
+	}
+
+	/**
+	 * Add metaboxes for importer post type
+	 */
+	public function add_meta_boxes() {
+		// Settings
+		add_meta_box(
+			'airtable-sync-global-settings',
+			__( 'Global Settings', 'airtable-sync' ),
+			array( $this, 'display_global_settings_metabox' ),
+			'atsync-importer',
+			'normal',
+			'high'
+		);
+		// Mapping
+		add_meta_box(
+			'airtable-sync-mapping',
+			__( 'Field Mapping', 'airtable-sync' ),
+			array( $this, 'display_mapping_metabox' ),
+			'atsync-importer',
+			'normal',
+			'high'
+		);
+		// Post Settings
+		add_meta_box(
+			'airtable-sync-post-settings',
+			__( 'Import As...', 'airtable-sync' ),
+			array( $this, 'display_post_settings_metabox' ),
+			'atsync-importer',
+			'normal',
+			'high'
+		);
+
+			// Import Infos
+			add_meta_box(
+				'airtable-sync-infos',
+				__( 'Actions', 'airtable-sync' ),
+				array( $this, 'display_side_metabox' ),
+				'atsync-importer',
+				'side'
+			);
+	}
+
+	/**
+	 * Output global settings metabox HTML
+	 */
+	public function display_global_settings_metabox( $post ) {
+		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-global-settings.php';
+	}
+
+	/**
+	 * Output mapping metabox HTML
+	 */
+	public function display_mapping_metabox( $post ) {
+		$wp_fields = apply_filters( 'airtable_sync_wp_fields', array() );
+		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-mapping.php';
+	}
+
+	/**
+	 * Output post settings metabox HTML
+	 */
+	public function display_post_settings_metabox( $post ) {
+		$post_types = get_post_types(
+			array(
+				'show_ui' => 1,
+			),
+			'objects'
+		);
+
+		$post_statuses = get_post_stati(
+			null,
+			'objects'
+		);
+
+		$post_authors = get_users();
+
+		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-post-settings.php';
+	}
+
+	/**
+	 * Output side metabox HTML
+	 */
+	public function display_side_metabox( $post ) {
+		$status       = get_post_meta( $post->ID, 'status', true );
+		$last_updated = get_post_meta( $post->ID, 'last_updated', true );
+		$last_error   = get_post_meta( $post->ID, 'last_error', true );
+
+		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-side.php';
+	}
+
+	/**
+	 * Register admin styles and scripts
+	 */
+	public function register_styles_scripts() {
+		wp_enqueue_style( 'airtable-sync-admin', plugins_url( 'assets/css/admin-page.css', __DIR__ ), false, AIRTABLE_SYNC_VERSION );
+		wp_enqueue_script( 'airtable-sync-alpine', 'https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js', false, AIRTABLE_SYNC_VERSION, false );
+		wp_enqueue_script( 'airtable-sync-admin', plugins_url( 'assets/js/admin-page.js', __DIR__ ), array( 'airtable-sync-alpine' ), AIRTABLE_SYNC_VERSION, false );
+	}
+
+	/**
+	 * Manual sync AJAX function
+	 */
+	public function trigger_update() {
+		// AJAX check
+		if ( ( empty( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && strtolower( $_SERVER['HTTP_X_REQUESTED_WITH'] ) === 'xmlhttprequest' ) ) {
+			wp_die();
+		}
+		// Nonce check
+		check_ajax_referer( 'airtable-sync-trigger-update', 'nonce' );
+
+		$importer_id = (int) $_POST['importer'] ?? 0;
+		$nonce       = wp_create_nonce( 'airtable-sync-trigger-update' );
+
+		try {
+			$importer = $this->get_importer_by_id( $importer_id );
+			if ( ! $importer ) {
+				throw new Exception( 'No importer found.' );
+			}
+
+			$result = $importer->run();
+			if ( is_wp_error( $result ) ) {
+				throw new Exception( $result->get_error_message() );
+			}
+			$status       = get_post_meta( $importer->get_id(), 'status', true );
+			$last_updated = get_post_meta( $importer->get_id(), 'last_updated', true );
+			wp_send_json_success(
+				array(
+					'nonce'     => $nonce,
+					'infosHtml' => $this->get_stats_html( $status, $last_updated ),
+					'feedback'  => __( 'Finished!', 'airtable-sync' ),
+				)
+			);
+		} catch ( Exception $e ) {
+			$status       = get_post_meta( $importer->get_id(), 'status', true );
+			$last_updated = get_post_meta( $importer->get_id(), 'last_updated', true );
+			wp_send_json_error(
+				array(
+					'nonce'     => $nonce,
+					'infosHtml' => $this->get_stats_html( $status, $last_updated, $e->getMessage() ),
+					'feedback'  => __( 'Finished with errors.', 'airtable-sync' ),
+				)
+			);
+		}
+	}
+
+	/**
+	 * Get importer instance from id
+	 */
+	protected function get_importer_by_id( $id ) {
+		return array_reduce(
+			$this->importers,
+			function( $result, $importer ) use ( $id ) {
+				return $importer->get_id() === $id ? $importer : $result;
+			},
+			false
+		);
+	}
+
+	/**
+	 * Get importer statistics html
+	 */
+	protected function get_stats_html( $status, $last_updated, $last_error = null ) {
+		ob_start();
+		include AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-side/infos.php';
+		return ob_get_clean();
+	}
+}

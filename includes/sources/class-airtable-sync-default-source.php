@@ -1,0 +1,52 @@
+<?php
+
+/**
+ * Default Source
+ */
+class Airtable_Sync_Default_Source {
+	/** @var Parsedown parsedown */
+	protected $parsedown;
+
+	/**
+	 * Constructor
+	 */
+	public function __construct() {
+		$this->parsedown = new Parsedown();
+
+		add_filter( 'airtable_sync_import_record_fields', array( $this, 'convert_fields' ), 10 );
+	}
+
+	public function convert_fields( $fields ) {
+		foreach ( $fields as &$field ) {
+			if ( is_string( $field ) ) {
+				// TODO: convert markdown if needed
+				//	$field = $this->convert_markdown( $field );
+			}
+		}
+		return $fields;
+	}
+
+	/**
+	 * Convert Markdown to HTML
+	 */
+	protected function convert_markdown( $text ) {
+		// Fix double backslash esacaping
+		$text = str_replace( '\_', '_', $text );
+		$html = $this->parsedown->text( $text );
+
+		if ( $html ) {
+			// Add target blank to all links
+			$html = mb_convert_encoding( $html, 'HTML-ENTITIES', 'UTF-8' );
+			$dom  = new DOMDocument();
+			$dom->loadHTML( $html, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+
+			foreach ( $dom->getElementsByTagName( 'a' ) as $link ) {
+				$link->setAttribute( 'target', '_blank' );
+			}
+			$html = $dom->saveHTML();
+		}
+		return $html;
+	}
+}
+
+new Airtable_Sync_Default_Source();

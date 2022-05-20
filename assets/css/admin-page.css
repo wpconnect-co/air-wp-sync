@@ -1,0 +1,214 @@
+.airtable-sync-admin-header {
+  background-color: white;
+  margin-left: -20px;
+  padding: 30px 20px;
+  background: #fff;
+  border-bottom: 1px solid #ccd0d4;
+}
+
+.post-type-atsync-importer .tablenav.top,
+.post-type-atsync-importer #minor-publishing-actions,
+.post-type-atsync-importer #misc-publishing-actions #visibility,
+.post-type-atsync-importer #misc-publishing-actions .edit-timestamp { display: none; }
+
+
+body {
+	font-family: -apple-system,".SFNSText-Regular","Helvetica Neue","Roboto","Segoe UI",sans-serif;
+}
+
+.airtable-sync-toggle {
+	cursor: pointer;
+	display: inline-block;
+}
+
+.airtable-sync-toggle-switch {
+	display: inline-block;
+	background: #ccc;
+	border-radius: 5px;
+	width: 84px;
+	height: 32px;
+	position: relative;
+	vertical-align: middle;
+	transition: background-color 0.25s;
+}
+
+.airtable-sync-toggle-switch:before {
+  content: "";
+  display: block;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.25);
+  width: 42px;
+  height: 24px;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  transition: left 0.25s;
+}
+.airtable-sync-toggle-checkbox:checked + .airtable-sync-toggle-switch {
+  background: #2271b1;
+}
+.airtable-sync-toggle-checkbox:checked + .airtable-sync-toggle-switch:before {
+  left: 38px;
+}
+.airtable-sync-toggle-checkbox {
+	position: absolute;
+	visibility: hidden;
+}
+
+.airtable-sync-admin-header h2 {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.airtable-sync-admin-header-logo {
+  width: 34px;
+  height: auto;
+  margin-right: 12px;
+}
+
+.airtable-sync-admin-header-wpco {
+  display: block;
+  margin-left: auto;
+}
+.airtable-sync-admin-header-wpco img {
+  width: auto;
+  height: 20px;
+}
+
+#airtable-sync-settings .inside { 
+  margin-top: 0;
+  padding: 0;
+}
+
+#airtable-sync-settings .form-table { margin-top: 0; }
+
+#airtable-sync-settings .form-table th {
+  background: #F9F9F9;
+  padding-left: 12px;
+}
+
+
+#airtable-sync-settings .form-table th,
+#airtable-sync-settings .form-table td {
+  border-color: #eeeeee;
+  border-width: 1px 0 0 1px;
+  border-style: solid;
+}
+
+#airtable-sync-settings p.description { font-weight: normal; }
+
+/* #airtable-sync-mapping .postbox-header { display: none; } */
+#airtable-sync-mapping .inside { 
+  margin-top: 0;
+  padding: 0;
+}
+
+#airtable-sync-mapping .form-table { margin-top: 0; }
+
+#airtable-sync-mapping .form-table thead th {
+  background: #F9F9F9;
+  padding: 12px;
+}
+
+#airtable-sync-mapping .form-table tbody th,
+#airtable-sync-mapping .form-table tbody td {
+  border-top: 1px solid #eeeeee;
+  vertical-align: top;
+}
+
+#airtable-sync-mapping .form-table thead th:last-child,
+#airtable-sync-mapping .form-table tbody td:last-child {
+  width: 40px;
+  text-align: center;
+}
+
+#airtable-sync-mapping .form-table tfoot td {
+  text-align: right;
+  background: #F9F9F9;
+  border-top: 1px solid #eeeeee;
+}
+
+.airtable-sync-field {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.airtable-sync-field label { margin-bottom: 5px; }
+
+.btn-remove {
+  background: transparent;
+  border: 1px solid #d9d9d9;
+  border-radius: 5rem;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.btn-remove:hover {
+  color: white;
+  border-color: transparent;
+  background-color: #d63638;
+}
+
+.btn-remove-close-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -2px;
+}
+
+
+#airtable-sync-import {
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+}
+
+#airtable-sync-import-button {
+  display: flex;
+  align-items: center;
+}
+
+#airtable-sync-import-feedback {
+  margin-left: 10px;
+}
+
+
+@keyframes at-sync-import-spin {
+  from {
+    transform:rotate(0deg);
+  }
+  to {
+    transform:rotate(360deg);
+  }
+}
+
+#airtable-sync-import-button.loading .dashicons {
+  animation-name: at-sync-import-spin;
+  animation-duration: 700ms;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear; 
+}
+
+#airtable-sync-import-button .label {
+  margin-left: 5px;
+}
+
+#airtable-sync-import-stats .dashicons-yes-alt {
+  color: #46b450;
+}
+
+#airtable-sync-import-stats .dashicons-dismiss,
+#airtable-sync-import-stats .airtable-sync-last-error {
+  color: #d63638;
+}
+
+@media screen and (max-width: 600px) {
+  .airtable-sync-admin-header {
+    padding-top: 76px;
+    margin-bottom: -46px;
+  }
+}
