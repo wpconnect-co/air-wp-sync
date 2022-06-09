@@ -22,7 +22,7 @@ if ( ! defined( 'WPINC' ) ) {
         <th scope="row">
             <label for="api_key"><?php _e( 'API Key', 'airtable-sync' ); ?></label>
         </th>
-        <td>
+        <td class="form-required">
             <input class="regular-text ltr" name="api_key" type="text" x-model="config.api_key" />
         </td>
     </tr>
@@ -30,7 +30,7 @@ if ( ! defined( 'WPINC' ) ) {
         <th scope="row">
             <label for="app_id"><?php _e( 'App ID', 'airtable-sync' ); ?></label>
         </th>
-        <td>
+        <td class="form-required">
             <input class="regular-text ltr" name="app_id" type="text" x-model="config.app_id" />
         </td>
     </tr>
@@ -38,7 +38,7 @@ if ( ! defined( 'WPINC' ) ) {
         <th scope="row">
             <label for="table"><?php _e( 'Table', 'airtable-sync' ); ?></label>
         </th>
-        <td>
+        <td class="form-required">
             <input class="regular-text ltr" name="table" type="text" x-model="config.table" />
         </td>
     </tr>

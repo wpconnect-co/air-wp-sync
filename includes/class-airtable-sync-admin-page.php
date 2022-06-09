@@ -41,7 +41,8 @@ class Airtable_Sync_Admin_Page {
 			$json = $post->post_content ? $post->post_content : '{}';
 			// TODO escape output?
 			echo '<script>window.atSyncImporterData = ' . $json . ';</script>';
-			echo '<div x-data="airtableSyncSettingsHandler">';
+			echo '<div id="atsync-alpine-container" x-data="airtableSyncSettingsHandler">';
+			echo '<div id="atsync-validation-notice" class="notice notice-error" style="display:none"><p><strong>' . __('Error:', 'at-sync') . '</strong> ' . __('Some required fields are missing.', 'at-sync') . '</p></div>';
 		}
 	}
 

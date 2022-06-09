@@ -50,8 +50,8 @@ class Airtable_Sync_Meta_Destination extends Airtable_Sync_Abstract_Destination 
 
 	public function add_mapping_template() {
 		?>
-		<template x-if="field.WordPress === 'meta::custom_field'">
-				<div class="airtable-sync-field">
+		<template x-if="field.wordpress === 'meta::custom_field'">
+				<div class="airtable-sync-field form-required">
 						<label for="customfield[]"><?php esc_html_e( 'Custom Field', 'airtable-sync' ); ?></label>
 						<input x-model="field.options.name" type="text" name="customfield[]" class="regular-text ltr">
 				</div>

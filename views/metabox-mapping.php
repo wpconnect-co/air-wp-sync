@@ -24,7 +24,7 @@ if ( ! defined( 'WPINC' ) ) {
         </template>
         <template x-for="(field, index) in config.mapping" :key="index">
             <tr>
-                <td>
+                <td class="form-required">
                     <input x-model="field.airtable" type="text" name="airtable[]" class="regular-text ltr">
                 </td>
                 <td>

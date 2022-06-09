@@ -4,6 +4,10 @@ function airtableSyncSettingsHandler() {
         config.mapping = [];
     }
 
+    if (!config.hasOwnProperty('active')) {
+        config.active = true;
+    }
+
     for (var i=0;i<config.mapping.length;i++) {
         if (!config.mapping[i].hasOwnProperty('options')) {
             config.mapping[i].options = {};
@@ -54,6 +58,38 @@ function airtableSyncSettingsHandler() {
               }).fail(function() {
                 $button.removeClass('loading').removeAttr('disabled');
               });
+        });
+    }
+  
+    $(init);
+})(jQuery);
+
+(function($) {
+    function init() {
+        $('#titlewrap').addClass('form-required');
+
+        var $notice = $('#atsync-validation-notice');
+
+        $('#atsync-alpine-container').on('input', '.form-required', function() {
+            $(this).parents('.form-required').removeClass('form-invalid');
+        });
+
+        $('#publish').on('click', function(e) {
+            var formValid = true;
+            $notice.hide();
+            var $fields = $('#atsync-alpine-container .form-required').find('input, select');
+            $fields.parents('.form-required').removeClass('form-invalid');
+            $fields.each(function() {
+                var inputvalid = $(this).val().trim() !== '';
+                if (!inputvalid) {
+                    formValid = false;
+                    $notice.show();
+                    $(this).parents('.form-required').addClass('form-invalid');
+                }
+            });
+            if (!formValid) {
+                e.preventDefault();
+            }
         });
     }
   
