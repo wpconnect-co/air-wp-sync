@@ -25,7 +25,7 @@ if ( ! defined( 'WPINC' ) ) {
         </th>
         <td>
             <select class="regular-text ltr" name="at-sync::post_status" type="text" x-model="config.post_status" x-init="config.post_status = config.post_status || $el.value;">
-                <?php foreach ( $post_statuses as $post_status ) : ?>
+                <?php foreach ( $post_stati as $post_status ) : ?>
                     <option value="<?php echo esc_attr($post_status->name); ?>"><?php echo esc_html($post_status->label); ?></option>
                 <?php endforeach; ?>
             </select>

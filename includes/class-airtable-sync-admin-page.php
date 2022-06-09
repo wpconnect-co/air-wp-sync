@@ -84,17 +84,8 @@ class Airtable_Sync_Admin_Page {
 		// Settings
 		add_meta_box(
 			'airtable-sync-global-settings',
-			__( 'Global Settings', 'airtable-sync' ),
+			__( 'Global Airtable Settings', 'airtable-sync' ),
 			array( $this, 'display_global_settings_metabox' ),
-			'atsync-importer',
-			'normal',
-			'high'
-		);
-		// Mapping
-		add_meta_box(
-			'airtable-sync-mapping',
-			__( 'Field Mapping', 'airtable-sync' ),
-			array( $this, 'display_mapping_metabox' ),
 			'atsync-importer',
 			'normal',
 			'high'
@@ -108,15 +99,23 @@ class Airtable_Sync_Admin_Page {
 			'normal',
 			'high'
 		);
-
-			// Import Infos
-			add_meta_box(
-				'airtable-sync-infos',
-				__( 'Actions', 'airtable-sync' ),
-				array( $this, 'display_side_metabox' ),
-				'atsync-importer',
-				'side'
-			);
+		// Mapping
+		add_meta_box(
+			'airtable-sync-mapping',
+			__( 'Field Mapping', 'airtable-sync' ),
+			array( $this, 'display_mapping_metabox' ),
+			'atsync-importer',
+			'normal',
+			'high'
+		);
+		// Import Infos
+		add_meta_box(
+			'airtable-sync-infos',
+			__( 'Actions', 'airtable-sync' ),
+			array( $this, 'display_side_metabox' ),
+			'atsync-importer',
+			'side'
+		);
 	}
 
 	/**
@@ -138,20 +137,9 @@ class Airtable_Sync_Admin_Page {
 	 * Output post settings metabox HTML
 	 */
 	public function display_post_settings_metabox( $post ) {
-		$post_types = get_post_types(
-			array(
-				'show_ui' => 1,
-			),
-			'objects'
-		);
-
-		$post_statuses = get_post_stati(
-			null,
-			'objects'
-		);
-
-		$post_authors = get_users();
-
+		$post_types = $this->get_post_types();
+		$post_stati = $this->get_post_stati();
+		$post_authors = $this->get_post_authors();
 		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-post-settings.php';
 	}
 
@@ -241,5 +229,35 @@ class Airtable_Sync_Admin_Page {
 		ob_start();
 		include AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-side/infos.php';
 		return ob_get_clean();
+	}
+
+	/**
+	 * Get available post types
+	 */
+	protected function get_post_types() {
+		$excluded = array('attachment');
+		$post_types = get_post_types(
+			array(
+				'public' => true,
+			),
+			'objects'
+		);
+		$post_types = array_filter($post_types, function($post_type) use ($excluded) {
+			return !in_array($post_type->name, $excluded, true);
+		});
+		return apply_filters('at-sync/get_post_types', $post_types);
+	}
+
+	protected function get_post_stati() {
+		$post_stati = get_post_stati(
+			array('internal' => false),
+			'objects'
+		);
+		return apply_filters('at-sync/get_post_stati', $post_stati);
+	}
+
+	protected function get_post_authors() {
+		$authors = get_users( array('role__in' => array('administrator', 'editor', 'author', 'contributor')));
+		return apply_filters('at-sync/get_post_authors', $authors);
 	}
 }
