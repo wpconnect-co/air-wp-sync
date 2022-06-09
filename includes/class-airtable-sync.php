@@ -4,6 +4,8 @@
  * Plugin Main class
  */
 class Airtable_Sync {
+	protected $importers = array();
+
 	/**
 	 * Constructor
 	 */
@@ -78,6 +80,10 @@ class Airtable_Sync {
 		);
 
 		foreach ( $importer_posts as $importer_post ) {
+			$raw_settings = json_decode( $importer_post->post_content, true );
+			if ( empty( $raw_settings['active'] ) ) {
+				continue;
+			}
 			try {
 				$importer          = new Airtable_Sync_Importer( $importer_post );
 				$this->importers[] = $importer;

@@ -1,4 +1,4 @@
-<h4><?php _e('Last Update Status', 'airtable-sync'); ?></h4>
+<h4><?php _e('Last Synced Status', 'airtable-sync'); ?></h4>
 
 <p class="<?php echo !empty($status) ? ($status === 'success' ? 'dashicons-before dashicons-yes-alt' : 'dashicons-before dashicons-dismiss') : ''; ?>">
     <?php if ( $status === 'success' ) : ?>
@@ -14,7 +14,7 @@
     <p class="airtable-sync-last-error"><?php echo esc_html( $last_error ); ?></p>
 <?php endif; ?>
 
-<h4><?php _e('Last Updated On', 'airtable-sync'); ?></h4>
+<h4><?php _e('Last Synced On', 'airtable-sync'); ?></h4>
 
 <p>
     <?php if ($last_updated) : ?>
@@ -24,5 +24,5 @@
     <?php endif; ?>
 </p>
 
-<h4>Scheduled Next Update</h4>
+<h4>Scheduled Next Sync</h4>
 <p>--</p>

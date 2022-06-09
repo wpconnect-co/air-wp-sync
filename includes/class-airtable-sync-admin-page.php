@@ -42,7 +42,7 @@ class Airtable_Sync_Admin_Page {
 			// TODO escape output?
 			echo '<script>window.atSyncImporterData = ' . $json . ';</script>';
 			echo '<div id="atsync-alpine-container" x-data="airtableSyncSettingsHandler">';
-			echo '<div id="atsync-validation-notice" class="notice notice-error" style="display:none"><p><strong>' . __('Error:', 'at-sync') . '</strong> ' . __('Some required fields are missing.', 'at-sync') . '</p></div>';
+			echo '<div id="atsync-validation-notice" class="notice notice-error" style="display:none"><p><strong>' . __( 'Error:', 'at-sync' ) . '</strong> ' . __( 'Some required fields are missing.', 'at-sync' ) . '</p></div>';
 		}
 	}
 
@@ -138,8 +138,8 @@ class Airtable_Sync_Admin_Page {
 	 * Output post settings metabox HTML
 	 */
 	public function display_post_settings_metabox( $post ) {
-		$post_types = $this->get_post_types();
-		$post_stati = $this->get_post_stati();
+		$post_types   = $this->get_post_types();
+		$post_stati   = $this->get_post_stati();
 		$post_authors = $this->get_post_authors();
 		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-post-settings.php';
 	}
@@ -148,9 +148,11 @@ class Airtable_Sync_Admin_Page {
 	 * Output side metabox HTML
 	 */
 	public function display_side_metabox( $post ) {
-		$status       = get_post_meta( $post->ID, 'status', true );
-		$last_updated = get_post_meta( $post->ID, 'last_updated', true );
-		$last_error   = get_post_meta( $post->ID, 'last_error', true );
+		$status                = get_post_meta( $post->ID, 'status', true );
+		$last_updated          = get_post_meta( $post->ID, 'last_updated', true );
+		$last_error            = get_post_meta( $post->ID, 'last_error', true );
+		$raw_settings          = json_decode( $post->post_content, true );
+		$import_button_enabled = get_post_status( $post->ID ) === 'publish' && ! empty( $raw_settings['active'] );
 
 		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-side.php';
 	}
@@ -236,29 +238,32 @@ class Airtable_Sync_Admin_Page {
 	 * Get available post types
 	 */
 	protected function get_post_types() {
-		$excluded = array('attachment');
+		$excluded   = array( 'attachment' );
 		$post_types = get_post_types(
 			array(
 				'public' => true,
 			),
 			'objects'
 		);
-		$post_types = array_filter($post_types, function($post_type) use ($excluded) {
-			return !in_array($post_type->name, $excluded, true);
-		});
-		return apply_filters('at-sync/get_post_types', $post_types);
+		$post_types = array_filter(
+			$post_types,
+			function( $post_type ) use ( $excluded ) {
+				return ! in_array( $post_type->name, $excluded, true );
+			}
+		);
+		return apply_filters( 'at-sync/get_post_types', $post_types );
 	}
 
 	protected function get_post_stati() {
 		$post_stati = get_post_stati(
-			array('internal' => false),
+			array( 'internal' => false ),
 			'objects'
 		);
-		return apply_filters('at-sync/get_post_stati', $post_stati);
+		return apply_filters( 'at-sync/get_post_stati', $post_stati );
 	}
 
 	protected function get_post_authors() {
-		$authors = get_users( array('role__in' => array('administrator', 'editor', 'author', 'contributor')));
-		return apply_filters('at-sync/get_post_authors', $authors);
+		$authors = get_users( array( 'role__in' => array( 'administrator', 'editor', 'author', 'contributor' ) ) );
+		return apply_filters( 'at-sync/get_post_authors', $authors );
 	}
 }
