@@ -9,8 +9,8 @@ if ( ! defined( 'WPINC' ) ) {
 <table class="form-table">
     <thead>
         <tr>
-            <th><?php _e('Airtable Field', 'airtable-sync'); ?></th>
-            <th><?php _e('Import As', 'airtable-sync'); ?></th>
+            <th><?php _e( 'Airtable Field', 'airtable-sync' ); ?></th>
+            <th><?php _e( 'Import As', 'airtable-sync' ); ?></th>
             <th></th>
         </tr>
     </thead>
@@ -43,12 +43,12 @@ if ( ! defined( 'WPINC' ) ) {
                 <td>
                     <button type="button" class="btn btn-remove" @click="removeField(index)">
                         <span class="btn-remove-close-icon" aria-hidden="true">&times;</span>
-                        <span class="screen-reader-text"><?php _e('Remove', 'airtable-sync'); ?></span>
+                        <span class="screen-reader-text"><?php _e( 'Remove', 'airtable-sync' ); ?></span>
                     </button>
                 </td>
             </tr>
             <tr class="options">
-                <?php do_action('airtable_sync_metabox_mapping_after'); ?>
+                <?php do_action( 'airtable_sync_metabox_mapping_after' ); ?>
             </tr>
         </template>
     </tbody>
@@ -56,7 +56,7 @@ if ( ! defined( 'WPINC' ) ) {
         <tr>
             <td colspan="3">
                 <button type="button" class="button button-primary button-large" @click="addNewField()">
-                    <span><?php _e('+ Add Field', 'airtable-sync'); ?></span>
+                    <span><?php _e( '+ Add Field', 'airtable-sync' ); ?></span>
                 </button>
             </td>
         </tr>
