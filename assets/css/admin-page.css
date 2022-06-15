@@ -45,12 +45,15 @@ body {
   left: 4px;
   transition: left 0.25s;
 }
+
 .airtable-sync-toggle-checkbox:checked + .airtable-sync-toggle-switch {
   background: #2271b1;
 }
+
 .airtable-sync-toggle-checkbox:checked + .airtable-sync-toggle-switch:before {
   left: 38px;
 }
+
 .airtable-sync-toggle-checkbox {
 	position: absolute;
 	visibility: hidden;
@@ -99,7 +102,12 @@ body {
 
 #airtable-sync-settings p.description { font-weight: normal; }
 
-/* #airtable-sync-mapping .postbox-header { display: none; } */
+#airtable-sync-mapping .postbox-header,
+.post-type-atsync-importer .postbox .handle-order-higher,
+.post-type-atsync-importer .postbox .handle-order-lower {
+  display: none;
+}
+
 #airtable-sync-mapping .inside { 
   margin-top: 0;
   padding: 0;
