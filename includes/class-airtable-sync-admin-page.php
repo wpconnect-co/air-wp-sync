@@ -38,7 +38,7 @@ class Airtable_Sync_Admin_Page {
 	 */
 	public function add_header( $post ) {
 		if ( 'atsync-importer' === get_post_type() ) {
-			$json = $post->post_content ? $post->post_content : '{}';
+			$json = json_encode( Airtable_Sync_Helpers::get_import_settings( $post ) );
 			// TODO escape output?
 			echo '<script>window.atSyncImporterData = ' . $json . ';</script>';
 			echo '<div id="atsync-alpine-container" x-data="airtableSyncSettingsHandler">';
@@ -151,7 +151,7 @@ class Airtable_Sync_Admin_Page {
 		$status                = get_post_meta( $post->ID, 'status', true );
 		$last_updated          = get_post_meta( $post->ID, 'last_updated', true );
 		$last_error            = get_post_meta( $post->ID, 'last_error', true );
-		$raw_settings          = json_decode( $post->post_content, true );
+		$raw_settings          = Airtable_Sync_Helpers::get_import_settings( $post );
 		$import_button_enabled = get_post_status( $post->ID ) === 'publish' && ! empty( $raw_settings['active'] );
 
 		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-side.php';

@@ -28,7 +28,7 @@ class Airtable_Sync_Importer {
 			'title' => $post->post_title,
 		);
 
-		$raw_settings = json_decode( $post->post_content, true );
+		$raw_settings = Airtable_Sync_Helpers::get_import_settings( $post );
 
 		if ( is_null( $raw_settings ) ) {
 			throw new Exception( 'Cannot decode importer settings' );

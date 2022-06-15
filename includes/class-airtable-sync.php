@@ -80,7 +80,7 @@ class Airtable_Sync {
 		);
 
 		foreach ( $importer_posts as $importer_post ) {
-			$raw_settings = json_decode( $importer_post->post_content, true );
+			$raw_settings = Airtable_Sync_Helpers::get_import_settings( $importer_post );
 			if ( empty( $raw_settings['active'] ) ) {
 				continue;
 			}
