@@ -21,6 +21,8 @@ class Airtable_Sync_Admin_Page {
 		add_action( 'edit_form_top', array( $this, 'add_header' ) );
 		add_action( 'dbx_post_sidebar', array( $this, 'add_footer' ) );
 		add_action( 'wp_ajax_airtable_sync_trigger_update', array( $this, 'trigger_update' ) );
+		add_filter( 'manage_atsync-importer_posts_columns', array( $this, 'admin_table_columns' ), 10, 1 );
+		add_action( 'manage_atsync-importer_posts_custom_column', array( $this, 'admin_table_columns_html' ), 10, 2 );
 	}
 
 	/**
@@ -76,6 +78,70 @@ class Airtable_Sync_Admin_Page {
 		return array(
 			'settings' => '<a href="' . admin_url( 'edit.php?post_type=atsync-importer' ) . '">' . esc_html__( 'Settings', 'airtable-sync' ) . '</a>',
 		);
+	}
+
+	/**
+	 * Customizes the admin table columns.
+	 */
+	public function admin_table_columns( $_columns ) {
+		$columns = array(
+			'cb'           => $_columns['cb'],
+			'title'        => $_columns['title'],
+			'status'       => __( 'Status', 'airtable-sync' ),
+			'post-type'    => __( 'Post Type', 'airtable-sync' ),
+			'autosync'     => __( 'Auto Sync', 'airtable-sync' ),
+			'last-updated' => __( 'Last Updated', 'airtable-sync' ),
+
+		);
+		return $columns;
+	}
+
+	/**
+	 * Renders the admin table column HTML
+	 *
+	 * @param   string $column_name The name of the column to display.
+	 * @param   int    $post_id The current post ID.
+	 * @return  void
+	 */
+	public function admin_table_columns_html( $column_name, $post_id ) {
+		$settings = Airtable_Sync_Helpers::get_import_settings( get_post( $post_id ) );
+		switch ( $column_name ) {
+			case 'post-type':
+				$post_type        = $settings['post_type'] ?? '';
+				$post_type_object = get_post_type_object( $post_type );
+				if ( $post_type_object ) {
+					echo '<span class="dashicons ' . esc_attr( $post_type_object->menu_icon ) . '"></span> ';
+					echo esc_html( $post_type_object->labels->name );
+				}
+				break;
+			case 'status':
+				$status = $settings['active'] ?? '';
+				echo '<span class="pill-status pill-' . esc_attr( $status ? 'active' : 'inactive' ) . '">' .
+						esc_html( $status ? __( 'Active', 'airtables-sync' ) : __( 'Inactive', 'airtables-sync' ) ) .
+						'</span>';
+				break;
+			case 'autosync':
+				$autosync = $settings['scheduled_sync']['enabled'] ?? false;
+				if ( $autosync ) {
+					echo __( 'Enabled', 'airtables-sync' );
+					$recurrence = $settings['scheduled_sync']['recurrence'] ?? false;
+					if ( $recurrence ) {
+						$schedules = wp_get_schedules();
+						foreach ( $schedules as $slug => $schedule ) {
+							if ( $slug === $recurrence ) {
+								echo esc_html( ' (' . $schedule['display'] . ')' );
+							}
+						}
+					}
+				} else {
+					echo __( 'Disabled', 'airtables-sync' );
+				}
+				break;
+			case 'last-updated':
+				$last_updated = get_post_meta( $post_id, 'last_updated', true );
+				echo esc_html( $last_updated ? Airtable_Sync_Helpers::get_formatted_date_time( $last_updated ) : '--' );
+				break;
+		}
 	}
 
 	/**

@@ -9,11 +9,27 @@
 .post-type-atsync-importer .tablenav.top,
 .post-type-atsync-importer #minor-publishing-actions,
 .post-type-atsync-importer #misc-publishing-actions #visibility,
-.post-type-atsync-importer #misc-publishing-actions .edit-timestamp { display: none; }
+.post-type-atsync-importer #misc-publishing-actions .edit-timestamp,
+.post-type-atsync-importer .postbox .handle-order-higher,
+.post-type-atsync-importer .postbox .handle-order-lower,
+#airtable-sync-mapping .postbox-header {
+  display: none;
+}
 
+.wp-list-table .type-atsync-importer .row-actions .inline { display: none; }
 
-body {
-	font-family: -apple-system,".SFNSText-Regular","Helvetica Neue","Roboto","Segoe UI",sans-serif;
+.wp-list-table .type-atsync-importer .pill-status {
+  display: inline-block;
+  padding: 0.15rem 0.75rem;
+  border-radius: 0.75rem;
+  background: #ecedf8;
+  border: 1px solid #d5d7e9;
+}
+
+.wp-list-table .type-atsync-importer .pill-status.pill-active {
+  background: #e1f6ed;
+  border-color: rgba(87, 192, 145, 0.24);
+  color: #276a52;
 }
 
 .airtable-sync-toggle {
@@ -24,9 +40,9 @@ body {
 .airtable-sync-toggle-switch {
 	display: inline-block;
 	background: #ccc;
-	border-radius: 5px;
-	width: 84px;
-	height: 32px;
+	border-radius: 30px;
+	width: 60px;
+	height: 30px;
 	position: relative;
 	vertical-align: middle;
 	transition: background-color 0.25s;
@@ -36,10 +52,10 @@ body {
   content: "";
   display: block;
   background: #fff;
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px rgba(0,0,0,0.25);
-  width: 42px;
-  height: 24px;
+  border-radius: 30px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  width: 22px;
+  height: 22px;
   position: absolute;
   top: 4px;
   left: 4px;
@@ -47,11 +63,11 @@ body {
 }
 
 .airtable-sync-toggle-checkbox:checked + .airtable-sync-toggle-switch {
-  background: #2271b1;
+  background: #007cba;
 }
 
 .airtable-sync-toggle-checkbox:checked + .airtable-sync-toggle-switch:before {
-  left: 38px;
+  left: 34px;
 }
 
 .airtable-sync-toggle-checkbox {
@@ -101,12 +117,6 @@ body {
 }
 
 #airtable-sync-settings p.description { font-weight: normal; }
-
-#airtable-sync-mapping .postbox-header,
-.post-type-atsync-importer .postbox .handle-order-higher,
-.post-type-atsync-importer .postbox .handle-order-lower {
-  display: none;
-}
 
 #airtable-sync-mapping .inside { 
   margin-top: 0;
