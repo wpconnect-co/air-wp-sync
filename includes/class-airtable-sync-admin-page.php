@@ -117,6 +117,14 @@ class Airtable_Sync_Admin_Page {
 			'atsync-importer',
 			'side'
 		);
+		// Scheduled Sync
+		add_meta_box(
+			'airtable-sync-scheduled-sync',
+			__( 'Scheduled Synchronization', 'airtable-sync' ),
+			array( $this, 'display_scheduled_sync' ),
+			'atsync-importer',
+			'normal'
+		);
 	}
 
 	/**
@@ -148,13 +156,17 @@ class Airtable_Sync_Admin_Page {
 	 * Output side metabox HTML
 	 */
 	public function display_side_metabox( $post ) {
-		$status                = get_post_meta( $post->ID, 'status', true );
-		$last_updated          = get_post_meta( $post->ID, 'last_updated', true );
-		$last_error            = get_post_meta( $post->ID, 'last_error', true );
 		$raw_settings          = Airtable_Sync_Helpers::get_import_settings( $post );
 		$import_button_enabled = get_post_status( $post->ID ) === 'publish' && ! empty( $raw_settings['active'] );
-
 		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-side.php';
+	}
+
+	/**
+	 * Output scheduled sync metabox HTML
+	 */
+	public function display_scheduled_sync( $post ) {
+		$schedules = wp_get_schedules();
+		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-scheduled-sync.php';
 	}
 
 	/**
@@ -190,22 +202,18 @@ class Airtable_Sync_Admin_Page {
 			if ( is_wp_error( $result ) ) {
 				throw new Exception( $result->get_error_message() );
 			}
-			$status       = get_post_meta( $importer->get_id(), 'status', true );
-			$last_updated = get_post_meta( $importer->get_id(), 'last_updated', true );
 			wp_send_json_success(
 				array(
 					'nonce'     => $nonce,
-					'infosHtml' => $this->get_stats_html( $status, $last_updated ),
+					'infosHtml' => $this->get_stats_html( $importer->get_id() ),
 					'feedback'  => __( 'Finished!', 'airtable-sync' ),
 				)
 			);
 		} catch ( Exception $e ) {
-			$status       = get_post_meta( $importer->get_id(), 'status', true );
-			$last_updated = get_post_meta( $importer->get_id(), 'last_updated', true );
 			wp_send_json_error(
 				array(
 					'nonce'     => $nonce,
-					'infosHtml' => $this->get_stats_html( $status, $last_updated, $e->getMessage() ),
+					'infosHtml' => $this->get_stats_html( $importer->get_id(), $e->getMessage() ),
 					'feedback'  => __( 'Finished with errors.', 'airtable-sync' ),
 				)
 			);
@@ -228,8 +236,12 @@ class Airtable_Sync_Admin_Page {
 	/**
 	 * Get importer statistics html
 	 */
-	protected function get_stats_html( $status, $last_updated, $last_error = null ) {
+	protected function get_stats_html( $importer_id, $last_error = null ) {
 		ob_start();
+		$status       = get_post_meta( $importer_id, 'status', true );
+		$last_updated = get_post_meta( $importer_id, 'last_updated', true );
+		$next_sync    = wp_next_scheduled( 'airtable_sync_importer_' . $importer_id );
+		$last_error   = $last_error ?: get_post_meta( $importer_id, 'last_error', true );
 		include AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-side/infos.php';
 		return ob_get_clean();
 	}
@@ -254,6 +266,9 @@ class Airtable_Sync_Admin_Page {
 		return apply_filters( 'at-sync/get_post_types', $post_types );
 	}
 
+	/**
+	 * Get post stati
+	 */
 	protected function get_post_stati() {
 		$post_stati = get_post_stati(
 			array( 'internal' => false ),
@@ -262,6 +277,9 @@ class Airtable_Sync_Admin_Page {
 		return apply_filters( 'at-sync/get_post_stati', $post_stati );
 	}
 
+	/**
+	 * Get post authors
+	 */
 	protected function get_post_authors() {
 		$authors = get_users( array( 'role__in' => array( 'administrator', 'editor', 'author', 'contributor' ) ) );
 		return apply_filters( 'at-sync/get_post_authors', $authors );

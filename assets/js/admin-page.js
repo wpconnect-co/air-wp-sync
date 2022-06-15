@@ -8,6 +8,13 @@ function airtableSyncSettingsHandler() {
         config.active = true;
     }
 
+    if (!config.hasOwnProperty('scheduled_sync')) {
+        config.scheduled_sync = {
+            enabled: false,
+            recurrence: null,
+        };
+    }
+
     for (var i=0;i<config.mapping.length;i++) {
         if (!config.mapping[i].hasOwnProperty('options')) {
             config.mapping[i].options = {};

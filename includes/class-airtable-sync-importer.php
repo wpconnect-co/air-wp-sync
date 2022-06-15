@@ -10,6 +10,8 @@ class Airtable_Sync_Importer {
 	/** @var Airtable_Sync_Airtable_Api_Client Api Client */
 	protected $api_client;
 
+	protected $lock_file;
+
 	/**
 	 * Constructor
 	 */
@@ -64,16 +66,19 @@ class Airtable_Sync_Importer {
 	 * Init cron events
 	 */
 	protected function schedule_cron_event() {
-		if ( ! empty( $this->settings['cron_recurrence'] ) ) {
-			$schedule_slug = 'airtable_sync_importer_' . $this->settings['id'];
-			add_action( $schedule_slug, array( $this, 'cron' ) );
-
-			if ( false === wp_next_scheduled( $schedule_slug ) ) {
-				$timezone = get_option( 'timezone_string', 'UTC' );
-				$time     = new DateTime( $this->settings['cron_time_format'], new DateTimeZone( $timezone ? $timezone : 'UTC' ) );
-				wp_schedule_event( $time->getTimestamp(), $this->settings['cron_recurrence'], $schedule_slug, $args );
+		if ( $this->get_active() && $this->get_scheduled_sync_enabled() && $this->get_scheduled_sync_recurrence() ) {
+			add_action( $this->get_schedule_slug(), array( $this, 'cron' ) );
+			if ( false === $this->get_next_scheduled_sync() ) {
+				wp_schedule_event( time(), $this->get_scheduled_sync_recurrence(), $this->get_schedule_slug() );
 			}
 		}
+	}
+
+	/**
+	 * Get cron schedule slug
+	 */
+	protected function get_schedule_slug() {
+		return 'airtable_sync_importer_' . $this->get_id();
 	}
 
 	/**
@@ -98,6 +103,57 @@ class Airtable_Sync_Importer {
 	}
 
 	/**
+	 * Active getter
+	 */
+	public function get_active() {
+		return $this->settings['active'] ?? false;
+	}
+
+
+	/**
+	 * Scheduled Sync enabled getter
+	 */
+	public function get_scheduled_sync_enabled() {
+		return $this->settings['scheduled_sync']['enabled'] ?? false;
+	}
+
+	/**
+	 * Scheduled Sync recurrence getter
+	 */
+	public function get_scheduled_sync_recurrence() {
+		return $this->settings['scheduled_sync']['recurrence'] ?? false;
+	}
+
+	/**
+	 * Scheduled Sync next getter
+	 */
+	public function get_next_scheduled_sync() {
+		return wp_next_scheduled( $this->get_schedule_slug() );
+	}
+
+	/**
+	 * Lock process to avoid concurrent runs
+	 */
+	public function lock_process() {
+		$this->lock_file = fopen( trailingslashit( wp_upload_dir()['basedir'] ) . $this->get_schedule_slug() . '.pid', 'c' );
+		$got_lock        = flock( $this->lock_file, LOCK_EX | LOCK_NB );
+
+		if ( $got_lock ) {
+			ftruncate( $this->lock_file, 0 );
+			fwrite( $this->lock_file, getmypid() . "\n" );
+		}
+		return $got_lock;
+	}
+
+	/**
+	 * Unlock process
+	 */
+	public function unlock_process() {
+		ftruncate( $this->lock_file, 0 );
+		flock( $this->lock_file, LOCK_UN );
+	}
+
+	/**
 	 * Cron action
 	 */
 	public function cron() {
@@ -114,6 +170,10 @@ class Airtable_Sync_Importer {
 		$post_ids = array();
 
 		try {
+			if ( ! $this->lock_process() ) {
+				throw new Exception( 'Another instance is already running; terminating.' );
+			}
+
 			// Loop through all pages
 			do {
 				$return   = $this->get_records( $offset );
@@ -131,6 +191,7 @@ class Airtable_Sync_Importer {
 		} catch ( Exception $e ) {
 			update_post_meta( $this->settings['id'], 'last_error', $e->getMessage() );
 			update_post_meta( $this->settings['id'], 'status', 'error' );
+			Airtable_Sync_Helpers::log( $e->getMessage() );
 			return new WP_Error( 'airtable-sync-run-error', $e->getMessage() );
 		}
 	}

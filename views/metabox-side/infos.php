@@ -15,7 +15,6 @@
 <?php endif; ?>
 
 <h4><?php _e('Last Synced On', 'airtable-sync'); ?></h4>
-
 <p>
     <?php if ($last_updated) : ?>
         <?php echo Airtable_Sync_Helpers::get_formatted_date_time($last_updated); ?>
@@ -24,5 +23,11 @@
     <?php endif; ?>
 </p>
 
-<h4>Scheduled Next Sync</h4>
-<p>--</p>
+<h4><?php _e('Scheduled Next Sync', 'airtable-sync'); ?></h4>
+<p>
+    <?php if ($next_sync) : ?>
+        <?php echo Airtable_Sync_Helpers::get_formatted_date_time($next_sync); ?>
+    <?php else : ?>
+        --
+    <?php endif; ?>
+</p>

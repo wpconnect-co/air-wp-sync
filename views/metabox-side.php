@@ -20,6 +20,6 @@ if ( ! defined( 'WPINC' ) ) {
 <?php endif; ?>
 
 <div id="airtable-sync-import-stats">
-    <?php include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-side/infos.php'; ?>
+    <?php echo $this->get_stats_html($post->ID); ?>
 </div>
 
