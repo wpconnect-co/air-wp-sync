@@ -41,7 +41,8 @@ class Airtable_Sync_Importer {
 			'api_key',
 			'table',
 			'post_type',
-			'mapping',
+			'post_status',
+			'post_author',
 		);
 
 		foreach ( $required_keys as $required_key ) {
@@ -265,7 +266,7 @@ class Airtable_Sync_Importer {
 			function( $mapping ) {
 				return $mapping['airtable'];
 			},
-			$this->settings['mapping']
+			$this->settings['mapping'] ?: array()
 		);
 		$fields        = array_filter(
 			$fields,
