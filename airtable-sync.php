@@ -19,6 +19,7 @@ define( 'AIRTABLE_SYNC_VERSION', '1.0.0' );
 define( 'AIRTABLE_SYNC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AIRTABLE_SYNC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'AIRTABLE_SYNC_BASENAME', plugin_basename( __FILE__ ) );
+define( 'AIRTABLE_SYNC_LOGDIR', wp_upload_dir( null, false )['basedir'] . '/airtable-sync-logs/' );
 
 require_once AIRTABLE_SYNC_PLUGIN_DIR . 'vendor/parsedown/Parsedown.php';
 require_once AIRTABLE_SYNC_PLUGIN_DIR . 'includes/class-airtable-sync.php';

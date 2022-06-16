@@ -5,7 +5,7 @@
  */
 class Airtable_Sync_Importer {
 	/** @var array Settings */
-	protected $settings = array();
+	public $settings = array();
 
 	/** @var Airtable_Sync_Airtable_Api_Client Api Client */
 	protected $api_client;
@@ -170,7 +170,7 @@ class Airtable_Sync_Importer {
 	 * Run importer
 	 */
 	public function run() {
-		Airtable_Sync_Helpers::log( sprintf( 'Starting importer %s...', get_class( $this ) ) );
+		$this->log( sprintf( 'Starting importer...' ) );
 
 		$offset   = null;
 		$post_ids = array();
@@ -199,7 +199,7 @@ class Airtable_Sync_Importer {
 		} catch ( Exception $e ) {
 			update_post_meta( $this->settings['id'], 'last_error', $e->getMessage() );
 			update_post_meta( $this->settings['id'], 'status', 'error' );
-			Airtable_Sync_Helpers::log( $e->getMessage() );
+			$this->log( $e->getMessage() );
 			return new WP_Error( 'airtable-sync-run-error', $e->getMessage() );
 		}
 	}
@@ -214,11 +214,11 @@ class Airtable_Sync_Importer {
 		$updated_post_ids = array();
 
 		foreach ( $data->records as $record ) {
-			Airtable_Sync_Helpers::log( sprintf( 'Record ID %s', $record->id ) );
+			$this->log( sprintf( 'Record ID %s', $record->id ) );
 			// Check if we have existing post for this record
 			$post_id = $this->get_object_id_from_record_id( $record->id, $this->settings['post_type'] );
 			if ( $post_id ) {
-				Airtable_Sync_Helpers::log( sprintf( '- Found matching post, ID %s', $post_id ) );
+				$this->log( sprintf( '- Found matching post, ID %s', $post_id ) );
 				$post_ids[] = $post_id;
 				// Check if we must update it
 				if ( 'add' !== $this->get_sync_strategy() && $this->needs_update( $post_id, $record ) ) {
@@ -227,7 +227,7 @@ class Airtable_Sync_Importer {
 						$updated_post_ids[] = $post_id;
 					}
 				} else {
-					Airtable_Sync_Helpers::log( sprintf( '- No update needed' ) );
+					$this->log( sprintf( '- No update needed' ) );
 				}
 			} else {
 				$post_id            = $this->import_record( $record );
@@ -268,7 +268,7 @@ class Airtable_Sync_Importer {
 	 * Import AT record
 	 */
 	protected function import_record( $record, $post_id = null ) {
-		Airtable_Sync_Helpers::log( sprintf( $post_id ? '- Update record %s' : '- Create record %s', $record->id ) );
+		$this->log( sprintf( $post_id ? '- Update record %s' : '- Create record %s', $record->id ) );
 
 		$record = apply_filters( 'airtable_sync_import_record_data', $record );
 
@@ -289,7 +289,7 @@ class Airtable_Sync_Importer {
 			ARRAY_FILTER_USE_KEY
 		);
 
-		$fields = apply_filters( 'airtable_sync_import_record_fields', $fields, $this->settings );
+		$fields = apply_filters( 'airtable_sync_import_record_fields', $fields, $this );
 
 		$post_data = array(
 			'post_type'   => $this->settings['post_type'],
@@ -318,7 +318,7 @@ class Airtable_Sync_Importer {
 			update_post_meta( $post_id, $meta_key, $meta_value );
 		}
 
-		do_action( 'airtable_sync_import_record_after', $this->settings, $fields, $record, $post_id );
+		do_action( 'airtable_sync_import_record_after', $this, $fields, $record, $post_id );
 
 		// Force wp_insert_post retrigger after metas
 		do_action( 'wp_insert_post', $post_id, get_post( $post_id ), true );
@@ -368,5 +368,25 @@ class Airtable_Sync_Importer {
 		$record_json = preg_replace( '/cs=[^"]+/i', '', wp_json_encode( $record ) );
 		$record_json = preg_replace( '/ts=[^"]+/i', '', $record_json );
 		return md5( $record_json . wp_json_encode( $this->settings ) );
+	}
+
+	/**
+	 * Log message to file and WPCLI output
+	 */
+	public function log( $message, $level = 'log' ) {
+		if ( ! is_dir( AIRTABLE_SYNC_LOGDIR ) ) {
+			wp_mkdir_p( AIRTABLE_SYNC_LOGDIR );
+		}
+		$file = fopen( AIRTABLE_SYNC_LOGDIR . '/' . $this->get_slug() . '-' . date( 'Y-m-d' ) . '-' . md5( getmypid() ) . '.log', 'a' );
+		if ( ! is_string( $message ) ) {
+			$message = var_export( $message, true );
+		}
+		fwrite( $file, "\n" . date( 'Y-m-d H:i:s' ) . ' ' . $level . ' :: ' . $message );
+		fclose( $file );
+
+		if ( class_exists( 'WP_CLI' ) ) {
+			$method = method_exists( 'WP_CLI', $level ) ? $level : 'log';
+			WP_CLI::$method( $message );
+		}
 	}
 }

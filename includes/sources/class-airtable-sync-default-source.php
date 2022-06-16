@@ -19,9 +19,9 @@ class Airtable_Sync_Default_Source {
 	/**
 	 * Convert fields to marksown if needed
 	 */
-	public function convert_fields( $fields, $settings ) {
+	public function convert_fields( $fields, $importer ) {
 		foreach ( $fields as $field_name => &$field ) {
-			if ( $this->is_markdown( $field_name, $settings ) && is_string( $field ) ) {
+			if ( $this->is_markdown( $field_name, $importer->settings ) && is_string( $field ) ) {
 				$field = $this->convert_markdown( $field );
 			}
 		}

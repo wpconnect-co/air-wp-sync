@@ -4,6 +4,7 @@
  * Atachment Source
  */
 class Airtable_Sync_Attachment_Source {
+	protected $importer = null;
 
 	protected $attachment_ids = array();
 
@@ -11,11 +12,12 @@ class Airtable_Sync_Attachment_Source {
 	 * Constructor
 	 */
 	public function __construct() {
-		add_filter( 'airtable_sync_import_record_fields', array( $this, 'convert_fields' ), 20 );
+		add_filter( 'airtable_sync_import_record_fields', array( $this, 'convert_fields' ), 20, 2 );
 		add_action( 'airtable_sync_import_record_after', array( $this, 'set_attachments_parent' ), 10, 4 );
 	}
 
-	public function convert_fields( $fields ) {
+	public function convert_fields( $fields, $importer ) {
+		$this->importer = $importer;
 		foreach ( $fields as &$field ) {
 			if ( is_array( $field ) && count( $field ) > 0 && is_array( $field[0] ) && array_key_exists( 'filename', $field[0] ) ) {
 				// Attachment
@@ -67,10 +69,19 @@ class Airtable_Sync_Attachment_Source {
 	}
 
 	/**
+	 * Log
+	 */
+	protected function log( $message, $level = 'log' ) {
+		if ( $this->importer ) {
+			$this->importer->log( $message, $level );
+		}
+	}
+
+	/**
 	 * Import a media
 	 */
 	protected function import_media( $media, $date = null ) {
-		Airtable_Sync_Helpers::log( sprintf( '- Import media %s', $media['id'] ) );
+		$this->log( sprintf( '- Import media %s', $media['id'] ) );
 		$media_metas = array(
 			'_airtable_sync_record_id'  => $media['id'],
 			'_airtable_sync_hash'       => $this->generate_hash( $media ),
@@ -80,7 +91,7 @@ class Airtable_Sync_Attachment_Source {
 		$attachment_id = $this->get_object_id_from_record_id( $media['id'], 'attachment' );
 		// If not, create it
 		if ( ! $attachment_id ) {
-			Airtable_Sync_Helpers::log( sprintf( '- Create media %s', $media['id'] ) );
+			$this->log( sprintf( '- Create media %s', $media['id'] ) );
 			$media_data = array(
 				'post_date'   => $date,
 				'post_title'  => $media['filename'],
@@ -111,9 +122,9 @@ class Airtable_Sync_Attachment_Source {
 			}
 			$result = $this->fetch_media( $media['url'], $filename, null, $media_data );
 			if ( is_wp_error( $result ) ) {
-				Airtable_Sync_Helpers::log( sprintf( '- ERROR: %s', $result->get_error_message() ) );
+				$this->log( sprintf( '- ERROR: %s', $result->get_error_message() ) );
 			} else {
-				Airtable_Sync_Helpers::log( sprintf( '- Success media %s', $result ) );
+				$this->log( sprintf( '- Success media %s', $result ) );
 				$attachment_id = $result;
 			}
 		}

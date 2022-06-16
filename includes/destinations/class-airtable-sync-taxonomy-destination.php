@@ -4,6 +4,8 @@
  * Taxonomy Destination
  */
 class Airtable_Sync_Taxonomy_Destination extends Airtable_Sync_Abstract_Destination {
+	protected $importer = null;
+
 	protected $slug = 'taxonomy';
 
 	/**
@@ -39,13 +41,26 @@ class Airtable_Sync_Taxonomy_Destination extends Airtable_Sync_Abstract_Destinat
 		return $taxonomy_options;
 	}
 
-	public function import( $settings, $fields, $record, $post_id ) {
-		$mapped_fields = $this->get_my_mapping( $settings, $fields );
+	/**
+	 * Import terms
+	 */
+	public function import( $importer, $fields, $record, $post_id ) {
+		$this->importer = $importer;
+		$mapped_fields  = $this->get_my_mapping( $importer->settings, $fields );
 		foreach ( $mapped_fields as $mapped_field ) {
 			$value = $fields[ $mapped_field['airtable'] ] ?? false;
 			if ( ! empty( $value ) ) {
 				$this->import_terms( $post_id, $value, $mapped_field['wordpress'] );
 			}
+		}
+	}
+
+	/**
+	 * Log
+	 */
+	protected function log( $message, $level = 'log' ) {
+		if ( $this->importer ) {
+			$this->importer->log( $message, $level );
 		}
 	}
 
@@ -59,7 +74,7 @@ class Airtable_Sync_Taxonomy_Destination extends Airtable_Sync_Abstract_Destinat
 			$value = wp_strip_all_tags( $value );
 			$term  = $this->get_object_term( $post_id, $value, $taxonomy );
 			if ( is_wp_error( $term ) ) {
-				Airtable_Sync_Helpers::log( sprintf( '- Cannot get term \'%s\' (taxonomy: \'%s\'), error: %s', $value, $taxonomy, $term->get_error_message() ) );
+				$this->log( sprintf( '- Cannot get term \'%s\' (taxonomy: \'%s\'), error: %s', $value, $taxonomy, $term->get_error_message() ) );
 			} else {
 				$terms[] = (int) $term['term_id'];
 			}
