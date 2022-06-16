@@ -289,7 +289,7 @@ class Airtable_Sync_Importer {
 			ARRAY_FILTER_USE_KEY
 		);
 
-		$fields = apply_filters( 'airtable_sync_import_record_fields', $fields );
+		$fields = apply_filters( 'airtable_sync_import_record_fields', $fields, $this->settings );
 
 		$post_data = array(
 			'post_type'   => $this->settings['post_type'],

@@ -24,8 +24,13 @@ if ( ! defined( 'WPINC' ) ) {
         </template>
         <template x-for="(field, index) in config.mapping" :key="index">
             <tr>
-                <td class="form-required">
+                <td>
+                    <div class="form-required">
                     <input x-model="field.airtable" type="text" name="airtable[]" class="regular-text ltr">
+                    </div>
+                    <div class="airtable-sync-field">
+                        <label><input type="checkbox" x-model="field.markdown"> <?php _e( 'Convert Markdown', 'airtable-sync' ); ?></label>
+                    </div>
                 </td>
                 <td>
                     <select x-model="field.wordpress" type="text" name="wordpress[]" class="regular-text ltr">
@@ -37,7 +42,6 @@ if ( ! defined( 'WPINC' ) ) {
                             </optgroup>
                         <?php endforeach; ?>
                     </select>
-                    
                     <?php do_action('airtable_sync_metabox_mapping_wordpress_after'); ?>
                 </td>
                 <td>

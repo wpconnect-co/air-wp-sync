@@ -13,17 +13,32 @@ class Airtable_Sync_Default_Source {
 	public function __construct() {
 		$this->parsedown = new Parsedown();
 
-		add_filter( 'airtable_sync_import_record_fields', array( $this, 'convert_fields' ), 10 );
+		add_filter( 'airtable_sync_import_record_fields', array( $this, 'convert_fields' ), 10, 2 );
 	}
 
-	public function convert_fields( $fields ) {
-		foreach ( $fields as &$field ) {
-			if ( is_string( $field ) ) {
-				// TODO: convert markdown if needed
-				//	$field = $this->convert_markdown( $field );
+	/**
+	 * Convert fields to marksown if needed
+	 */
+	public function convert_fields( $fields, $settings ) {
+		foreach ( $fields as $field_name => &$field ) {
+			if ( $this->is_markdown( $field_name, $settings ) && is_string( $field ) ) {
+				$field = $this->convert_markdown( $field );
 			}
 		}
 		return $fields;
+	}
+
+	/**
+	 * Check if field needs markdown conversion
+	 */
+	protected function is_markdown( $field_name, $settings ) {
+		$mappings = $settings['mapping'] ?: array();
+		foreach ( $mappings as $mapping ) {
+			if ( $mapping['airtable'] === $field_name ) {
+				return $mapping['markdown'] ?? false;
+			}
+		}
+		return false;
 	}
 
 	/**
