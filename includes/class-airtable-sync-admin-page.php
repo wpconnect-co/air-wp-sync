@@ -212,9 +212,10 @@ class Airtable_Sync_Admin_Page {
 	 * Output post settings metabox HTML
 	 */
 	public function display_post_settings_metabox( $post ) {
-		$post_types   = $this->get_post_types();
-		$post_stati   = $this->get_post_stati();
-		$post_authors = $this->get_post_authors();
+		$post_types      = $this->get_post_types();
+		$post_stati      = $this->get_post_stati();
+		$post_authors    = $this->get_post_authors();
+		$sync_strategies = $this->get_sync_strategies();
 		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-post-settings.php';
 	}
 
@@ -349,5 +350,13 @@ class Airtable_Sync_Admin_Page {
 	protected function get_post_authors() {
 		$authors = get_users( array( 'role__in' => array( 'administrator', 'editor', 'author', 'contributor' ) ) );
 		return apply_filters( 'at-sync/get_post_authors', $authors );
+	}
+
+	protected function get_sync_strategies() {
+		return array(
+			'add'               => __( 'Add', 'airtable-sync' ),
+			'add_update'        => __( 'Add & Update', 'airtable-sync' ),
+			'add_update_delete' => __( 'Add, Update & Delete', 'airtable-sync' ),
+		);
 	}
 }

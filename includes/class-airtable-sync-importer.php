@@ -109,7 +109,12 @@ class Airtable_Sync_Importer {
 	public function get_active() {
 		return $this->settings['active'] ?? false;
 	}
-
+	/**
+	 * Get Sync strategy
+	 */
+	public function get_sync_strategy() {
+		return $this->settings['sync_strategy'] ?? false;
+	}
 
 	/**
 	 * Scheduled Sync enabled getter
@@ -183,7 +188,9 @@ class Airtable_Sync_Importer {
 			} while ( ! empty( $offset ) );
 
 			// Delete removed posts
-			// $this->delete_removed_posts( $post_ids );
+			if ( 'add_update_delete' === $this->get_sync_strategy() ) {
+				$this->delete_removed_posts( $post_ids );
+			}
 
 			// Save successful update data
 			update_post_meta( $this->settings['id'], 'last_updated', date( 'Y-m-d H:i:s' ) );
@@ -214,7 +221,7 @@ class Airtable_Sync_Importer {
 				Airtable_Sync_Helpers::log( sprintf( '- Found matching post, ID %s', $post_id ) );
 				$post_ids[] = $post_id;
 				// Check if we must update it
-				if ( $this->needs_update( $post_id, $record ) ) {
+				if ( 'add' !== $this->get_sync_strategy() && $this->needs_update( $post_id, $record ) ) {
 					$post_id = $this->import_record( $record, $post_id );
 					if ( ! empty( $post_id ) && ! is_wp_error( $post_id ) ) {
 						$updated_post_ids[] = $post_id;
@@ -244,6 +251,12 @@ class Airtable_Sync_Importer {
 				'post__not_in'   => $post_ids,
 				'fields'         => 'ids',
 				'posts_per_page' => -1,
+				'meta_query'     => array(
+					array(
+						'key'     => '_airtable_sync_record_id',
+						'compare' => 'EXISTS',
+					),
+				),
 			)
 		);
 		foreach ( $posts as $post_id ) {
