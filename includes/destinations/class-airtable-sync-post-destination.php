@@ -23,12 +23,11 @@ class Airtable_Sync_Post_Destination extends Airtable_Sync_Abstract_Destination 
 
 	protected function get_mapping_fields() {
 		return array(
-			'post_title'    => __( 'Post Title' ),
-			'post_date'     => __( 'Post Date' ),
-			'post_content'  => __( 'Post Content' ),
-			'post_excerpt'  => __( 'Post Excerpt' ),
-			'post_name'     => __( 'Post Name' ),
-			'post_modified' => __( 'Post Modified' ),
+			'post_title'    => __( 'Title' ),
+			'post_content'  => __( 'Content' ),
+			'post_excerpt'  => __( 'Excerpt' ),
+			'post_name'     => __( 'Slug' ),
+			'post_date'     => __( 'Publication Date' ),
 		);
 	}
 
