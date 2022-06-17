@@ -19,13 +19,14 @@ class Airtable_Sync_Taxonomy_Destination extends Airtable_Sync_Abstract_Destinat
 
 	protected function get_group() {
 		return array(
-			'label' => __( 'Taxonomy' ),
+			'label' => __( 'Taxonomies' ),
 			'slug'  => 'taxonomy',
 		);
 	}
 
 
 	protected function get_mapping_fields() {
+		$excluded         = array( 'link_category' );
 		$taxonomies       = get_taxonomies(
 			array(
 				'show_ui' => 1,
@@ -35,7 +36,9 @@ class Airtable_Sync_Taxonomy_Destination extends Airtable_Sync_Abstract_Destinat
 		$taxonomy_options = array();
 
 		foreach ( $taxonomies as $taxonomy ) {
-			$taxonomy_options[ $taxonomy->name ] = $taxonomy->labels->singular_name;
+			if ( ! in_array( $taxonomy->name, $excluded, true ) ) {
+				$taxonomy_options[ $taxonomy->name ] = $taxonomy->labels->singular_name;
+			}
 		}
 
 		return $taxonomy_options;

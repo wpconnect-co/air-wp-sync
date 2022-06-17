@@ -16,18 +16,18 @@ class Airtable_Sync_Post_Destination extends Airtable_Sync_Abstract_Destination 
 
 	protected function get_group() {
 		return array(
-			'label' => __( 'Post Data' ),
+			'label' => __( 'Post' ),
 			'slug'  => 'post',
 		);
 	}
 
 	protected function get_mapping_fields() {
 		return array(
-			'post_title'    => __( 'Title' ),
-			'post_content'  => __( 'Content' ),
-			'post_excerpt'  => __( 'Excerpt' ),
-			'post_name'     => __( 'Slug' ),
-			'post_date'     => __( 'Publication Date' ),
+			'post_title'   => __( 'Title' ),
+			'post_content' => __( 'Content' ),
+			'post_excerpt' => __( 'Excerpt' ),
+			'post_name'    => __( 'Slug' ),
+			'post_date'    => __( 'Publication Date' ),
 		);
 	}
 
