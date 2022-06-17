@@ -29,6 +29,7 @@ if ( ! defined( 'WPINC' ) ) {
                         <option value="<?php echo esc_attr( $code ); ?>"><?php echo esc_html( $schedule['display'] ); ?></option>
                     <?php endforeach; ?>
                 </select>
+                <p class="description"><?php _e( 'We recommend setting up WP-Cron as a cron job for better perfomance.', 'airtable-sync' ); ?></p>
             </td>
         </tr>
     </template>
