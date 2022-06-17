@@ -59,7 +59,7 @@ class Airtable_Sync_CLI {
 				WP_CLI::success( sprintf( 'Done in %ss.', $time_elapsed_secs ) );
 			}
 		} else {
-			WP_CLI::error( sprintf( 'No importer with slug "%s"', $slug ) );
+			WP_CLI::error( sprintf( 'No connection with slug "%s"', $slug ) );
 		}
 	}
 

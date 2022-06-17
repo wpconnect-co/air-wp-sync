@@ -262,7 +262,7 @@ class Airtable_Sync_Admin_Page {
 		try {
 			$importer = $this->get_importer_by_id( $importer_id );
 			if ( ! $importer ) {
-				throw new Exception( 'No importer found.' );
+				throw new Exception( 'No connection found.' );
 			}
 
 			$result = $importer->run();
