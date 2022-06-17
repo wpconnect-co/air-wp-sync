@@ -251,6 +251,7 @@
   #airtable-sync-mapping .form-table tbody td { border-top: none; }
   #airtable-sync-mapping .form-table tbody tr { border-top: 1px solid #eeeeee; }
   #airtable-sync-mapping .regular-text { max-width: 100%; }
+
   #airtable-sync-mapping .btn-remove {
     width: auto;
     height: auto;
@@ -259,7 +260,15 @@
     text-decoration: underline;
     padding: 0;
   }
+
+  #airtable-sync-mapping .btn-remove:hover {
+    color: #b32d2e;
+    border-color: transparent;
+    background-color: transparent;
+  }
+
   #airtable-sync-mapping .btn-remove .btn-remove-close-icon { display: none; }
+
   #airtable-sync-mapping .btn-remove .screen-reader-text {
     clip: initial;
     height: auto;
