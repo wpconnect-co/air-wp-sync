@@ -11,40 +11,44 @@ if ( ! defined( 'WPINC' ) ) {
         <tr>
             <th><?php _e( 'Airtable Field', 'airtable-sync' ); ?></th>
             <th><?php _e( 'Import As', 'airtable-sync' ); ?></th>
-            <th></th>
+            <th class="col-actions"></th>
         </tr>
     </thead>
     <tbody>
         <template x-if="config.mapping.length == 0">
             <tr>
                 <td colspan="3">
-                    <?php _e( 'Click the <strong>+ Add Field</strong> button to create your first field.', 'airtable-sync' ); ?>
+                    <div class="no-mapping"><?php _e( 'Click the <strong>+ Add Field</strong> button to create your first field.', 'airtable-sync' ); ?></div>
                 </td>
             </tr>
         </template>
         <template x-for="(field, index) in config.mapping" :key="index">
             <tr>
                 <td>
-                    <div class="form-required">
-                    <input x-model="field.airtable" type="text" name="airtable[]" class="regular-text ltr">
+                    <div class="airtable-sync-field form-required">
+                        <label><?php _e( 'Airtable Field', 'airtable-sync' ); ?></label>
+                        <input x-model="field.airtable" type="text" name="airtable[]" class="regular-text ltr">
                     </div>
                     <div class="airtable-sync-field">
                         <label><input type="checkbox" x-model="field.markdown"> <?php _e( 'Convert Markdown', 'airtable-sync' ); ?></label>
                     </div>
                 </td>
                 <td>
-                    <select x-model="field.wordpress" type="text" name="wordpress[]" class="regular-text ltr">
-                        <?php foreach( $wp_fields as $optgroup ) : ?>
-                            <optgroup label="<?php echo esc_attr( $optgroup['label'] ); ?>">
-                                <?php foreach( $optgroup['options'] as $value => $label ) : ?>
-                                    <option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_attr( $label ); ?></option>
-                                <?php endforeach; ?>
-                            </optgroup>
-                        <?php endforeach; ?>
-                    </select>
+                    <div class="airtable-sync-field">
+                        <label><?php _e( 'Import As', 'airtable-sync' ); ?></label>
+                        <select x-model="field.wordpress" type="text" name="wordpress[]" class="regular-text ltr">
+                            <?php foreach( $wp_fields as $optgroup ) : ?>
+                                <optgroup label="<?php echo esc_attr( $optgroup['label'] ); ?>">
+                                    <?php foreach( $optgroup['options'] as $value => $label ) : ?>
+                                        <option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_attr( $label ); ?></option>
+                                    <?php endforeach; ?>
+                                </optgroup>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
                     <?php do_action('airtable_sync_metabox_mapping_wordpress_after'); ?>
                 </td>
-                <td>
+                <td class="col-actions">
                     <button type="button" class="btn btn-remove" @click="removeField(index)">
                         <span class="btn-remove-close-icon" aria-hidden="true">&times;</span>
                         <span class="screen-reader-text"><?php _e( 'Remove', 'airtable-sync' ); ?></span>

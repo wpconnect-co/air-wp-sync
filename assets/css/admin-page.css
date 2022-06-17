@@ -135,8 +135,8 @@
   vertical-align: top;
 }
 
-#airtable-sync-mapping .form-table thead th:last-child,
-#airtable-sync-mapping .form-table tbody td:last-child {
+#airtable-sync-mapping .form-table thead th.col-actions,
+#airtable-sync-mapping .form-table tbody td.col-actions {
   width: 40px;
   text-align: center;
 }
@@ -147,13 +147,27 @@
   border-top: 1px solid #eeeeee;
 }
 
+#airtable-sync-mapping .no-mapping {
+  text-align: center;
+  padding: 24px 12px;
+}
+
+
+
 .airtable-sync-field {
   display: flex;
   flex-direction: column;
   margin-top: 10px;
 }
 
-.airtable-sync-field label { margin-bottom: 5px; }
+.airtable-sync-field label { margin-bottom: 4px; }
+
+#airtable-sync-mapping .regular-text { max-width: 25em; width: 100%; }
+
+#airtable-sync-mapping .airtable-sync-field:first-child label {
+  display: none;
+  font-weight: 600;
+}
 
 .btn-remove {
   background: transparent;
@@ -227,5 +241,31 @@
   .airtable-sync-admin-header {
     padding-top: 76px;
     margin-bottom: -46px;
+  }
+}
+
+@media screen and (max-width: 782px) {
+  #airtable-sync-mapping .airtable-sync-field:first-child label { display: block; }
+  #airtable-sync-mapping .form-table thead { display: none; }
+  #airtable-sync-mapping .form-table td { padding: 12px; }
+  #airtable-sync-mapping .form-table tbody td { border-top: none; }
+  #airtable-sync-mapping .form-table tbody tr { border-top: 1px solid #eeeeee; }
+  #airtable-sync-mapping .regular-text { max-width: 100%; }
+  #airtable-sync-mapping .btn-remove {
+    width: auto;
+    height: auto;
+    border: none;
+    color: #b32d2e;
+    text-decoration: underline;
+    padding: 0;
+  }
+  #airtable-sync-mapping .btn-remove .btn-remove-close-icon { display: none; }
+  #airtable-sync-mapping .btn-remove .screen-reader-text {
+    clip: initial;
+    height: auto;
+    width: auto;
+    margin: 0;
+    clip-path: none;
+    position: relative;
   }
 }
