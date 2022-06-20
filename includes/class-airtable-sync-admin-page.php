@@ -75,8 +75,11 @@ class Airtable_Sync_Admin_Page {
 	 * Show action links on the plugin screen
 	 */
 	public function plugin_action_links( $links ) {
-		return array(
-			'settings' => '<a href="' . admin_url( 'edit.php?post_type=atsync-importer' ) . '">' . esc_html__( 'Settings', 'airtable-sync' ) . '</a>',
+		return array_merge(
+			$links,
+			array(
+				'settings' => '<a href="' . admin_url( 'edit.php?post_type=atsync-importer' ) . '">' . esc_html__( 'Settings', 'airtable-sync' ) . '</a>',
+			)
 		);
 	}
 
