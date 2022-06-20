@@ -340,6 +340,12 @@ class Airtable_Sync_Admin_Page {
 			}
 		}
 
+		$post_types[] = array(
+			'value'   => 'custom',
+			'label'   => __( 'Custom Post Type (coming soon)' ),
+			'enabled' => false,
+		);
+
 		return apply_filters( 'at-sync/get_post_types', $post_types );
 	}
 
