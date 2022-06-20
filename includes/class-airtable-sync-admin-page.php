@@ -234,7 +234,7 @@ class Airtable_Sync_Admin_Page {
 	 * Output scheduled sync metabox HTML
 	 */
 	public function display_scheduled_sync( $post ) {
-		$schedules = wp_get_schedules();
+		$schedules = $this->get_schedules();
 		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-scheduled-sync.php';
 	}
 
@@ -360,5 +360,22 @@ class Airtable_Sync_Admin_Page {
 			'add_update'        => __( 'Add & Update', 'airtable-sync' ),
 			'add_update_delete' => __( 'Add, Update & Delete', 'airtable-sync' ),
 		);
+	}
+
+	protected function get_schedules() {
+		$whitelist = array( 'hourly', 'twicedaily', 'daily', 'weekly' );
+		$schedules = array();
+
+		foreach ( wp_get_schedules() as $key => $schedule ) {
+			if ( in_array( $key, $whitelist ) || strpos( $key, 'atsync_' ) === 0 ) {
+				$schedules[ $schedule['interval'] ] = $schedule;
+			}
+		}
+		ksort( $schedules );
+
+		foreach ( $schedules as &$schedule ) {
+			$schedule['enabled'] = $schedule['interval'] >= DAY_IN_SECONDS;
+		}
+		return array_reverse( $schedules );
 	}
 }

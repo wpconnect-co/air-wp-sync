@@ -36,7 +36,6 @@ class Airtable_Sync_Post_Destination extends Airtable_Sync_Abstract_Destination 
 		foreach ( $mapped_fields as $mapped_field ) {
 			$value = $fields[ $mapped_field['airtable'] ] ?? false;
 			if ( ! empty( $value ) ) {
-
 				if ( in_array(
 					$mapped_field['wordpress'],
 					array(
@@ -47,7 +46,6 @@ class Airtable_Sync_Post_Destination extends Airtable_Sync_Abstract_Destination 
 				) ) {
 					$value = wp_strip_all_tags( $value );
 				}
-
 				$post_data[ $mapped_field['wordpress'] ] = $value;
 			}
 		}

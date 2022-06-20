@@ -26,7 +26,7 @@ if ( ! defined( 'WPINC' ) ) {
             <td>
                 <select class="regular-text ltr" name="at-sync::scheduled_sync::recurrence" type="text" x-model="config.scheduled_sync.recurrence" x-init="config.scheduled_sync.recurrence = config.scheduled_sync.recurrence || $el.value;">
                     <?php foreach ( $schedules as $code => $schedule ) : ?>
-                        <option value="<?php echo esc_attr( $code ); ?>"><?php echo esc_html( $schedule['display'] ); ?></option>
+                        <option value="<?php echo esc_attr( $code ); ?>" <?php echo !$schedule['enabled'] ? 'disabled="disabled"' : ''; ?>><?php echo esc_html( $schedule['display'] ); ?></option>
                     <?php endforeach; ?>
                 </select>
                 <p class="description"><?php _e( 'We recommend setting up WP-Cron as a cron job for better perfomance.', 'airtable-sync' ); ?></p>

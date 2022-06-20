@@ -11,6 +11,7 @@ class Airtable_Sync {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'init' ), 100 );
+		add_filter( 'cron_schedules', array( $this, 'add_cron_schedules' ), 100 );
 	}
 
 	/**
@@ -66,6 +67,26 @@ class Airtable_Sync {
 				'supports'        => array( 'title' ),
 				'rewrite'         => false,
 				'query_var'       => false,
+			)
+		);
+	}
+
+	public function add_cron_schedules( $schedules ) {
+		return array_merge(
+			$schedules,
+			array(
+				'atsync_fiveminutes'   => array(
+					'interval' => 300,
+					'display'  => __( 'Every 5 minutes', 'airtable-sync' ),
+				),
+				'atsync_tenminutes'    => array(
+					'interval' => 600,
+					'display'  => __( 'Every 10 minutes', 'airtable-sync' ),
+				),
+				'atsync_thirtyminutes' => array(
+					'interval' => 1800,
+					'display'  => __( 'Every 30 minutes', 'airtable-sync' ),
+				),
 			)
 		);
 	}
