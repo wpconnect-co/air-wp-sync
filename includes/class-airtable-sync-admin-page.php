@@ -41,7 +41,6 @@ class Airtable_Sync_Admin_Page {
 	public function add_header( $post ) {
 		if ( 'atsync-importer' === get_post_type() ) {
 			$json = json_encode( Airtable_Sync_Helpers::get_import_settings( $post ) );
-			// TODO escape output?
 			echo '<script>window.atSyncImporterData = ' . $json . ';</script>';
 			echo '<div id="atsync-alpine-container" x-data="airtableSyncSettingsHandler">';
 			echo '<div id="atsync-validation-notice" class="notice notice-error" style="display:none"><p><strong>' . __( 'Error:', 'at-sync' ) . '</strong> ' . __( 'Some required fields are missing.', 'at-sync' ) . '</p></div>';
