@@ -39,14 +39,14 @@ if ( ! defined( 'WPINC' ) ) {
                         <select x-model="field.wordpress" type="text" name="wordpress[]" class="regular-text ltr">
                             <?php foreach( $wp_fields as $optgroup ) : ?>
                                 <optgroup label="<?php echo esc_attr( $optgroup['label'] ); ?>">
-                                    <?php foreach( $optgroup['options'] as $value => $label ) : ?>
-                                        <option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_attr( $label ); ?></option>
+                                    <?php foreach( $optgroup['options'] as $option ) : ?>
+                                        <option value="<?php echo esc_attr( $option['value'] ); ?>" <?php echo !$option['enabled'] ? 'disabled="disabled"' : '' ?>><?php echo esc_attr( $option['label'] ); ?></option>
                                     <?php endforeach; ?>
                                 </optgroup>
                             <?php endforeach; ?>
                         </select>
                     </div>
-                    <?php do_action('airtable_sync_metabox_mapping_wordpress_after'); ?>
+                    <?php do_action( 'airtable_sync_metabox_mapping_wordpress_after' ); ?>
                 </td>
                 <td class="col-actions">
                     <button type="button" class="btn btn-remove" @click="removeField(index)">

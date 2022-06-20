@@ -37,7 +37,11 @@ class Airtable_Sync_Taxonomy_Destination extends Airtable_Sync_Abstract_Destinat
 
 		foreach ( $taxonomies as $taxonomy ) {
 			if ( ! in_array( $taxonomy->name, $excluded, true ) ) {
-				$taxonomy_options[ $taxonomy->name ] = $taxonomy->labels->singular_name;
+				$taxonomy_options[] = array(
+					'value'   => $taxonomy->name,
+					'label'   => $taxonomy->labels->singular_name,
+					'enabled' => true,
+				);
 			}
 		}
 

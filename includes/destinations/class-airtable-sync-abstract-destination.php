@@ -30,8 +30,8 @@ class Airtable_Sync_Abstract_Destination {
 		$group      = $this->get_group();
 		$new_fields = $this->get_mapping_fields();
 		$options    = array();
-		foreach ( $new_fields as $key => $field ) {
-			$options[ $this->slug . '::' . $key ] = $field;
+		foreach ( $new_fields as $field ) {
+			$options[] = array_merge( $field, array( 'value' => $this->slug . '::' . $field['value'] ) );
 		}
 
 		$fields = array_merge_recursive(

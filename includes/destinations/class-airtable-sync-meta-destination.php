@@ -12,7 +12,6 @@ class Airtable_Sync_Meta_Destination extends Airtable_Sync_Abstract_Destination 
 	public function __construct() {
 		parent::__construct();
 		add_action( 'airtable_sync_import_record_after', array( $this, 'add_metas' ), 10, 4 );
-		add_action( 'airtable_sync_metabox_mapping_wordpress_after', array( $this, 'add_mapping_template' ) );
 	}
 
 	protected function get_group() {
@@ -23,8 +22,16 @@ class Airtable_Sync_Meta_Destination extends Airtable_Sync_Abstract_Destination 
 
 	protected function get_mapping_fields() {
 		return array(
-			'_thumbnail_id' => __( 'Featured Image' ),
-			'custom_field'  => __( 'Custom Field...' ),
+			array(
+				'value'   => '_thumbnail_id',
+				'label'   => __( 'Featured Image' ),
+				'enabled' => true,
+			),
+			array(
+				'value'   => 'custom_field',
+				'label'   => __( 'Custom Field (coming soon)' ),
+				'enabled' => false,
+			),
 		);
 	}
 
@@ -46,18 +53,6 @@ class Airtable_Sync_Meta_Destination extends Airtable_Sync_Abstract_Destination 
 				update_post_meta( $post_id, $key, $value );
 			}
 		}
-	}
-
-	public function add_mapping_template() {
-		?>
-		<?php // phpcs:ignore WordPress.WP.CapitalPDangit ?>
-		<template x-if="field.wordpress === 'meta::custom_field'">
-				<div class="airtable-sync-field form-required">
-						<label for="customfield[]"><?php esc_html_e( 'Custom Field', 'airtable-sync' ); ?></label>
-						<input x-model="field.options.name" type="text" name="customfield[]" class="regular-text ltr">
-				</div>
-		</template>
-		<?php
 	}
 }
 
