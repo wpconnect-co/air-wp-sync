@@ -49,8 +49,16 @@ function airtable_sync_activate() {
  * The code that runs during plugin deactivation.
  */
 function airtable_sync_deactivate() {
+	// flush rewrite rules
 	flush_rewrite_rules();
-	// TODO: delete scheduled events
+	// Clear hooks
+	foreach ( _get_cron_array() as $cron ) {
+		foreach ( array_keys( $cron ) as $hook ) {
+			if ( strpos( $hook, 'airtable_sync_importer_' ) === 0 ) {
+				wp_clear_scheduled_hook( $hook );
+			}
+		}
+	}
 }
 
 // Init plugin
