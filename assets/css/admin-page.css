@@ -137,7 +137,7 @@
 
 #airtable-sync-mapping .form-table thead th.col-actions,
 #airtable-sync-mapping .form-table tbody td.col-actions {
-  width: 40px;
+  width: 24px;
   text-align: center;
 }
 
@@ -157,7 +157,7 @@
 .airtable-sync-field {
   display: flex;
   flex-direction: column;
-  margin-top: 10px;
+  margin-bottom: 10px;
 }
 
 .airtable-sync-field label { margin-bottom: 4px; }
