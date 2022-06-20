@@ -7,6 +7,8 @@ class Airtable_Sync_Admin_Page {
 	/** @var array List of available importers */
 	protected $importers = array();
 
+	protected $doing_importer_save = false;
+
 	/**
 	 * Constructor
 	 */
@@ -15,14 +17,15 @@ class Airtable_Sync_Admin_Page {
 
 		add_action( 'admin_menu', array( $this, 'add_menu' ), 100 );
 		add_filter( 'plugin_action_links_' . AIRTABLE_SYNC_BASENAME, array( $this, 'plugin_action_links' ) );
+		add_filter( 'manage_atsync-importer_posts_columns', array( $this, 'admin_table_columns' ), 10, 1 );
+		add_action( 'manage_atsync-importer_posts_custom_column', array( $this, 'admin_table_columns_html' ), 10, 2 );
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'register_styles_scripts' ) );
 		add_action( 'in_admin_header', array( $this, 'in_admin_header' ) );
 		add_action( 'edit_form_top', array( $this, 'add_header' ) );
 		add_action( 'dbx_post_sidebar', array( $this, 'add_footer' ) );
+		add_action( 'save_post', array( $this, 'save_post' ), 10, 2 );
 		add_action( 'wp_ajax_airtable_sync_trigger_update', array( $this, 'trigger_update' ) );
-		add_filter( 'manage_atsync-importer_posts_columns', array( $this, 'admin_table_columns' ), 10, 1 );
-		add_action( 'manage_atsync-importer_posts_custom_column', array( $this, 'admin_table_columns_html' ), 10, 2 );
 	}
 
 	/**
@@ -245,6 +248,43 @@ class Airtable_Sync_Admin_Page {
 		wp_enqueue_style( 'airtable-sync-admin', plugins_url( 'assets/css/admin-page.css', __DIR__ ), false, AIRTABLE_SYNC_VERSION );
 		wp_enqueue_script( 'airtable-sync-alpine', plugins_url( 'assets/js/alpinejs@3.10.2.min.js', __DIR__ ), false, AIRTABLE_SYNC_VERSION, false );
 		wp_enqueue_script( 'airtable-sync-admin', plugins_url( 'assets/js/admin-page.js', __DIR__ ), array( 'airtable-sync-alpine' ), AIRTABLE_SYNC_VERSION, false );
+	}
+
+	/**
+	 * Save post
+	 */
+	public function save_post( $post_id, $post ) {
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || $post->post_type !== 'atsync-importer' || wp_is_post_revision( $post_id ) || $this->doing_importer_save ) {
+			return $post_id;
+		}
+
+		$this->doing_importer_save = true;
+
+		$settings = json_decode( stripslashes( $_POST['content'] ), true );
+		if ( isset( $settings['active'] ) && $settings['active'] === true ) {
+			$importer_posts = get_posts(
+				array(
+					'post_type'      => 'atsync-importer',
+					'post_status'    => array( 'publish' ),
+					'posts_per_page' => -1,
+				)
+			);
+
+			$active_importer_count = 1;
+			foreach ( $importer_posts as $importer_post ) {
+				if ( $importer_post->ID !== $post_id ) {
+					$settings = Airtable_Sync_Helpers::get_import_settings( $importer_post );
+					if ( isset( $settings['active'] ) && $settings['active'] === true ) {
+						if ( $active_importer_count >= 2 ) {
+							$settings['active'] = false;
+							Airtable_Sync_Helpers::set_import_settings( $importer_post->ID, $settings );
+						}
+						$active_importer_count++;
+					}
+				}
+			}
+		}
+		$this->doing_importer_save = false;
 	}
 
 	/**

@@ -17,4 +17,13 @@ class Airtable_Sync_Helpers {
 	public static function get_import_settings( $post ) {
 		return json_decode( $post->post_content, true );
 	}
+
+	public static function set_import_settings( $post_id, $settings ) {
+		return wp_update_post(
+			array(
+				'ID'           => $post_id,
+				'post_content' => json_encode( $settings ),
+			)
+		);
+	}
 }
