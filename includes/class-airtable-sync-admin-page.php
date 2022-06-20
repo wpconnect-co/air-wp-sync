@@ -320,18 +320,26 @@ class Airtable_Sync_Admin_Page {
 	 */
 	protected function get_post_types() {
 		$excluded   = array( 'attachment' );
-		$post_types = get_post_types(
+		$enabled    = array( 'page', 'post' );
+		$post_types = array();
+
+		$wp_post_types = get_post_types(
 			array(
 				'public' => true,
 			),
 			'objects'
 		);
-		$post_types = array_filter(
-			$post_types,
-			function( $post_type ) use ( $excluded ) {
-				return ! in_array( $post_type->name, $excluded, true );
+
+		foreach ( $wp_post_types as $wp_post_type ) {
+			if ( ! in_array( $wp_post_type->name, $excluded, true ) ) {
+				$post_types[] = array(
+					'value'   => $wp_post_type->name,
+					'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled ) ? ' ' . __( '(comming soon)', 'airtable-sync' ) : '' ),
+					'enabled' => in_array( $wp_post_type->name, $enabled ),
+				);
 			}
-		);
+		}
+
 		return apply_filters( 'at-sync/get_post_types', $post_types );
 	}
 
@@ -339,10 +347,19 @@ class Airtable_Sync_Admin_Page {
 	 * Get post stati
 	 */
 	protected function get_post_stati() {
-		$post_stati = get_post_stati(
+		$post_stati    = array();
+		$wp_post_stati = get_post_stati(
 			array( 'internal' => false ),
 			'objects'
 		);
+
+		foreach ( $wp_post_stati as $wp_post_status ) {
+			$post_stati[] = array(
+				'value'   => $wp_post_status->name,
+				'label'   => $wp_post_status->label,
+				'enabled' => true,
+			);
+		}
 		return apply_filters( 'at-sync/get_post_stati', $post_stati );
 	}
 
@@ -350,7 +367,15 @@ class Airtable_Sync_Admin_Page {
 	 * Get post authors
 	 */
 	protected function get_post_authors() {
-		$authors = get_users( array( 'role__in' => array( 'administrator', 'editor', 'author', 'contributor' ) ) );
+		$authors    = array();
+		$wp_authors = get_users( array( 'role__in' => array( 'administrator', 'editor', 'author', 'contributor' ) ) );
+		foreach ( $wp_authors as $wp_author ) {
+			$authors[] = array(
+				'value'   => $wp_author->ID,
+				'label'   => $wp_author->display_name,
+				'enabled' => true,
+			);
+		}
 		return apply_filters( 'at-sync/get_post_authors', $authors );
 	}
 
