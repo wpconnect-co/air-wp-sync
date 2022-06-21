@@ -16,7 +16,7 @@ if ( ! defined( 'WPINC' ) ) {
 </div>
 
 <?php if ( !$import_button_enabled ) : ?>
-    <p><?php echo esc_html__( 'You will be able to sync your Airtable content once you saved and activated the importer.', 'at-sync' ) ?></p>
+    <p><?php echo esc_html__( 'You will be able to sync your Airtable content once you have activated and published this connection.', 'at-sync' ) ?></p>
 <?php endif; ?>
 
 <div id="airtable-sync-import-stats">
