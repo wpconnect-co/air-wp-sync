@@ -15,6 +15,10 @@
   display: none;
 }
 
+#atsync-alpine-container .postbox .ui-sortable-handle {
+  pointer-events: none;
+}
+
 .wp-list-table .type-atsync-importer .row-actions .inline { display: none; }
 
 .wp-list-table .type-atsync-importer .pill-status {
@@ -117,6 +121,7 @@
 
 #airtable-sync-settings p.description { font-weight: normal; }
 
+
 #airtable-sync-mapping .inside { 
   margin-top: 0;
   padding: 0;
@@ -151,8 +156,6 @@
   text-align: center;
   padding: 24px 12px;
 }
-
-
 
 .airtable-sync-field {
   display: flex;
