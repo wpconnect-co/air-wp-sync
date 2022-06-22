@@ -77,6 +77,41 @@ function airtableSyncSettingsHandler() {
 
         var $notice = $('#atsync-validation-notice');
 
+        $(document).tooltip({
+            items: '.atsync-tooltip',
+            tooltipClass: 'arrow-bottom',
+            content: function() {
+                return $(this).attr('aria-label');
+            },
+            position: {
+                my: 'center bottom',
+                at: 'center-3 top-11',
+            },
+            open: function (event, ui) {
+                if (typeof (event.originalEvent) === 'undefined') {
+                    return false;
+                }
+                // set the tooltip offset on reveal based on tip width and offset of trigger to handle dynamic changes in overflow
+                setTimeout(function() {
+                    var leftOffset = (this.getBoundingClientRect().left - ((ui.tooltip[0].offsetWidth / 2) - 5)).toFixed(3);
+                    ui.tooltip.css('left', leftOffset + 'px');
+                }.bind(this), 100);
+    
+                var $id = ui.tooltip.attr('id');
+                $('div.ui-tooltip').not('#' + $id).remove();
+            },
+            close: function (event, ui) {
+                ui.tooltip.hover(function () {
+                    $(this).stop(true).fadeTo(400, 1);
+                },
+                function () {
+                    $(this).fadeOut('500', function() {
+                        $(this).remove();
+                    });
+                });
+            }
+        });
+
         $('#atsync-alpine-container').on('input', '.form-required', function() {
             $(this).parents('.form-required').removeClass('form-invalid');
         });

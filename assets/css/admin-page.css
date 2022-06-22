@@ -17,6 +17,12 @@
 
 #atsync-alpine-container .postbox .ui-sortable-handle {
   pointer-events: none;
+  cursor: default;
+}
+
+#atsync-alpine-container .postbox .ui-sortable-handle > span {
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 .wp-list-table .type-atsync-importer .row-actions .inline { display: none; }
@@ -121,6 +127,9 @@
 
 #airtable-sync-settings p.description { font-weight: normal; }
 
+#airtable-sync-mapping .postbox-header h2 {
+  justify-content: flex-start;
+}
 
 #airtable-sync-mapping .inside { 
   margin-top: 0;
@@ -164,6 +173,70 @@
 }
 
 .airtable-sync-field label { margin-bottom: 4px; }
+
+.atsync-tooltip {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 1rem;
+  height: 1rem;
+  margin-top: -2px;
+  background: #ecedf8;
+  border: none;
+  border-radius: 50%;
+  box-sizing: border-box;
+  color: #242748;
+  font-size: 0.5rem;
+  margin-left: 8px;
+  position: relative;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+.post-type-atsync-importer .ui-tooltip.ui-widget-content {
+	background: #3c434a;
+	border-radius: 4px;
+	color: #fff;
+  font-size: 12px;
+	max-width: 13.125rem;
+	mix-blend-mode: normal;
+	padding: 0.625rem 1rem;
+	position: absolute;
+	text-align: center;
+	z-index: 9999;
+}
+
+.post-type-atsync-importer .ui-tooltip.ui-widget-content a {
+  color: #fff;
+}
+
+.post-type-atsync-importer .ui-tooltip.ui-widget-content strong, .ui-tooltip.ui-widget-content h6 {
+  display: block;
+  font: inherit;
+  font-weight: 600;
+  margin: 0;
+}
+
+.post-type-atsync-importer .ui-tooltip.ui-widget-content.arrow-bottom::after {
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #3c434a;
+  bottom: -6px;
+  content: "";
+  margin-left: -3px;
+  position: absolute;
+}
+
+.post-type-atsync-importer .ui-tooltip.ui-widget-content.arrow-left::after {
+  border-bottom: 6px solid transparent;
+  border-right: 6px solid #3c434a;
+  border-top: 6px solid transparent;
+  content: "";
+  left: -6px;
+  margin-top: -6px;
+  position: absolute;
+  top: 50%;
+}
 
 #airtable-sync-mapping .regular-text { max-width: 25em; width: 100%; }
 

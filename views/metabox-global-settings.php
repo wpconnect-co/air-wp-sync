@@ -20,7 +20,10 @@ if ( ! defined( 'WPINC' ) ) {
     </tr>
     <tr valign="top">
         <th scope="row">
-            <label for="api_key"><?php _e( 'API Key', 'airtable-sync' ); ?></label>
+            <label for="api_key">
+                <span><?php _e( 'API Key', 'airtable-sync' ); ?></span>
+                <span class="atsync-tooltip" aria-label="<?php echo esc_attr__('Visit your Airtable <a href="https://airtable.com/account" target="_blank">account overview page</a> to generate an API key.', 'airtable-sync') ?>">?</span>
+            </label>
         </th>
         <td class="form-required">
             <input class="regular-text ltr" name="api_key" type="text" x-model="config.api_key" />
@@ -28,7 +31,10 @@ if ( ! defined( 'WPINC' ) ) {
     </tr>
     <tr valign="top">
         <th scope="row">
-            <label for="app_id"><?php _e( 'App ID', 'airtable-sync' ); ?></label>
+            <label for="app_id">
+                <span><?php _e( 'App ID', 'airtable-sync' ); ?></span>
+                <span class="atsync-tooltip" aria-label="<?php echo esc_attr__('Open your database on Airtable and look at the URL in your browser bar. The app ID is the part starting with ‘app’ and located between two slashes.', 'airtable-sync') ?>">?</span>
+            </label>
         </th>
         <td class="form-required">
             <input class="regular-text ltr" name="app_id" type="text" x-model="config.app_id" />
@@ -36,7 +42,10 @@ if ( ! defined( 'WPINC' ) ) {
     </tr>
     <tr valign="top">
         <th scope="row">
-            <label for="table"><?php _e( 'Table', 'airtable-sync' ); ?></label>
+            <label for="table">
+                <span><?php _e( 'Table ID', 'airtable-sync' ); ?></span>
+                <span class="atsync-tooltip" aria-label="<?php echo esc_attr__('Enter the name of the table from which you want to synchronize your posts. You can also use the part starting with ‘tbl’ located between two slashes in the URL.', 'airtable-sync') ?>">?</span>
+            </label>
         </th>
         <td class="form-required">
             <input class="regular-text ltr" name="table" type="text" x-model="config.table" />

@@ -172,9 +172,10 @@ class Airtable_Sync_Admin_Page {
 			'high'
 		);
 		// Mapping
+		$tooltip_html = '<span class="atsync-tooltip" aria-label="' . esc_attr__( 'Enter the name of the table from which you want to synchronize your posts. You can also use the part starting with ‘tbl’ located between two slashes in the URL.', 'airtable-sync' ) . '">?</span>';
 		add_meta_box(
 			'airtable-sync-mapping',
-			__( 'Field Mapping', 'airtable-sync' ),
+			__( 'Field Mapping', 'airtable-sync' ) . $tooltip_html,
 			array( $this, 'display_mapping_metabox' ),
 			'atsync-importer',
 			'normal',
