@@ -4,6 +4,40 @@
   padding: 30px 20px;
   background: #fff;
   border-bottom: 1px solid #ccd0d4;
+  display: flex;
+  align-items: center;
+}
+
+.airtable-sync-admin-header h2 {
+  margin: 0;
+}
+
+.airtable-sync-admin-header-logo {
+  width: 34px;
+  height: auto;
+  margin-right: 12px;
+}
+
+.airtable-sync-admin-header-wpco {
+  display: block;
+  margin-left: auto;
+}
+.airtable-sync-admin-header-wpco img {
+  width: auto;
+  height: 20px;
+}
+
+.airtable-sync-admin-header-link {
+  display: flex;
+  align-items: center;
+  color: black;
+  text-decoration: none;
+  transition: opacity 0.25s;
+}
+
+.airtable-sync-admin-header-link:hover {
+  color: black;
+  opacity: 0.7;
 }
 
 .post-type-atsync-importer .tablenav.top,
@@ -82,27 +116,6 @@
 .airtable-sync-toggle-checkbox {
 	position: absolute;
 	visibility: hidden;
-}
-
-.airtable-sync-admin-header h2 {
-  display: flex;
-  align-items: center;
-  margin: 0;
-}
-
-.airtable-sync-admin-header-logo {
-  width: 34px;
-  height: auto;
-  margin-right: 12px;
-}
-
-.airtable-sync-admin-header-wpco {
-  display: block;
-  margin-left: auto;
-}
-.airtable-sync-admin-header-wpco img {
-  width: auto;
-  height: 20px;
 }
 
 #airtable-sync-settings .inside { 
@@ -267,7 +280,6 @@
   margin-top: -2px;
 }
 
-
 #airtable-sync-import {
   display: flex;
   align-items: center;
@@ -282,7 +294,6 @@
 #airtable-sync-import-feedback {
   margin-left: 10px;
 }
-
 
 @keyframes at-sync-import-spin {
   from {

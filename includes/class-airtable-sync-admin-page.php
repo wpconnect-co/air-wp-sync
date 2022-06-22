@@ -26,6 +26,7 @@ class Airtable_Sync_Admin_Page {
 		add_action( 'dbx_post_sidebar', array( $this, 'add_footer' ) );
 		add_action( 'save_post', array( $this, 'save_post' ), 10, 2 );
 		add_action( 'wp_ajax_airtable_sync_trigger_update', array( $this, 'trigger_update' ) );
+		add_filter( 'post_updated_messages', array( $this, 'post_updated_messages' ) );
 	}
 
 	/**
@@ -293,6 +294,19 @@ class Airtable_Sync_Admin_Page {
 	}
 
 	/**
+	 * Add back link to message when connection is updated.
+	 */
+	public function post_updated_messages( $messages ) {
+		$back_link_html       = sprintf(
+			' <a href="%1$s">%2$s</a>',
+			esc_url( admin_url( 'edit.php?post_type=atsync-importer' ) ),
+			__( 'Back to list' )
+		);
+		$messages['post'][1] .= $back_link_html;
+		return $messages;
+	}
+
+	/**
 	 * Manual sync AJAX function
 	 */
 	public function trigger_update() {
@@ -430,6 +444,9 @@ class Airtable_Sync_Admin_Page {
 		return apply_filters( 'at-sync/get_post_authors', $authors );
 	}
 
+	/**
+	 * Get sync strategies
+	 */
 	protected function get_sync_strategies() {
 		return array(
 			'add'               => __( 'Add', 'airtable-sync' ),
@@ -438,6 +455,9 @@ class Airtable_Sync_Admin_Page {
 		);
 	}
 
+	/**
+	 * Get schedules
+	 */
 	protected function get_schedules() {
 		$whitelist = array( 'hourly', 'twicedaily', 'daily', 'weekly' );
 		$schedules = array();
