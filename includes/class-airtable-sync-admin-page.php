@@ -127,6 +127,7 @@ class Airtable_Sync_Admin_Page {
 						'</span>';
 				break;
 			case 'autosync':
+				var_dump( $settings );
 				$autosync = $settings['scheduled_sync']['enabled'] ?? false;
 				if ( $autosync ) {
 					echo __( 'Enabled', 'airtables-sync' );
@@ -393,7 +394,7 @@ class Airtable_Sync_Admin_Page {
 			if ( ! in_array( $wp_post_type->name, $excluded, true ) ) {
 				$post_types[] = array(
 					'value'   => $wp_post_type->name,
-					'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled ) ? ' ' . __( '(comming soon)', 'airtable-sync' ) : '' ),
+					'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled ) ? ' ' . __( '(coming soon)', 'airtable-sync' ) : '' ),
 					'enabled' => in_array( $wp_post_type->name, $enabled ),
 				);
 			}
@@ -464,14 +465,14 @@ class Airtable_Sync_Admin_Page {
 
 		foreach ( wp_get_schedules() as $key => $schedule ) {
 			if ( in_array( $key, $whitelist ) || strpos( $key, 'atsync_' ) === 0 ) {
-				$schedules[ $schedule['interval'] ] = $schedule;
+				$schedules[ $schedule['interval'] ] = array(
+					'value'   => $key,
+					'label'   => $schedule['display'],
+					'enabled' => $schedule['interval'] >= DAY_IN_SECONDS,
+				);
 			}
 		}
 		ksort( $schedules );
-
-		foreach ( $schedules as &$schedule ) {
-			$schedule['enabled'] = $schedule['interval'] >= DAY_IN_SECONDS;
-		}
 		return array_reverse( $schedules );
 	}
 }

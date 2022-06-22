@@ -72,6 +72,10 @@ class Airtable_Sync_Importer {
 			if ( false === $this->get_next_scheduled_sync() ) {
 				wp_schedule_event( time(), $this->get_scheduled_sync_recurrence(), $this->get_schedule_slug() );
 			}
+		} else {
+			if ( $this->get_next_scheduled_sync() ) {
+				wp_clear_scheduled_hook( $this->get_schedule_slug() );
+			}
 		}
 	}
 
