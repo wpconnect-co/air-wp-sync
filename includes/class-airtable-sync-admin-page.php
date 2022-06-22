@@ -127,7 +127,6 @@ class Airtable_Sync_Admin_Page {
 						'</span>';
 				break;
 			case 'autosync':
-				var_dump( $settings );
 				$autosync = $settings['scheduled_sync']['enabled'] ?? false;
 				if ( $autosync ) {
 					echo __( 'Enabled', 'airtables-sync' );
