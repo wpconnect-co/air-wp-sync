@@ -45,7 +45,8 @@
 .post-type-atsync-importer #misc-publishing-actions #visibility,
 .post-type-atsync-importer #misc-publishing-actions .edit-timestamp,
 .post-type-atsync-importer .postbox .handle-order-higher,
-.post-type-atsync-importer .postbox .handle-order-lower {
+.post-type-atsync-importer .postbox .handle-order-lower,
+.post-type-atsync-importer #show-settings-link {
   display: none;
 }
 
