@@ -38,7 +38,8 @@ function airWpSyncGetConfig() {
 
 (function($) {
     var $nonceField;
-  
+    var originalConfigJson;
+
     function init() {
         $nonceField = $('#air-wp-sync-trigger-update-nonce');
   
@@ -46,7 +47,7 @@ function airWpSyncGetConfig() {
         var $feedback = $('#air-wp-sync-import-feedback');
         var $infos = $('#air-wp-sync-import-stats');
 
-        var originalConfigJson = JSON.stringify(airWpSyncGetConfig());
+        originalConfigJson = JSON.stringify(airWpSyncGetConfig());
 
         $button.on('click', function() {
             $button.addClass('loading').attr('disabled', 'disabled');
@@ -69,11 +70,18 @@ function airWpSyncGetConfig() {
               });
         });
 
-        $(window).on('beforeunload', function() {
-            if ( originalConfigJson !== $('[name="content"]').val() ) {
-                return "You have unsaved changes.";
-            }
-        });
+        $(window).on('beforeunload', beforeUnload);
+
+        $('#delete-action,#publishing-action').on('click', function() {
+            $(window).off('beforeunload', beforeUnload);
+        })
+    }
+
+
+    function beforeUnload() {
+        if ( originalConfigJson !== $('[name="content"]').val() ) {
+            return "You have unsaved changes.";
+        }
     }
   
     $(init);
