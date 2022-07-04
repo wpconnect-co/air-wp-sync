@@ -24,6 +24,7 @@ function airWpSyncGetConfig() {
     if (!config.hasOwnProperty('scheduled_sync')) {
         config.scheduled_sync = {
             type: 'manual',
+            recurrence: '',
         };
     }
 

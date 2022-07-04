@@ -22,12 +22,15 @@
         --
     <?php endif; ?>
 </p>
-
-<h4><?php _e( 'Scheduled Next Sync', 'airwpsync' ); ?></h4>
-<p>
-    <?php if ( $next_sync ) : ?>
-        <?php echo Air_WP_Sync_Helpers::get_formatted_date_time( $next_sync ); ?>
-    <?php else : ?>
-        --
-    <?php endif; ?>
-</p>
+<template x-if="config.scheduled_sync.type === 'cron'">
+    <div>
+        <h4><?php _e( 'Scheduled Next Sync', 'airwpsync' ); ?></h4>
+        <p>
+            <?php if ( $next_sync ) : ?>
+                <?php echo Air_WP_Sync_Helpers::get_formatted_date_time( $next_sync ); ?>
+            <?php else : ?>
+                --
+            <?php endif; ?>
+        </p>
+    </div>
+</template>
