@@ -464,10 +464,11 @@ class Airtable_Sync_Admin_Page {
 
 		foreach ( wp_get_schedules() as $key => $schedule ) {
 			if ( in_array( $key, $whitelist ) || strpos( $key, 'atsync_' ) === 0 ) {
+				$enabled                            = $schedule['interval'] >= DAY_IN_SECONDS;
 				$schedules[ $schedule['interval'] ] = array(
 					'value'   => $key,
-					'label'   => $schedule['display'],
-					'enabled' => $schedule['interval'] >= DAY_IN_SECONDS,
+					'label'   => $schedule['display'] . ( ! $enabled ? ' ' . __( '(coming soon)', 'airtable-sync' ) : '' ),
+					'enabled' => $enabled,
 				);
 			}
 		}
