@@ -3,7 +3,7 @@
 /**
  * Post Destination
  */
-class Airtable_Sync_Post_Destination extends Airtable_Sync_Abstract_Destination {
+class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 	protected $slug = 'post';
 
 	/**
@@ -11,7 +11,7 @@ class Airtable_Sync_Post_Destination extends Airtable_Sync_Abstract_Destination 
 	 */
 	public function __construct() {
 		parent::__construct();
-		add_filter( 'airtable_sync_import_post_data', array( $this, 'add_to_post_data' ), 20, 3 );
+		add_filter( 'air_wp_sync_import_post_data', array( $this, 'add_to_post_data' ), 20, 3 );
 	}
 
 	protected function get_group() {
@@ -73,4 +73,4 @@ class Airtable_Sync_Post_Destination extends Airtable_Sync_Abstract_Destination 
 	}
 }
 
-new Airtable_Sync_Post_Destination();
+new Air_WP_Sync_Post_Destination();

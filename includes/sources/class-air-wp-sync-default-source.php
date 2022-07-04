@@ -3,7 +3,7 @@
 /**
  * Default Source
  */
-class Airtable_Sync_Default_Source {
+class Air_WP_Sync_Default_Source {
 	/** @var Parsedown parsedown */
 	protected $parsedown;
 
@@ -13,7 +13,7 @@ class Airtable_Sync_Default_Source {
 	public function __construct() {
 		$this->parsedown = new Parsedown();
 
-		add_filter( 'airtable_sync_import_record_fields', array( $this, 'convert_fields' ), 10, 2 );
+		add_filter( 'air_wp_sync_import_record_fields', array( $this, 'convert_fields' ), 10, 2 );
 	}
 
 	/**
@@ -64,4 +64,4 @@ class Airtable_Sync_Default_Source {
 	}
 }
 
-new Airtable_Sync_Default_Source();
+new Air_WP_Sync_Default_Source();

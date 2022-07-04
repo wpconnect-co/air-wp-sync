@@ -3,7 +3,7 @@
 /**
  * Taxonomy Destination
  */
-class Airtable_Sync_Taxonomy_Destination extends Airtable_Sync_Abstract_Destination {
+class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination {
 	protected $importer = null;
 
 	protected $slug = 'taxonomy';
@@ -13,7 +13,7 @@ class Airtable_Sync_Taxonomy_Destination extends Airtable_Sync_Abstract_Destinat
 	 */
 	public function __construct() {
 		parent::__construct();
-		add_action( 'airtable_sync_import_record_after', array( $this, 'import' ), 10, 4 );
+		add_action( 'air_wp_sync_import_record_after', array( $this, 'import' ), 10, 4 );
 	}
 
 
@@ -41,7 +41,7 @@ class Airtable_Sync_Taxonomy_Destination extends Airtable_Sync_Abstract_Destinat
 				$enabled            = in_array( $taxonomy->name, $whitelist, true );
 				$taxonomy_options[] = array(
 					'value'   => $taxonomy->name,
-					'label'   => sprintf( '%s (%s)', $taxonomy->labels->singular_name, $taxonomy->name ) . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'airtable-sync' ) : '' ),
+					'label'   => sprintf( '%s (%s)', $taxonomy->labels->singular_name, $taxonomy->name ) . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'airwpsync' ) : '' ),
 					'enabled' => $enabled,
 				);
 			}
@@ -103,4 +103,4 @@ class Airtable_Sync_Taxonomy_Destination extends Airtable_Sync_Abstract_Destinat
 	}
 }
 
-new Airtable_Sync_Taxonomy_Destination();
+new Air_WP_Sync_Taxonomy_Destination();

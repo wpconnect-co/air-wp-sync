@@ -3,7 +3,7 @@
 /**
  * Plugin Main class
  */
-class Airtable_Sync {
+class Air_WP_Sync {
 	protected $importers = array();
 
 	/**
@@ -24,12 +24,12 @@ class Airtable_Sync {
 
 		// Admin
 		if ( is_admin() ) {
-			new Airtable_Sync_Admin_Page( $this->importers );
+			new Air_WP_Sync_Admin_Page( $this->importers );
 		}
 
 		// Initalize WP_CLI only in cli mode
 		if ( class_exists( 'WP_CLI' ) ) {
-			WP_CLI::add_command( 'airtable-sync', new Airtable_Sync_CLI( $this->importers ) );
+			WP_CLI::add_command( 'air-wp-sync', new Air_WP_Sync_CLI( $this->importers ) );
 		}
 	}
 
@@ -37,7 +37,7 @@ class Airtable_Sync {
 	 * Load translations
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain( 'airtable-sync', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+		load_plugin_textdomain( 'air-wp-sync', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	}
 
 	/**
@@ -45,19 +45,19 @@ class Airtable_Sync {
 	 */
 	protected function setup() {
 		register_post_type(
-			'atsync-importer',
+			'airwpsync-connection',
 			array(
 				'labels'          => array(
-					'name'               => __( 'Connections', 'airtable-sync' ),
-					'singular_name'      => __( 'Connection', 'airtable-sync' ),
-					'add_new'            => __( 'Add New', 'airtable-sync' ),
-					'add_new_item'       => __( 'Add New Connection', 'airtable-sync' ),
-					'edit_item'          => __( 'Edit Connection', 'airtable-sync' ),
-					'new_item'           => __( 'New Connection', 'airtable-sync' ),
-					'view_item'          => __( 'View Connection', 'airtable-sync' ),
-					'search_items'       => __( 'Search Connections', 'airtable-sync' ),
-					'not_found'          => __( 'No Connections found', 'airtable-sync' ),
-					'not_found_in_trash' => __( 'No Connections found in Trash', 'airtable-sync' ),
+					'name'               => __( 'Connections', 'airwpsync' ),
+					'singular_name'      => __( 'Connection', 'airwpsync' ),
+					'add_new'            => __( 'Add New', 'airwpsync' ),
+					'add_new_item'       => __( 'Add New Connection', 'airwpsync' ),
+					'edit_item'          => __( 'Edit Connection', 'airwpsync' ),
+					'new_item'           => __( 'New Connection', 'airwpsync' ),
+					'view_item'          => __( 'View Connection', 'airwpsync' ),
+					'search_items'       => __( 'Search Connections', 'airwpsync' ),
+					'not_found'          => __( 'No Connections found', 'airwpsync' ),
+					'not_found_in_trash' => __( 'No Connections found in Trash', 'airwpsync' ),
 				),
 				'public'          => false,
 				'show_ui'         => true,
@@ -75,17 +75,17 @@ class Airtable_Sync {
 		return array_merge(
 			$schedules,
 			array(
-				'atsync_fiveminutes'   => array(
+				'airwpsync_fiveminutes'   => array(
 					'interval' => 300,
-					'display'  => __( 'Every 5 minutes', 'airtable-sync' ),
+					'display'  => __( 'Every 5 minutes', 'airwpsync' ),
 				),
-				'atsync_tenminutes'    => array(
+				'airwpsync_tenminutes'    => array(
 					'interval' => 600,
-					'display'  => __( 'Every 10 minutes', 'airtable-sync' ),
+					'display'  => __( 'Every 10 minutes', 'airwpsync' ),
 				),
-				'atsync_thirtyminutes' => array(
+				'airwpsync_thirtyminutes' => array(
 					'interval' => 1800,
-					'display'  => __( 'Every 30 minutes', 'airtable-sync' ),
+					'display'  => __( 'Every 30 minutes', 'airwpsync' ),
 				),
 			)
 		);
@@ -94,17 +94,17 @@ class Airtable_Sync {
 	protected function load_importers() {
 		$importer_posts = get_posts(
 			array(
-				'post_type'      => 'atsync-importer',
+				'post_type'      => 'airwpsync-connection',
 				'post_status'    => array( 'publish' ),
 				'posts_per_page' => -1,
 			)
 		);
 
 		foreach ( $importer_posts as $importer_post ) {
-			$raw_settings = Airtable_Sync_Helpers::get_import_settings( $importer_post );
+			$raw_settings = Air_WP_Sync_Helpers::get_import_settings( $importer_post );
 
 			try {
-				$importer          = new Airtable_Sync_Importer( $importer_post );
+				$importer          = new Air_WP_Sync_Importer( $importer_post );
 				$this->importers[] = $importer;
 			} catch ( Exception $e ) {
 				// TODO handle exception

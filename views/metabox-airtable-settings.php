@@ -10,8 +10,8 @@ if ( ! defined( 'WPINC' ) ) {
     <tr valign="top">
         <th scope="row">
             <label for="api_key">
-                <span><?php _e( 'API Key', 'airtable-sync' ); ?></span>
-                <span class="atsync-tooltip" aria-label="<?php echo esc_attr__('Visit your Airtable <a href="https://airtable.com/account" target="_blank">account overview page</a> to generate an API key.', 'airtable-sync') ?>">?</span>
+                <span><?php _e( 'API Key', 'airwpsync' ); ?></span>
+                <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__('Visit your Airtable <a href="https://airtable.com/account" target="_blank">account overview page</a> to generate an API key.', 'airwpsync') ?>">?</span>
             </label>
         </th>
         <td class="form-required">
@@ -21,8 +21,8 @@ if ( ! defined( 'WPINC' ) ) {
     <tr valign="top">
         <th scope="row">
             <label for="app_id">
-                <span><?php _e( 'App ID', 'airtable-sync' ); ?></span>
-                <span class="atsync-tooltip" aria-label="<?php echo esc_attr__('Open your database on Airtable and look at the URL in your browser bar. The app ID is the part starting with ‘app’ and located between two slashes.', 'airtable-sync') ?>">?</span>
+                <span><?php _e( 'App ID', 'airwpsync' ); ?></span>
+                <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__('Open your database on Airtable and look at the URL in your browser bar. The app ID is the part starting with ‘app’ and located between two slashes.', 'airwpsync') ?>">?</span>
             </label>
         </th>
         <td class="form-required">
@@ -32,8 +32,8 @@ if ( ! defined( 'WPINC' ) ) {
     <tr valign="top">
         <th scope="row">
             <label for="table">
-                <span><?php _e( 'Table ID', 'airtable-sync' ); ?></span>
-                <span class="atsync-tooltip" aria-label="<?php echo esc_attr__('Enter the name of the table from which you want to synchronize your posts. You can also use the part starting with ‘tbl’ located between two slashes in the URL.', 'airtable-sync') ?>">?</span>
+                <span><?php _e( 'Table ID', 'airwpsync' ); ?></span>
+                <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__('Enter the name of the table from which you want to synchronize your posts. You can also use the part starting with ‘tbl’ located between two slashes in the URL.', 'airwpsync') ?>">?</span>
             </label>
         </th>
         <td class="form-required">

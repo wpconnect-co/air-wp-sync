@@ -3,7 +3,7 @@
 /**
  * Helper functions
  */
-class Airtable_Sync_Helpers {
+class Air_WP_Sync_Helpers {
 	/**
 	 * Get properly formatted date for WP, with locale and timezone
 	 */
@@ -22,7 +22,7 @@ class Airtable_Sync_Helpers {
 		return wp_update_post(
 			array(
 				'ID'           => $post_id,
-				'post_content' => json_encode( $settings ),
+				'post_content' => wp_json_encode( $settings ),
 			)
 		);
 	}

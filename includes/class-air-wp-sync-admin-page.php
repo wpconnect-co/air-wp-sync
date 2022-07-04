@@ -3,7 +3,7 @@
 /**
  * Admin Page class
  */
-class Airtable_Sync_Admin_Page {
+class Air_WP_Sync_Admin_Page {
 	/** @var array List of available importers */
 	protected $importers = array();
 
@@ -16,16 +16,16 @@ class Airtable_Sync_Admin_Page {
 		$this->importers = $importers;
 
 		add_action( 'admin_menu', array( $this, 'add_menu' ), 100 );
-		add_filter( 'plugin_action_links_' . AIRTABLE_SYNC_BASENAME, array( $this, 'plugin_action_links' ) );
-		add_filter( 'manage_atsync-importer_posts_columns', array( $this, 'admin_table_columns' ), 10, 1 );
-		add_action( 'manage_atsync-importer_posts_custom_column', array( $this, 'admin_table_columns_html' ), 10, 2 );
+		add_filter( 'plugin_action_links_' . AIR_WP_SYNC_BASENAME, array( $this, 'plugin_action_links' ) );
+		add_filter( 'manage_airwpsync-connection_posts_columns', array( $this, 'admin_table_columns' ), 10, 1 );
+		add_action( 'manage_airwpsync-connection_posts_custom_column', array( $this, 'admin_table_columns_html' ), 10, 2 );
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'register_styles_scripts' ) );
 		add_action( 'in_admin_header', array( $this, 'in_admin_header' ) );
 		add_action( 'edit_form_top', array( $this, 'add_header' ) );
 		add_action( 'dbx_post_sidebar', array( $this, 'add_footer' ) );
 		add_action( 'save_post', array( $this, 'save_post' ), 10, 2 );
-		add_action( 'wp_ajax_airtable_sync_trigger_update', array( $this, 'trigger_update' ) );
+		add_action( 'wp_ajax_air_wp_sync_trigger_update', array( $this, 'trigger_update' ) );
 		add_filter( 'post_updated_messages', array( $this, 'post_updated_messages' ) );
 	}
 
@@ -34,8 +34,8 @@ class Airtable_Sync_Admin_Page {
 	 */
 	public function in_admin_header() {
 		$screen = get_current_screen();
-		if ( 'atsync-importer' === $screen->post_type ) {
-			include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/header.php';
+		if ( 'airwpsync-connection' === $screen->post_type ) {
+			include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/header.php';
 		}
 	}
 
@@ -43,11 +43,11 @@ class Airtable_Sync_Admin_Page {
 	 * Output wrapper opening for alpinejs x-data
 	 */
 	public function add_header( $post ) {
-		if ( 'atsync-importer' === get_post_type() ) {
-			$json = json_encode( Airtable_Sync_Helpers::get_import_settings( $post ) );
-			echo '<script>window.atSyncImporterData = ' . $json . ';</script>';
-			echo '<div id="atsync-alpine-container" x-data="airtableSyncSettingsHandler">';
-			echo '<div id="atsync-validation-notice" class="notice notice-error" style="display:none"><p><strong>' . __( 'Error:', 'at-sync' ) . '</strong> ' . __( 'Some required fields are missing.', 'at-sync' ) . '</p></div>';
+		if ( 'airwpsync-connection' === get_post_type() ) {
+			$json = wp_json_encode( Air_WP_Sync_Helpers::get_import_settings( $post ) );
+			echo '<script>window.airwpsyncImporterData = ' . $json . ';</script>';
+			echo '<div id="airwpsync-alpine-container" x-data="airWpSyncSettingsHandler">';
+			echo '<div id="airwpsync-validation-notice" class="notice notice-error" style="display:none"><p><strong>' . __( 'Error:', 'airwpsync' ) . '</strong> ' . __( 'Some required fields are missing.', 'airwpsync' ) . '</p></div>';
 		}
 	}
 
@@ -55,7 +55,7 @@ class Airtable_Sync_Admin_Page {
 	 * Output wrapper closing for alpinejs x-data
 	 */
 	public function add_footer() {
-		if ( 'atsync-importer' === get_post_type() ) {
+		if ( 'airwpsync-connection' === get_post_type() ) {
 			echo '</div>';
 		}
 	}
@@ -65,26 +65,26 @@ class Airtable_Sync_Admin_Page {
 	 */
 	public function add_menu() {
 		add_menu_page(
-			__( 'Airtable Sync', 'airtable-sync' ),
-			__( 'Airtable Sync', 'airtable-sync' ),
-			apply_filters( 'airtable_sync_manage_options_capability', 'manage_options' ),
-			'edit.php?post_type=atsync-importer',
+			__( 'Air WP Sync', 'airwpsync' ),
+			__( 'Air WP Sync', 'airwpsync' ),
+			apply_filters( 'air_wp_sync_manage_options_capability', 'manage_options' ),
+			'edit.php?post_type=airwpsync-connection',
 			false,
 			'data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHZpZXdCb3g9IjAgMCA0MyAzNiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+CiAgICA8cGF0aCBkPSJNMTksMC40TDMuMSw3Yy0wLjksMC40LTAuOSwxLjYsMCwyTDE5LDE1LjNjMS40LDAuNiwzLDAuNiw0LjMsMEwzOS4zLDljMC45LTAuNCwwLjktMS42LDAtMkwyMy41LDAuNCBDMjItMC4xLDIwLjQtMC4xLDE5LDAuNCAiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgogICAgPHBhdGggZD0iTTIyLjYsMTguN3YxNS43YzAsMC43LDAuOCwxLjMsMS41LDFsMTcuNy02LjkgYzAuNC0wLjIsMC43LTAuNiwwLjctMVYxMS44YzAtMC43LTAuOC0xLjMtMS41LTFsLTE3LjcsNi45QzIyLjksMTcuOSwyMi42LDE4LjMsMjIuNiwxOC43IiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KICAgIDxwYXRoIGQ9Ik0xOC41LDE5LjVsLTUuMywyLjVsLTAuNSwwLjNMMS42LDI3LjYgQzAuOSwyOCwwLDI3LjUsMCwyNi43VjExLjljMC0wLjMsMC4xLTAuNSwwLjMtMC43QzAuNCwxMS4xLDAuNSwxMSwwLjYsMTFjMC4zLTAuMiwwLjYtMC4yLDEtMC4xbDE2LjgsNi43IEMxOS4zLDE3LjksMTkuMywxOS4xLDE4LjUsMTkuNSIgZmlsbD0iY3VycmVudENvbG9yIi8+Cjwvc3ZnPg=='
 		);
 		add_submenu_page(
-			'edit.php?post_type=atsync-importer',
-			__( 'All Connections', 'airtable-sync' ),
-			__( 'All Connections', 'airtable-sync' ),
-			apply_filters( 'airtable_sync_manage_options_capability', 'manage_options' ),
-			'edit.php?post_type=atsync-importer'
+			'edit.php?post_type=airwpsync-connection',
+			__( 'All Connections', 'airwpsync' ),
+			__( 'All Connections', 'airwpsync' ),
+			apply_filters( 'air_wp_sync_manage_options_capability', 'manage_options' ),
+			'edit.php?post_type=airwpsync-connection'
 		);
 		add_submenu_page(
-			'edit.php?post_type=atsync-importer',
-			__( 'Add New', 'airtable-sync' ),
-			__( 'Add New', 'airtable-sync' ),
-			apply_filters( 'airtable_sync_manage_options_capability', 'manage_options' ),
-			'post-new.php?post_type=atsync-importer'
+			'edit.php?post_type=airwpsync-connection',
+			__( 'Add New', 'airwpsync' ),
+			__( 'Add New', 'airwpsync' ),
+			apply_filters( 'air_wp_sync_manage_options_capability', 'manage_options' ),
+			'post-new.php?post_type=airwpsync-connection'
 		);
 	}
 
@@ -95,7 +95,7 @@ class Airtable_Sync_Admin_Page {
 		return array_merge(
 			$links,
 			array(
-				'settings' => '<a href="' . admin_url( 'edit.php?post_type=atsync-importer' ) . '">' . esc_html__( 'Settings', 'airtable-sync' ) . '</a>',
+				'settings' => '<a href="' . admin_url( 'edit.php?post_type=airwpsync-connection' ) . '">' . esc_html__( 'Settings', 'airwpsync' ) . '</a>',
 			)
 		);
 	}
@@ -107,10 +107,10 @@ class Airtable_Sync_Admin_Page {
 		$columns = array(
 			'cb'            => $_columns['cb'],
 			'title'         => $_columns['title'],
-			'modified-date' => __( 'Last Modified Date', 'airtable-sync' ),
-			'post-type'     => __( 'Post Type', 'airtable-sync' ),
-			'sync-date'     => __( 'Last Synced Date', 'airtable-sync' ),
-			'sync-trigger'  => __( 'Sync Trigger', 'airtable-sync' ),
+			'modified-date' => __( 'Last Modified Date', 'airwpsync' ),
+			'post-type'     => __( 'Post Type', 'airwpsync' ),
+			'sync-date'     => __( 'Last Synced Date', 'airwpsync' ),
+			'sync-trigger'  => __( 'Sync Trigger', 'airwpsync' ),
 		);
 		return $columns;
 	}
@@ -124,7 +124,7 @@ class Airtable_Sync_Admin_Page {
 	 */
 	public function admin_table_columns_html( $column_name, $post_id ) {
 		$post     = get_post( $post_id );
-		$settings = Airtable_Sync_Helpers::get_import_settings( $post );
+		$settings = Air_WP_Sync_Helpers::get_import_settings( $post );
 		switch ( $column_name ) {
 			case 'post-type':
 				$post_type        = $settings['post_type'] ?? '';
@@ -137,10 +137,10 @@ class Airtable_Sync_Admin_Page {
 			case 'sync-trigger':
 				$type = $settings['scheduled_sync']['type'] ?? 'manual';
 				if ( 'manual' === $type ) {
-					echo __( 'Manual only', 'airtables-sync' );
+					echo __( 'Manual only', 'airwpsync' );
 				}
 				if ( 'cron' === $type ) {
-					echo __( 'Recurring', 'airtables-sync' );
+					echo __( 'Recurring', 'airwpsync' );
 					$recurrence = $settings['scheduled_sync']['recurrence'] ?? false;
 					if ( $recurrence ) {
 						$schedules = wp_get_schedules();
@@ -154,11 +154,11 @@ class Airtable_Sync_Admin_Page {
 				break;
 			case 'sync-date':
 				$last_updated = get_post_meta( $post_id, 'last_updated', true );
-				echo esc_html( $last_updated ? Airtable_Sync_Helpers::get_formatted_date_time( $last_updated ) : '--' );
+				echo esc_html( $last_updated ? Air_WP_Sync_Helpers::get_formatted_date_time( $last_updated ) : '--' );
 				break;
 			case 'modified-date':
 				$last_modified = $post->post_modified_gmt;
-				echo esc_html( $last_modified ? Airtable_Sync_Helpers::get_formatted_date_time( $last_modified ) : '--' );
+				echo esc_html( $last_modified ? Air_WP_Sync_Helpers::get_formatted_date_time( $last_modified ) : '--' );
 				break;
 		}
 	}
@@ -169,46 +169,46 @@ class Airtable_Sync_Admin_Page {
 	public function add_meta_boxes() {
 		// Settings
 		add_meta_box(
-			'airtable-sync-global-settings',
-			__( 'Global Airtable Settings', 'airtable-sync' ),
-			array( $this, 'display_global_settings_metabox' ),
-			'atsync-importer',
+			'air-wp-sync-global-settings',
+			__( 'Airtable Settings', 'airwpsync' ),
+			array( $this, 'display_airtable_settings_metabox' ),
+			'airwpsync-connection',
 			'normal',
 			'high'
 		);
 		// Post Settings
 		add_meta_box(
-			'airtable-sync-post-settings',
-			__( 'Import As...', 'airtable-sync' ),
+			'air-wp-sync-post-settings',
+			__( 'Import As...', 'airwpsync' ),
 			array( $this, 'display_post_settings_metabox' ),
-			'atsync-importer',
+			'airwpsync-connection',
 			'normal',
 			'high'
 		);
 		// Mapping
-		$tooltip_html = '<span class="atsync-tooltip" aria-label="' . esc_attr__( 'Add all the Airtable fields you want to synchronize and then select the corresponding data types where they will be imported into your article. Make sure the column names are entered identically to your database', 'airtable-sync' ) . '">?</span>';
+		$tooltip_html = '<span class="airwpsync-tooltip" aria-label="' . esc_attr__( 'Add all the Airtable fields you want to synchronize and then select the corresponding data types where they will be imported into your article. Make sure the column names are entered identically to your database', 'airwpsync' ) . '">?</span>';
 		add_meta_box(
-			'airtable-sync-mapping',
-			__( 'Field Mapping', 'airtable-sync' ) . $tooltip_html,
+			'air-wp-sync-mapping',
+			__( 'Field Mapping', 'airwpsync' ) . $tooltip_html,
 			array( $this, 'display_mapping_metabox' ),
-			'atsync-importer',
+			'airwpsync-connection',
 			'normal',
 			'high'
 		);
 		// Import Infos
 		add_meta_box(
-			'airtable-sync-infos',
-			__( 'Actions', 'airtable-sync' ),
+			'air-wp-sync-infos',
+			__( 'Actions', 'airwpsync' ),
 			array( $this, 'display_side_metabox' ),
-			'atsync-importer',
+			'airwpsync-connection',
 			'side'
 		);
 		// Sync Settings
 		add_meta_box(
-			'airtable-sync-sync-settings',
-			__( 'Sync Settings', 'airtable-sync' ),
+			'air-wp-sync-sync-settings',
+			__( 'Sync Settings', 'airwpsync' ),
 			array( $this, 'display_sync_metabox' ),
-			'atsync-importer',
+			'airwpsync-connection',
 			'normal'
 		);
 	}
@@ -216,16 +216,16 @@ class Airtable_Sync_Admin_Page {
 	/**
 	 * Output global settings metabox HTML
 	 */
-	public function display_global_settings_metabox( $post ) {
-		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-global-settings.php';
+	public function display_airtable_settings_metabox( $post ) {
+		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-airtable-settings.php';
 	}
 
 	/**
 	 * Output mapping metabox HTML
 	 */
 	public function display_mapping_metabox( $post ) {
-		$wp_fields = apply_filters( 'airtable_sync_wp_fields', array() );
-		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-mapping.php';
+		$wp_fields = apply_filters( 'air_wp_sync_wp_fields', array() );
+		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-mapping.php';
 	}
 
 	/**
@@ -235,16 +235,16 @@ class Airtable_Sync_Admin_Page {
 		$post_types   = $this->get_post_types();
 		$post_stati   = $this->get_post_stati();
 		$post_authors = $this->get_post_authors();
-		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-post-settings.php';
+		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-post-settings.php';
 	}
 
 	/**
 	 * Output side metabox HTML
 	 */
 	public function display_side_metabox( $post ) {
-		$raw_settings          = Airtable_Sync_Helpers::get_import_settings( $post );
+		$raw_settings          = Air_WP_Sync_Helpers::get_import_settings( $post );
 		$import_button_enabled = get_post_status( $post->ID ) === 'publish';
-		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-side.php';
+		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-side.php';
 	}
 
 	/**
@@ -253,19 +253,19 @@ class Airtable_Sync_Admin_Page {
 	public function display_sync_metabox( $post ) {
 		$sync_strategies = $this->get_sync_strategies();
 		$schedules       = $this->get_schedules();
-		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-sync.php';
+		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-sync.php';
 	}
 
 	/**
 	 * Register admin styles and scripts
 	 */
 	public function register_styles_scripts() {
-		wp_enqueue_style( 'airtable-sync-admin', plugins_url( 'assets/css/admin-page.css', __DIR__ ), false, AIRTABLE_SYNC_VERSION );
+		wp_enqueue_style( 'air-wp-sync-admin', plugins_url( 'assets/css/admin-page.css', __DIR__ ), false, AIR_WP_SYNC_VERSION );
 
 		$screen = get_current_screen();
-		if ( is_object( $screen ) && 'atsync-importer' == $screen->id ) {
-			wp_enqueue_script( 'airtable-sync-alpine', plugins_url( 'assets/js/alpinejs@3.10.2.min.js', __DIR__ ), false, AIRTABLE_SYNC_VERSION, false );
-			wp_enqueue_script( 'airtable-sync-admin', plugins_url( 'assets/js/admin-page.js', __DIR__ ), array( 'airtable-sync-alpine' ), AIRTABLE_SYNC_VERSION, false );
+		if ( is_object( $screen ) && 'airwpsync-connection' == $screen->id ) {
+			wp_enqueue_script( 'air-wp-sync-alpine', plugins_url( 'assets/js/alpinejs@3.10.2.min.js', __DIR__ ), false, AIR_WP_SYNC_VERSION, false );
+			wp_enqueue_script( 'air-wp-sync-admin', plugins_url( 'assets/js/admin-page.js', __DIR__ ), array( 'air-wp-sync-alpine' ), AIR_WP_SYNC_VERSION, false );
 		}
 	}
 
@@ -273,20 +273,20 @@ class Airtable_Sync_Admin_Page {
 	 * Save post
 	 */
 	public function save_post( $post_id, $post ) {
-		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || $post->post_type !== 'atsync-importer' || wp_is_post_revision( $post_id ) || $this->doing_importer_save ) {
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || $post->post_type !== 'airwpsync-connection' || wp_is_post_revision( $post_id ) || $this->doing_importer_save ) {
 			return $post_id;
 		}
 
 		$this->doing_importer_save = true;
 
-		$old_settings = Airtable_Sync_Helpers::get_import_settings( $post );
-		$new_settings = json_decode( stripslashes( $_POST['content'] ), true );
+		$old_settings = Air_WP_Sync_Helpers::get_import_settings( $post );
+		$new_settings = json_decode( stripslashes( $_POST['content'] ?? '' ), true );
 
 		// Limit active importers
 		if ( isset( $new_settings['scheduled_sync']['type'] ) && $new_settings['scheduled_sync']['type'] !== 'manual' ) {
 			$importer_posts        = get_posts(
 				array(
-					'post_type'      => 'atsync-importer',
+					'post_type'      => 'airwpsync-connection',
 					'post_status'    => array( 'publish' ),
 					'posts_per_page' => -1,
 				)
@@ -294,11 +294,11 @@ class Airtable_Sync_Admin_Page {
 			$active_importer_count = 1;
 			foreach ( $importer_posts as $importer_post ) {
 				if ( $importer_post->ID !== $post_id ) {
-					$settings = Airtable_Sync_Helpers::get_import_settings( $importer_post );
+					$settings = Air_WP_Sync_Helpers::get_import_settings( $importer_post );
 					if ( isset( $new_settings['scheduled_sync']['type'] ) && $new_settings['scheduled_sync']['type'] !== 'manual' ) {
 						if ( $active_importer_count >= 2 ) {
 							$settings['scheduled_sync']['type'] = 'manual';
-							Airtable_Sync_Helpers::set_import_settings( $importer_post->ID, $settings );
+							Air_WP_Sync_Helpers::set_import_settings( $importer_post->ID, $settings );
 						}
 						$active_importer_count++;
 					}
@@ -307,7 +307,7 @@ class Airtable_Sync_Admin_Page {
 		}
 
 		// Clear schedule
-		wp_clear_scheduled_hook( 'airtable_sync_importer_' . $post->ID );
+		wp_clear_scheduled_hook( 'air_wp_sync_importer_' . $post->ID );
 		$this->doing_importer_save = false;
 	}
 
@@ -317,7 +317,7 @@ class Airtable_Sync_Admin_Page {
 	public function post_updated_messages( $messages ) {
 		$back_link_html       = sprintf(
 			' <a href="%1$s">%2$s</a>',
-			esc_url( admin_url( 'edit.php?post_type=atsync-importer' ) ),
+			esc_url( admin_url( 'edit.php?post_type=airwpsync-connection' ) ),
 			__( 'Back to list' )
 		);
 		$messages['post'][1] .= $back_link_html;
@@ -333,10 +333,10 @@ class Airtable_Sync_Admin_Page {
 			wp_die();
 		}
 		// Nonce check
-		check_ajax_referer( 'airtable-sync-trigger-update', 'nonce' );
+		check_ajax_referer( 'air-wp-sync-trigger-update', 'nonce' );
 
 		$importer_id = (int) $_POST['importer'] ?? 0;
-		$nonce       = wp_create_nonce( 'airtable-sync-trigger-update' );
+		$nonce       = wp_create_nonce( 'air-wp-sync-trigger-update' );
 
 		try {
 			$importer = $this->get_importer_by_id( $importer_id );
@@ -352,7 +352,7 @@ class Airtable_Sync_Admin_Page {
 				array(
 					'nonce'     => $nonce,
 					'infosHtml' => $this->get_stats_html( $importer->get_id() ),
-					'feedback'  => __( 'Finished!', 'airtable-sync' ),
+					'feedback'  => __( 'Finished!', 'airwpsync' ),
 				)
 			);
 		} catch ( Exception $e ) {
@@ -360,7 +360,7 @@ class Airtable_Sync_Admin_Page {
 				array(
 					'nonce'     => $nonce,
 					'infosHtml' => $this->get_stats_html( $importer->get_id(), $e->getMessage() ),
-					'feedback'  => __( 'Finished with errors.', 'airtable-sync' ),
+					'feedback'  => __( 'Finished with errors.', 'airwpsync' ),
 				)
 			);
 		}
@@ -386,9 +386,9 @@ class Airtable_Sync_Admin_Page {
 		ob_start();
 		$status       = get_post_meta( $importer_id, 'status', true );
 		$last_updated = get_post_meta( $importer_id, 'last_updated', true );
-		$next_sync    = wp_next_scheduled( 'airtable_sync_importer_' . $importer_id );
+		$next_sync    = wp_next_scheduled( 'air_wp_sync_importer_' . $importer_id );
 		$last_error   = $last_error ?: get_post_meta( $importer_id, 'last_error', true );
-		include AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-side/infos.php';
+		include AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-side/infos.php';
 		return ob_get_clean();
 	}
 
@@ -411,7 +411,7 @@ class Airtable_Sync_Admin_Page {
 			if ( ! in_array( $wp_post_type->name, $excluded, true ) ) {
 				$post_types[] = array(
 					'value'   => $wp_post_type->name,
-					'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled ) ? ' ' . __( '(Pro version, coming soon)', 'airtable-sync' ) : '' ),
+					'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled ) ? ' ' . __( '(Pro version, coming soon)', 'airwpsync' ) : '' ),
 					'enabled' => in_array( $wp_post_type->name, $enabled ),
 				);
 			}
@@ -423,7 +423,7 @@ class Airtable_Sync_Admin_Page {
 			'enabled' => false,
 		);
 
-		return apply_filters( 'at-sync/get_post_types', $post_types );
+		return apply_filters( 'airwpsync/get_post_types', $post_types );
 	}
 
 	/**
@@ -441,11 +441,11 @@ class Airtable_Sync_Admin_Page {
 			$enabled      = in_array( $wp_post_status->name, $whitelist );
 			$post_stati[] = array(
 				'value'   => $wp_post_status->name,
-				'label'   => $wp_post_status->label . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'airtable-sync' ) : '' ),
+				'label'   => $wp_post_status->label . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'airwpsync' ) : '' ),
 				'enabled' => $enabled,
 			);
 		}
-		return apply_filters( 'at-sync/get_post_stati', $post_stati );
+		return apply_filters( 'airwpsync/get_post_stati', $post_stati );
 	}
 
 	/**
@@ -461,7 +461,7 @@ class Airtable_Sync_Admin_Page {
 				'enabled' => true,
 			);
 		}
-		return apply_filters( 'at-sync/get_post_authors', $authors );
+		return apply_filters( 'airwpsync/get_post_authors', $authors );
 	}
 
 	/**
@@ -469,9 +469,9 @@ class Airtable_Sync_Admin_Page {
 	 */
 	protected function get_sync_strategies() {
 		return array(
-			'add'               => __( 'Add', 'airtable-sync' ),
-			'add_update'        => __( 'Add & Update', 'airtable-sync' ),
-			'add_update_delete' => __( 'Add, Update & Delete', 'airtable-sync' ),
+			'add'               => __( 'Add', 'airwpsync' ),
+			'add_update'        => __( 'Add & Update', 'airwpsync' ),
+			'add_update_delete' => __( 'Add, Update & Delete', 'airwpsync' ),
 		);
 	}
 
@@ -483,11 +483,11 @@ class Airtable_Sync_Admin_Page {
 		$schedules = array();
 
 		foreach ( wp_get_schedules() as $key => $schedule ) {
-			if ( in_array( $key, $whitelist ) || strpos( $key, 'atsync_' ) === 0 ) {
+			if ( in_array( $key, $whitelist ) || strpos( $key, 'airwpsync_' ) === 0 ) {
 				$enabled                            = $schedule['interval'] >= DAY_IN_SECONDS;
 				$schedules[ $schedule['interval'] ] = array(
 					'value'   => $key,
-					'label'   => $schedule['display'] . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'airtable-sync' ) : '' ),
+					'label'   => $schedule['display'] . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'airwpsync' ) : '' ),
 					'enabled' => $enabled,
 				);
 			}

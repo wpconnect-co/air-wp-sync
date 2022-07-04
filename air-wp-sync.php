@@ -1,0 +1,65 @@
+<?php
+/**
+ * Plugin Name: Air WP Sync
+ * Plugin URI: https://www.digitalkorner.fr
+ * Description: Import Airtable content into WP
+ * Version: 1.0.0
+ * Author: Digital Korner
+ * Author URI: https://www.digitalkorner.fr
+ * Text Domain: airwpsync
+ * Domain Path: /languages/
+ */
+
+// If this file is called directly, abort.
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
+
+define( 'AIR_WP_SYNC_VERSION', '1.0.0' );
+define( 'AIR_WP_SYNC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'AIR_WP_SYNC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'AIR_WP_SYNC_BASENAME', plugin_basename( __FILE__ ) );
+define( 'AIR_WP_SYNC_LOGDIR', wp_upload_dir( null, false )['basedir'] . '/airwpsync-logs/' );
+
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'vendor/parsedown/Parsedown.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-importer.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-helpers.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-admin-page.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-airtable-api-client.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-cli.php';
+
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-default-source.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-attachment-source.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/destinations/class-air-wp-sync-abstract-destination.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/destinations/class-air-wp-sync-post-destination.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/destinations/class-air-wp-sync-meta-destination.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/destinations/class-air-wp-sync-taxonomy-destination.php';
+
+register_activation_hook( __FILE__, 'air_wp_sync_activate' );
+register_deactivation_hook( __FILE__, 'air_wp_sync_deactivate' );
+
+/**
+ * The code that runs during plugin activation.
+ */
+function air_wp_sync_activate() {
+}
+
+/**
+ * The code that runs during plugin deactivation.
+ */
+function air_wp_sync_deactivate() {
+	// flush rewrite rules
+	flush_rewrite_rules();
+	// Clear hooks
+	foreach ( _get_cron_array() as $cron ) {
+		foreach ( array_keys( $cron ) as $hook ) {
+			if ( strpos( $hook, 'air_wp_sync_importer_' ) === 0 ) {
+				wp_clear_scheduled_hook( $hook );
+			}
+		}
+	}
+}
+
+// Init plugin
+new Air_WP_Sync();

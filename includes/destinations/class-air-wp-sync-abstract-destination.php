@@ -3,13 +3,13 @@
 /**
  * Abstract Destination
  */
-class Airtable_Sync_Abstract_Destination {
+class Air_WP_Sync_Abstract_Destination {
 	protected $slug;
 
 	protected $fields;
 
 	public function __construct() {
-		add_filter( 'airtable_sync_wp_fields', array( $this, 'add_fields' ) );
+		add_filter( 'air_wp_sync_wp_fields', array( $this, 'add_fields' ) );
 	}
 
 	protected function get_my_mapping( $settings, $fields ) {

@@ -3,7 +3,7 @@
 /**
  * Atachment Source
  */
-class Airtable_Sync_Attachment_Source {
+class Air_WP_Sync_Attachment_Source {
 	protected $importer = null;
 
 	protected $attachment_ids = array();
@@ -12,8 +12,8 @@ class Airtable_Sync_Attachment_Source {
 	 * Constructor
 	 */
 	public function __construct() {
-		add_filter( 'airtable_sync_import_record_fields', array( $this, 'convert_fields' ), 20, 2 );
-		add_action( 'airtable_sync_import_record_after', array( $this, 'set_attachments_parent' ), 10, 4 );
+		add_filter( 'air_wp_sync_import_record_fields', array( $this, 'convert_fields' ), 20, 2 );
+		add_action( 'air_wp_sync_import_record_after', array( $this, 'set_attachments_parent' ), 10, 4 );
 	}
 
 	public function convert_fields( $fields, $importer ) {
@@ -83,9 +83,9 @@ class Airtable_Sync_Attachment_Source {
 	protected function import_media( $media, $date = null ) {
 		$this->log( sprintf( '- Import media %s', $media['id'] ) );
 		$media_metas = array(
-			'_airtable_sync_record_id'  => $media['id'],
-			'_airtable_sync_hash'       => $this->generate_hash( $media ),
-			'_airtable_sync_updated_at' => date( 'Y-m-d H:i:s' ),
+			'_air_wp_sync_record_id'  => $media['id'],
+			'_air_wp_sync_hash'       => $this->generate_hash( $media ),
+			'_air_wp_sync_updated_at' => date( 'Y-m-d H:i:s' ),
 		);
 		// Check if media already exists
 		$attachment_id = $this->get_object_id_from_record_id( $media['id'], 'attachment' );
@@ -144,7 +144,7 @@ class Airtable_Sync_Attachment_Source {
 		require_once ABSPATH . 'wp-admin/includes/admin.php';
 
 		if ( empty( $url ) || ! wp_http_validate_url( $url ) ) {
-			return new WP_Error( 'airtable_sync_fetch_media_invalid_url', 'Invalid URL.' );
+			return new WP_Error( 'air_wp_sync_fetch_media_invalid_url', 'Invalid URL.' );
 		}
 
 		$attachment_id = false;
@@ -212,7 +212,7 @@ class Airtable_Sync_Attachment_Source {
 				'post_status' => 'any',
 				'meta_query'  => array(
 					array(
-						'key'   => '_airtable_sync_record_id',
+						'key'   => '_air_wp_sync_record_id',
 						'value' => $record_id,
 					),
 				),
@@ -232,15 +232,15 @@ class Airtable_Sync_Attachment_Source {
 	 * Get stored post hash
 	 */
 	protected function get_post_hash( $post_id ) {
-		return get_post_meta( $post_id, '_airtable_sync_hash', true );
+		return get_post_meta( $post_id, '_air_wp_sync_hash', true );
 	}
 
 	/**
 	 * Generate hash for given Airtable record
 	 */
 	protected function generate_hash( $record ) {
-		return md5( wp_json_encode( $record ) );
+		return md5( wp_wp_json_encode( $record ) );
 	}
 }
 
-new Airtable_Sync_Attachment_Source();
+new Air_WP_Sync_Attachment_Source();

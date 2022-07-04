@@ -9,8 +9,8 @@ if ( ! defined( 'WPINC' ) ) {
 <table class="form-table">
     <thead>
         <tr>
-            <th><?php _e( 'Airtable Field', 'airtable-sync' ); ?></th>
-            <th><?php _e( 'Import As', 'airtable-sync' ); ?></th>
+            <th><?php _e( 'Airtable Field', 'airwpsync' ); ?></th>
+            <th><?php _e( 'Import As', 'airwpsync' ); ?></th>
             <th class="col-actions"></th>
         </tr>
     </thead>
@@ -18,24 +18,24 @@ if ( ! defined( 'WPINC' ) ) {
         <template x-if="config.mapping.length == 0">
             <tr>
                 <td colspan="3">
-                    <div class="no-mapping"><?php _e( 'Click the <strong>+ Add Field</strong> button to create your first field.', 'airtable-sync' ); ?></div>
+                    <div class="no-mapping"><?php _e( 'Click the <strong>+ Add Field</strong> button to create your first field.', 'airwpsync' ); ?></div>
                 </td>
             </tr>
         </template>
         <template x-for="(field, index) in config.mapping" :key="index">
             <tr>
                 <td>
-                    <div class="airtable-sync-field form-required">
-                        <label><?php _e( 'Airtable Field', 'airtable-sync' ); ?></label>
+                    <div class="air-wp-sync-field form-required">
+                        <label><?php _e( 'Airtable Field', 'airwpsync' ); ?></label>
                         <input x-model="field.airtable" type="text" name="airtable[]" class="regular-text ltr">
                     </div>
-                    <div class="airtable-sync-field">
-                        <label><input type="checkbox" x-model="field.markdown"> <?php _e( 'Convert rich text formatting', 'airtable-sync' ); ?></label>
+                    <div class="air-wp-sync-field">
+                        <label><input type="checkbox" x-model="field.markdown"> <?php _e( 'Convert rich text formatting', 'airwpsync' ); ?></label>
                     </div>
                 </td>
                 <td>
-                    <div class="airtable-sync-field">
-                        <label><?php _e( 'Import As', 'airtable-sync' ); ?></label>
+                    <div class="air-wp-sync-field">
+                        <label><?php _e( 'Import As', 'airwpsync' ); ?></label>
                         <select x-model="field.wordpress" type="text" name="wordpress[]" class="regular-text ltr">
                             <?php foreach( $wp_fields as $optgroup ) : ?>
                                 <optgroup label="<?php echo esc_attr( $optgroup['label'] ); ?>">
@@ -46,17 +46,17 @@ if ( ! defined( 'WPINC' ) ) {
                             <?php endforeach; ?>
                         </select>
                     </div>
-                    <?php do_action( 'airtable_sync_metabox_mapping_wordpress_after' ); ?>
+                    <?php do_action( 'air_wp_sync_metabox_mapping_wordpress_after' ); ?>
                 </td>
                 <td class="col-actions">
                     <button type="button" class="btn btn-remove" @click="removeField(index)">
                         <span class="btn-remove-close-icon" aria-hidden="true">&times;</span>
-                        <span class="screen-reader-text"><?php _e( 'Remove', 'airtable-sync' ); ?></span>
+                        <span class="screen-reader-text"><?php _e( 'Remove', 'airwpsync' ); ?></span>
                     </button>
                 </td>
             </tr>
             <tr class="options">
-                <?php do_action( 'airtable_sync_metabox_mapping_after' ); ?>
+                <?php do_action( 'air_wp_sync_metabox_mapping_after' ); ?>
             </tr>
         </template>
     </tbody>
@@ -64,7 +64,7 @@ if ( ! defined( 'WPINC' ) ) {
         <tr>
             <td colspan="3">
                 <button type="button" class="button button-primary button-large" @click="addNewField()">
-                    <span><?php _e( '+ Add Field', 'airtable-sync' ); ?></span>
+                    <span><?php _e( '+ Add Field', 'airwpsync' ); ?></span>
                 </button>
             </td>
         </tr>

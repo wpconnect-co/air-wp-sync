@@ -3,7 +3,7 @@
 /**
  * Metas Destination
  */
-class Airtable_Sync_Meta_Destination extends Airtable_Sync_Abstract_Destination {
+class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 	protected $slug = 'meta';
 
 	/**
@@ -11,7 +11,7 @@ class Airtable_Sync_Meta_Destination extends Airtable_Sync_Abstract_Destination 
 	 */
 	public function __construct() {
 		parent::__construct();
-		add_action( 'airtable_sync_import_record_after', array( $this, 'add_metas' ), 10, 4 );
+		add_action( 'air_wp_sync_import_record_after', array( $this, 'add_metas' ), 10, 4 );
 	}
 
 	protected function get_group() {
@@ -56,4 +56,4 @@ class Airtable_Sync_Meta_Destination extends Airtable_Sync_Abstract_Destination 
 	}
 }
 
-new Airtable_Sync_Meta_Destination();
+new Air_WP_Sync_Meta_Destination();

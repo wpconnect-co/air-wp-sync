@@ -1,7 +1,7 @@
-function airtableSyncSettingsHandler() {
-    console.log(airtableSyncGetConfig());
+function airWpSyncSettingsHandler() {
+    console.log(airWpSyncGetConfig());
     return {
-        config: airtableSyncGetConfig(),
+        config: airWpSyncGetConfig(),
         addNewField() {
             this.config.mapping.push({
                 airtable: '',
@@ -15,8 +15,8 @@ function airtableSyncSettingsHandler() {
     }
 }
 
-function airtableSyncGetConfig() {
-    var config = window.atSyncImporterData || {};
+function airWpSyncGetConfig() {
+    var config = window.airwpsyncImporterData || {};
     if (!config.hasOwnProperty('mapping')) {
         config.mapping = [];
     }
@@ -39,19 +39,19 @@ function airtableSyncGetConfig() {
     var $nonceField;
   
     function init() {
-        $nonceField = $('#airtable-sync-trigger-update-nonce');
+        $nonceField = $('#air-wp-sync-trigger-update-nonce');
   
-        var $button = $('#airtable-sync-import-button');
-        var $feedback = $('#airtable-sync-import-feedback');
-        var $infos = $('#airtable-sync-import-stats');
+        var $button = $('#air-wp-sync-import-button');
+        var $feedback = $('#air-wp-sync-import-feedback');
+        var $infos = $('#air-wp-sync-import-stats');
 
-        var originalConfigJson = JSON.stringify(airtableSyncGetConfig());
+        var originalConfigJson = JSON.stringify(airWpSyncGetConfig());
 
         $button.on('click', function() {
             $button.addClass('loading').attr('disabled', 'disabled');
             $feedback.html('');
             var data = {
-                'action': 'airtable_sync_trigger_update',
+                'action': 'air_wp_sync_trigger_update',
                 'nonce': $nonceField.val(),
                 'importer': $(this).data('importer'),
               };
@@ -82,10 +82,10 @@ function airtableSyncGetConfig() {
     function init() {
         $('#titlewrap').addClass('form-required');
 
-        var $notice = $('#atsync-validation-notice');
+        var $notice = $('#airwpsync-validation-notice');
 
         $(document).tooltip({
-            items: '.atsync-tooltip',
+            items: '.airwpsync-tooltip',
             tooltipClass: 'arrow-bottom',
             content: function() {
                 return $(this).attr('aria-label');
@@ -119,14 +119,14 @@ function airtableSyncGetConfig() {
             }
         });
 
-        $('#atsync-alpine-container').on('input', '.form-required', function() {
+        $('#airwpsync-alpine-container').on('input', '.form-required', function() {
             $(this).parents('.form-required').removeClass('form-invalid');
         });
 
         $('#publish').on('click', function(e) {
             var formValid = true;
             $notice.hide();
-            var $fields = $('#atsync-alpine-container .form-required').find('input, select');
+            var $fields = $('#airwpsync-alpine-container .form-required').find('input, select');
             $fields.parents('.form-required').removeClass('form-invalid');
             $fields.each(function() {
                 var inputvalid = $(this).val().trim() !== '';

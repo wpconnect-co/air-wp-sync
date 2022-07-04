@@ -1,6 +1,6 @@
 <?php
 
-class Airtable_Sync_CLI {
+class Air_WP_Sync_CLI {
 	/** @var array List of available importers */
 	protected $importers = array();
 
