@@ -29,7 +29,7 @@ if ( ! defined( 'WPINC' ) ) {
                         <option value="<?php echo esc_attr( $schedule['value'] ); ?>" <?php echo !$schedule['enabled'] ? 'disabled="disabled"' : ''; ?>><?php echo esc_html( $schedule['label'] ); ?></option>
                     <?php endforeach; ?>
                 </select>
-                <p class="description"><?php _e( 'We recommend setting up WP-Cron as a cron job for better perfomance.', 'airtable-sync' ); ?></p>
+                <p class="description"><?php _e( 'We recommend <a href="https://developer.wordpress.org/plugins/cron/scheduling-wp-cron-events/" target="_blank">setting up WP-Cron</a> as a cron job for better performance.', 'airtable-sync' ); ?></p>
             </td>
         </tr>
     </template>
