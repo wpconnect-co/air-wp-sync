@@ -29,7 +29,7 @@ class Airtable_Sync_Meta_Destination extends Airtable_Sync_Abstract_Destination 
 			),
 			array(
 				'value'   => 'custom_field',
-				'label'   => __( 'Custom Field (coming soon)' ),
+				'label'   => __( 'Custom Field (Pro version, coming soon)' ),
 				'enabled' => false,
 			),
 		);

@@ -393,7 +393,7 @@ class Airtable_Sync_Admin_Page {
 			if ( ! in_array( $wp_post_type->name, $excluded, true ) ) {
 				$post_types[] = array(
 					'value'   => $wp_post_type->name,
-					'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled ) ? ' ' . __( '(coming soon)', 'airtable-sync' ) : '' ),
+					'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled ) ? ' ' . __( '(Pro version, coming soon)', 'airtable-sync' ) : '' ),
 					'enabled' => in_array( $wp_post_type->name, $enabled ),
 				);
 			}
@@ -401,7 +401,7 @@ class Airtable_Sync_Admin_Page {
 
 		$post_types[] = array(
 			'value'   => 'custom',
-			'label'   => __( 'Custom Post Type (coming soon)' ),
+			'label'   => __( 'Custom Post Type (Pro version, coming soon)' ),
 			'enabled' => false,
 		);
 
@@ -423,7 +423,7 @@ class Airtable_Sync_Admin_Page {
 			$enabled      = in_array( $wp_post_status->name, $whitelist );
 			$post_stati[] = array(
 				'value'   => $wp_post_status->name,
-				'label'   => $wp_post_status->label . ( ! $enabled ? ' ' . __( '(coming soon)', 'airtable-sync' ) : '' ),
+				'label'   => $wp_post_status->label . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'airtable-sync' ) : '' ),
 				'enabled' => $enabled,
 			);
 		}
@@ -469,7 +469,7 @@ class Airtable_Sync_Admin_Page {
 				$enabled                            = $schedule['interval'] >= DAY_IN_SECONDS;
 				$schedules[ $schedule['interval'] ] = array(
 					'value'   => $key,
-					'label'   => $schedule['display'] . ( ! $enabled ? ' ' . __( '(coming soon)', 'airtable-sync' ) : '' ),
+					'label'   => $schedule['display'] . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'airtable-sync' ) : '' ),
 					'enabled' => $enabled,
 				);
 			}
