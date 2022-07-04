@@ -242,8 +242,7 @@ class Air_WP_Sync_Admin_Page {
 	 * Output side metabox HTML
 	 */
 	public function display_side_metabox( $post ) {
-		$raw_settings          = Air_WP_Sync_Helpers::get_import_settings( $post );
-		$import_button_enabled = get_post_status( $post->ID ) === 'publish';
+		$raw_settings = Air_WP_Sync_Helpers::get_import_settings( $post );
 		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-side.php';
 	}
 

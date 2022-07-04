@@ -1,7 +1,7 @@
 function airWpSyncSettingsHandler() {
-    console.log(airWpSyncGetConfig());
     return {
         config: airWpSyncGetConfig(),
+        originalConfigJson: JSON.stringify(airWpSyncGetConfig()),
         addNewField() {
             this.config.mapping.push({
                 airtable: '',
