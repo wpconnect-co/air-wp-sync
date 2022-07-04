@@ -224,7 +224,7 @@
   color: #fff;
 }
 
-.post-type-atsync-importer .ui-tooltip.ui-widget-content strong, .ui-tooltip.ui-widget-content h6 {
+.post-type-atsync-importer .ui-tooltip.ui-widget-content h6 {
   display: block;
   font: inherit;
   font-weight: 600;

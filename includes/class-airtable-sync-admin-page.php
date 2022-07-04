@@ -173,7 +173,7 @@ class Airtable_Sync_Admin_Page {
 			'high'
 		);
 		// Mapping
-		$tooltip_html = '<span class="atsync-tooltip" aria-label="' . esc_attr__( 'Enter the name of the table from which you want to synchronize your posts. You can also use the part starting with ‘tbl’ located between two slashes in the URL.', 'airtable-sync' ) . '">?</span>';
+		$tooltip_html = '<span class="atsync-tooltip" aria-label="' . esc_attr__( 'Add all the Airtable fields you want to synchronize and then select the corresponding data types where they will be imported into your article. Make sure the column names are entered identically to your database', 'airtable-sync' ) . '">?</span>';
 		add_meta_box(
 			'airtable-sync-mapping',
 			__( 'Field Mapping', 'airtable-sync' ) . $tooltip_html,
