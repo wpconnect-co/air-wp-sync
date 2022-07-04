@@ -70,7 +70,7 @@ class Airtable_Sync_Importer {
 		if ( $this->get_active() && $this->get_scheduled_sync_enabled() && $this->get_scheduled_sync_recurrence() ) {
 			add_action( $this->get_schedule_slug(), array( $this, 'cron' ) );
 			if ( false === $this->get_next_scheduled_sync() ) {
-				wp_schedule_event( time(), $this->get_scheduled_sync_recurrence(), $this->get_schedule_slug() );
+				wp_schedule_event( time() + HOUR_IN_SECONDS, $this->get_scheduled_sync_recurrence(), $this->get_schedule_slug() );
 			}
 		} else {
 			if ( $this->get_next_scheduled_sync() ) {

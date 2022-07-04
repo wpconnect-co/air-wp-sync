@@ -285,16 +285,18 @@ class Airtable_Sync_Admin_Page {
 
 		$this->doing_importer_save = true;
 
-		$settings = json_decode( stripslashes( $_POST['content'] ), true );
-		if ( isset( $settings['active'] ) && $settings['active'] === true ) {
-			$importer_posts = get_posts(
+		$old_settings = Airtable_Sync_Helpers::get_import_settings( $post );
+		$new_settings = json_decode( stripslashes( $_POST['content'] ), true );
+
+		// Limit active importers
+		if ( isset( $new_settings['active'] ) && $new_settings['active'] === true ) {
+			$importer_posts        = get_posts(
 				array(
 					'post_type'      => 'atsync-importer',
 					'post_status'    => array( 'publish' ),
 					'posts_per_page' => -1,
 				)
 			);
-
 			$active_importer_count = 1;
 			foreach ( $importer_posts as $importer_post ) {
 				if ( $importer_post->ID !== $post_id ) {
@@ -309,6 +311,9 @@ class Airtable_Sync_Admin_Page {
 				}
 			}
 		}
+
+		// Clear schedule
+		wp_clear_scheduled_hook( 'airtable_sync_importer_' . $post->ID );
 		$this->doing_importer_save = false;
 	}
 
