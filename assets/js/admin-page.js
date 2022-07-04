@@ -72,7 +72,10 @@ function airWpSyncGetConfig() {
 
         $(window).on('beforeunload', beforeUnload);
 
-        $('#delete-action,#publishing-action').on('click', function() {
+        $('#delete-action').on('click', function() {
+            $(window).off('beforeunload', beforeUnload);
+        })
+        $('#post').on('submit', function() {
             $(window).off('beforeunload', beforeUnload);
         })
     }
