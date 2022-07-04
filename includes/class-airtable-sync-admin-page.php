@@ -250,7 +250,7 @@ class Airtable_Sync_Admin_Page {
 		wp_enqueue_style( 'airtable-sync-admin', plugins_url( 'assets/css/admin-page.css', __DIR__ ), false, AIRTABLE_SYNC_VERSION );
 
 		$screen = get_current_screen();
-		if ( is_object( $screen ) && 'atsync-importer' == $screen->post_type ) {
+		if ( is_object( $screen ) && 'atsync-importer' == $screen->id ) {
 			wp_enqueue_script( 'airtable-sync-alpine', plugins_url( 'assets/js/alpinejs@3.10.2.min.js', __DIR__ ), false, AIRTABLE_SYNC_VERSION, false );
 			wp_enqueue_script( 'airtable-sync-admin', plugins_url( 'assets/js/admin-page.js', __DIR__ ), array( 'airtable-sync-alpine' ), AIRTABLE_SYNC_VERSION, false );
 		}

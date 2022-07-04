@@ -1,4 +1,20 @@
 function airtableSyncSettingsHandler() {
+    return {
+        config: airtableSyncGetConfig(),
+        addNewField() {
+            this.config.mapping.push({
+                airtable: '',
+                wordpress: 'post::post_title',
+                options: {},
+            });
+        },
+        removeField(index) {
+            this.config.mapping.splice(index, 1);
+        }
+    }
+}
+
+function airtableSyncGetConfig() {
     var config = window.atSyncImporterData || {};
     if (!config.hasOwnProperty('mapping')) {
         config.mapping = [];
@@ -20,20 +36,7 @@ function airtableSyncSettingsHandler() {
             config.mapping[i].options = {};
         }
     }
-
-    return {
-        config,
-        addNewField() {
-            this.config.mapping.push({
-                airtable: '',
-                wordpress: 'post::post_title',
-                options: {},
-            });
-        },
-        removeField(index) {
-            this.config.mapping.splice(index, 1);
-        }
-    }
+    return config;
 }
 
 (function($) {
@@ -45,7 +48,9 @@ function airtableSyncSettingsHandler() {
         var $button = $('#airtable-sync-import-button');
         var $feedback = $('#airtable-sync-import-feedback');
         var $infos = $('#airtable-sync-import-stats');
-  
+
+        var originalConfigJson = JSON.stringify(airtableSyncGetConfig());
+
         $button.on('click', function() {
             $button.addClass('loading').attr('disabled', 'disabled');
             $feedback.html('');
@@ -65,6 +70,12 @@ function airtableSyncSettingsHandler() {
               }).fail(function() {
                 $button.removeClass('loading').removeAttr('disabled');
               });
+        });
+
+        $(window).on('beforeunload', function() {
+            if ( originalConfigJson !== $('[name="content"]').val() ) {
+                return "You have unsaved changes.";
+            }
         });
     }
   
