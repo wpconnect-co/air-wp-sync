@@ -85,7 +85,7 @@ class Air_WP_Sync_Attachment_Source {
 		$media_metas = array(
 			'_air_wp_sync_record_id'  => $media['id'],
 			'_air_wp_sync_hash'       => $this->generate_hash( $media ),
-			'_air_wp_sync_updated_at' => date( 'Y-m-d H:i:s' ),
+			'_air_wp_sync_updated_at' => gmdate( 'Y-m-d H:i:s' ),
 		);
 		// Check if media already exists
 		$attachment_id = $this->get_object_id_from_record_id( $media['id'], 'attachment' );

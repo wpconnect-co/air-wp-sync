@@ -49,7 +49,7 @@ class Air_WP_Sync_Admin_Page {
 			$json = wp_json_encode( Air_WP_Sync_Helpers::get_import_settings( $post ) );
 			echo '<script>window.airwpsyncImporterData = ' . $json . ';</script>';
 			echo '<div id="airwpsync-alpine-container" x-data="airWpSyncSettingsHandler">';
-			echo '<div id="airwpsync-validation-notice" class="notice notice-error" style="display:none"><p><strong>' . __( 'Error:', 'airwpsync' ) . '</strong> ' . __( 'Some required fields are missing.', 'airwpsync' ) . '</p></div>';
+			echo '<div id="airwpsync-validation-notice" class="notice notice-error" style="display:none"><p><strong>' . esc_html__( 'Error:', 'airwpsync' ) . '</strong> ' . esc_html__( 'Some required fields are missing.', 'airwpsync' ) . '</p></div>';
 		}
 	}
 
@@ -139,10 +139,10 @@ class Air_WP_Sync_Admin_Page {
 			case 'sync-trigger':
 				$type = $settings['scheduled_sync']['type'] ?? 'manual';
 				if ( 'manual' === $type ) {
-					echo __( 'Manual only', 'airwpsync' );
+					esc_html_e( 'Manual only', 'airwpsync' );
 				}
 				if ( 'cron' === $type ) {
-					echo __( 'Recurring', 'airwpsync' );
+					esc_html_e( 'Recurring', 'airwpsync' );
 					$recurrence = $settings['scheduled_sync']['recurrence'] ?? false;
 					if ( $recurrence ) {
 						$schedules = wp_get_schedules();
@@ -264,7 +264,7 @@ class Air_WP_Sync_Admin_Page {
 		wp_enqueue_style( 'air-wp-sync-admin', plugins_url( 'assets/css/admin-page.css', __DIR__ ), false, AIR_WP_SYNC_VERSION );
 
 		$screen = get_current_screen();
-		if ( is_object( $screen ) && 'airwpsync-connection' == $screen->id ) {
+		if ( is_object( $screen ) && 'airwpsync-connection' === $screen->id ) {
 			wp_enqueue_script( 'air-wp-sync-alpine', plugins_url( 'assets/js/alpinejs@3.10.2.min.js', __DIR__ ), false, AIR_WP_SYNC_VERSION, false );
 			wp_enqueue_script( 'air-wp-sync-admin', plugins_url( 'assets/js/admin-page.js', __DIR__ ), array( 'air-wp-sync-alpine' ), AIR_WP_SYNC_VERSION, false );
 		}
@@ -274,7 +274,7 @@ class Air_WP_Sync_Admin_Page {
 	 * Save post
 	 */
 	public function wp_insert_post_data( $data, $postarr ) {
-		if ( $postarr['post_type'] !== 'airwpsync-connection' ) {
+		if ( 'airwpsync-connection' !== $postarr['post_type'] ) {
 			return $data;
 		}
 
@@ -282,7 +282,7 @@ class Air_WP_Sync_Admin_Page {
 		$new_settings = json_decode( stripslashes( $data['post_content'] ?? '' ), true );
 
 		// Limit active importers
-		if ( isset( $new_settings['scheduled_sync']['type'] ) && $new_settings['scheduled_sync']['type'] !== 'manual' ) {
+		if ( isset( $new_settings['scheduled_sync']['type'] ) && 'manual' !== $new_settings['scheduled_sync']['type'] ) {
 			$importer_posts        = get_posts(
 				array(
 					'post_type'      => 'airwpsync-connection',
@@ -294,11 +294,11 @@ class Air_WP_Sync_Admin_Page {
 			foreach ( $importer_posts as $importer_post ) {
 				if ( $importer_post->ID !== $post_id ) {
 					$settings = Air_WP_Sync_Helpers::get_import_settings( $importer_post );
-					if ( isset( $settings['scheduled_sync']['type'] ) && $settings['scheduled_sync']['type'] !== 'manual' ) {
+					if ( isset( $settings['scheduled_sync']['type'] ) && 'manual' !== $settings['scheduled_sync']['type'] ) {
 						$active_importer_count++;
 						if ( $active_importer_count >= 2 ) {
 							$new_settings['scheduled_sync']['type'] = 'manual';
-							$data['post_content']                   = json_encode( $new_settings );
+							$data['post_content']                   = wp_json_encode( $new_settings );
 							$this->display_max_recurring_sync       = true;
 						}
 					}
@@ -322,7 +322,7 @@ class Air_WP_Sync_Admin_Page {
 
 
 	public function admin_notices() {
-		if ( ! empty( $_GET['display_max_recurring_sync'] ) && $_GET['display_max_recurring_sync'] == 1 ) {
+		if ( ! empty( $_GET['display_max_recurring_sync'] ) && '1' === $_GET['display_max_recurring_sync'] ) {
 			printf(
 				'<div class="%1$s"><p>%2$s</p></div>',
 				esc_attr( 'notice notice-error' ),
@@ -415,7 +415,7 @@ class Air_WP_Sync_Admin_Page {
 		$status       = get_post_meta( $importer_id, 'status', true );
 		$last_updated = get_post_meta( $importer_id, 'last_updated', true );
 		$next_sync    = wp_next_scheduled( 'air_wp_sync_importer_' . $importer_id );
-		$last_error   = $last_error ?: get_post_meta( $importer_id, 'last_error', true );
+		$last_error   = $last_error ? $last_error : get_post_meta( $importer_id, 'last_error', true );
 		include AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-side/infos.php';
 		return ob_get_clean();
 	}
@@ -439,8 +439,8 @@ class Air_WP_Sync_Admin_Page {
 			if ( ! in_array( $wp_post_type->name, $excluded, true ) ) {
 				$post_types[] = array(
 					'value'   => $wp_post_type->name,
-					'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled ) ? ' ' . __( '(Pro version, coming soon)', 'airwpsync' ) : '' ),
-					'enabled' => in_array( $wp_post_type->name, $enabled ),
+					'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled, true ) ? ' ' . __( '(Pro version, coming soon)', 'airwpsync' ) : '' ),
+					'enabled' => in_array( $wp_post_type->name, $enabled, true ),
 				);
 			}
 		}
@@ -466,7 +466,7 @@ class Air_WP_Sync_Admin_Page {
 		);
 
 		foreach ( $wp_post_stati as $wp_post_status ) {
-			$enabled      = in_array( $wp_post_status->name, $whitelist );
+			$enabled      = in_array( $wp_post_status->name, $whitelist, true );
 			$post_stati[] = array(
 				'value'   => $wp_post_status->name,
 				'label'   => $wp_post_status->label . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'airwpsync' ) : '' ),
@@ -511,7 +511,7 @@ class Air_WP_Sync_Admin_Page {
 		$schedules = array();
 
 		foreach ( wp_get_schedules() as $key => $schedule ) {
-			if ( in_array( $key, $whitelist ) || strpos( $key, 'airwpsync_' ) === 0 ) {
+			if ( in_array( $key, $whitelist, true ) || strpos( $key, 'airwpsync_' ) === 0 ) {
 				$enabled                            = $schedule['interval'] >= DAY_IN_SECONDS;
 				$schedules[ $schedule['interval'] ] = array(
 					'value'   => $key,

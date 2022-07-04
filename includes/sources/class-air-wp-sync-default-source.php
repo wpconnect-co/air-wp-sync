@@ -32,7 +32,7 @@ class Air_WP_Sync_Default_Source {
 	 * Check if field needs markdown conversion
 	 */
 	protected function is_markdown( $field_name, $settings ) {
-		$mappings = $settings['mapping'] ?: array();
+		$mappings = ! empty( $settings['mapping'] ) ? $settings['mapping'] : array();
 		foreach ( $mappings as $mapping ) {
 			if ( $mapping['airtable'] === $field_name ) {
 				return $mapping['markdown'] ?? false;

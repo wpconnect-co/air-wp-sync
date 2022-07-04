@@ -191,7 +191,7 @@ class Air_WP_Sync_Importer {
 			}
 
 			// Save successful update data
-			update_post_meta( $this->settings['id'], 'last_updated', date( 'Y-m-d H:i:s' ) );
+			update_post_meta( $this->settings['id'], 'last_updated', gmdate( 'Y-m-d H:i:s' ) );
 			update_post_meta( $this->settings['id'], 'status', 'success' );
 			return true;
 		} catch ( Exception $e ) {
@@ -277,7 +277,7 @@ class Air_WP_Sync_Importer {
 			function( $mapping ) {
 				return $mapping['airtable'];
 			},
-			$this->settings['mapping'] ?: array()
+			! empty( $this->settings['mapping'] ) ? $this->settings['mapping'] : array()
 		);
 		$fields        = array_filter(
 			$fields,
@@ -299,7 +299,7 @@ class Air_WP_Sync_Importer {
 		$post_metas = array(
 			'_air_wp_sync_record_id'  => $record->id,
 			'_air_wp_sync_hash'       => $this->generate_hash( $record ),
-			'_air_wp_sync_updated_at' => date( 'Y-m-d H:i:s' ),
+			'_air_wp_sync_updated_at' => gmdate( 'Y-m-d H:i:s' ),
 		);
 
 		$post_data = apply_filters( 'air_wp_sync_import_post_data', $post_data, $this->settings, $fields, $record, $post_id );
@@ -375,11 +375,11 @@ class Air_WP_Sync_Importer {
 		if ( ! is_dir( AIR_WP_SYNC_LOGDIR ) ) {
 			wp_mkdir_p( AIR_WP_SYNC_LOGDIR );
 		}
-		$file = fopen( AIR_WP_SYNC_LOGDIR . '/' . $this->get_slug() . '-' . date( 'Y-m-d' ) . '-' . md5( getmypid() ) . '.log', 'a' );
+		$file = fopen( AIR_WP_SYNC_LOGDIR . '/' . $this->get_slug() . '-' . gmdate( 'Y-m-d' ) . '-' . md5( getmypid() ) . '.log', 'a' );
 		if ( ! is_string( $message ) ) {
 			$message = var_export( $message, true );
 		}
-		fwrite( $file, "\n" . date( 'Y-m-d H:i:s' ) . ' ' . $level . ' :: ' . $message );
+		fwrite( $file, "\n" . gmdate( 'Y-m-d H:i:s' ) . ' ' . $level . ' :: ' . $message );
 		fclose( $file );
 
 		if ( class_exists( 'WP_CLI' ) ) {
