@@ -7,7 +7,7 @@ class Air_WP_Sync_Admin_Page {
 	/** @var array List of available importers */
 	protected $importers = array();
 
-	protected $doing_importer_save = false;
+	protected $display_max_recurring_sync = false;
 
 	/**
 	 * Constructor
@@ -24,7 +24,9 @@ class Air_WP_Sync_Admin_Page {
 		add_action( 'in_admin_header', array( $this, 'in_admin_header' ) );
 		add_action( 'edit_form_top', array( $this, 'add_header' ) );
 		add_action( 'dbx_post_sidebar', array( $this, 'add_footer' ) );
-		add_action( 'save_post', array( $this, 'save_post' ), 10, 2 );
+		add_action( 'wp_insert_post_data', array( $this, 'wp_insert_post_data' ), 10, 2 );
+		add_filter( 'redirect_post_location', array( $this, 'redirect_post_location' ), 10, 2 );
+		add_action( 'admin_notices', array( $this, 'admin_notices' ), 10 );
 		add_action( 'wp_ajax_air_wp_sync_trigger_update', array( $this, 'trigger_update' ) );
 		add_filter( 'post_updated_messages', array( $this, 'post_updated_messages' ) );
 	}
@@ -271,15 +273,13 @@ class Air_WP_Sync_Admin_Page {
 	/**
 	 * Save post
 	 */
-	public function save_post( $post_id, $post ) {
-		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || $post->post_type !== 'airwpsync-connection' || wp_is_post_revision( $post_id ) || $this->doing_importer_save ) {
-			return $post_id;
+	public function wp_insert_post_data( $data, $postarr ) {
+		if ( $postarr['post_type'] !== 'airwpsync-connection' ) {
+			return $data;
 		}
 
-		$this->doing_importer_save = true;
-
-		$old_settings = Air_WP_Sync_Helpers::get_import_settings( $post );
-		$new_settings = json_decode( stripslashes( $_POST['content'] ?? '' ), true );
+		$post_id      = $postarr['ID'] ?? 0;
+		$new_settings = json_decode( stripslashes( $data['post_content'] ?? '' ), true );
 
 		// Limit active importers
 		if ( isset( $new_settings['scheduled_sync']['type'] ) && $new_settings['scheduled_sync']['type'] !== 'manual' ) {
@@ -290,24 +290,53 @@ class Air_WP_Sync_Admin_Page {
 					'posts_per_page' => -1,
 				)
 			);
-			$active_importer_count = 1;
+			$active_importer_count = 0;
 			foreach ( $importer_posts as $importer_post ) {
 				if ( $importer_post->ID !== $post_id ) {
 					$settings = Air_WP_Sync_Helpers::get_import_settings( $importer_post );
-					if ( isset( $new_settings['scheduled_sync']['type'] ) && $new_settings['scheduled_sync']['type'] !== 'manual' ) {
-						if ( $active_importer_count >= 2 ) {
-							$settings['scheduled_sync']['type'] = 'manual';
-							Air_WP_Sync_Helpers::set_import_settings( $importer_post->ID, $settings );
-						}
+					if ( isset( $settings['scheduled_sync']['type'] ) && $settings['scheduled_sync']['type'] !== 'manual' ) {
 						$active_importer_count++;
+						if ( $active_importer_count >= 2 ) {
+							$new_settings['scheduled_sync']['type'] = 'manual';
+							$data['post_content']                   = json_encode( $new_settings );
+							$this->display_max_recurring_sync       = true;
+						}
 					}
 				}
 			}
 		}
 
 		// Clear schedule
-		wp_clear_scheduled_hook( 'air_wp_sync_importer_' . $post->ID );
-		$this->doing_importer_save = false;
+		if ( ! empty( $post_id ) ) {
+			wp_clear_scheduled_hook( 'air_wp_sync_importer_' . $post_id );
+		}
+		return $data;
+	}
+
+	public function redirect_post_location( $location, $post_id ) {
+		if ( $this->display_max_recurring_sync ) {
+			$location = add_query_arg( 'display_max_recurring_sync', 1, $location );
+		}
+		return $location;
+	}
+
+
+	public function admin_notices() {
+		if ( ! empty( $_GET['display_max_recurring_sync'] ) && $_GET['display_max_recurring_sync'] == 1 ) {
+			printf(
+				'<div class="%1$s"><p>%2$s</p></div>',
+				esc_attr( 'notice notice-error' ),
+				wp_kses(
+					__(
+						'You are currently using the free version of our plugin.
+						<br>To be able to activate more than two simultaneous connections, you can upgrade to the Pro version (thanks for your support!).
+						<br>Otherwise, you just have to deactivate at least one of the two active connections you already have and then try come back to activate this one.',
+						'airwpsync'
+					),
+					array( 'br' => array() )
+				)
+			);
+		}
 	}
 
 	/**
