@@ -412,6 +412,7 @@ class Airtable_Sync_Admin_Page {
 	 * Get post stati
 	 */
 	protected function get_post_stati() {
+		$whitelist     = array( 'publish', 'future', 'draft', 'pending', 'trash', 'private' );
 		$post_stati    = array();
 		$wp_post_stati = get_post_stati(
 			array( 'internal' => false ),
@@ -419,10 +420,11 @@ class Airtable_Sync_Admin_Page {
 		);
 
 		foreach ( $wp_post_stati as $wp_post_status ) {
+			$enabled      = in_array( $wp_post_status->name, $whitelist );
 			$post_stati[] = array(
 				'value'   => $wp_post_status->name,
-				'label'   => $wp_post_status->label,
-				'enabled' => true,
+				'label'   => $wp_post_status->label . ( ! $enabled ? ' ' . __( '(coming soon)', 'airtable-sync' ) : '' ),
+				'enabled' => $enabled,
 			);
 		}
 		return apply_filters( 'at-sync/get_post_stati', $post_stati );
