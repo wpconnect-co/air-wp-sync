@@ -26,6 +26,7 @@ class Airtable_Sync_Taxonomy_Destination extends Airtable_Sync_Abstract_Destinat
 
 
 	protected function get_mapping_fields() {
+		$whitelist        = array( 'category', 'post_tag' );
 		$excluded         = array( 'link_category' );
 		$taxonomies       = get_taxonomies(
 			array(
@@ -37,10 +38,11 @@ class Airtable_Sync_Taxonomy_Destination extends Airtable_Sync_Abstract_Destinat
 
 		foreach ( $taxonomies as $taxonomy ) {
 			if ( ! in_array( $taxonomy->name, $excluded, true ) ) {
+				$enabled            = in_array( $taxonomy->name, $whitelist, true );
 				$taxonomy_options[] = array(
 					'value'   => $taxonomy->name,
-					'label'   => $taxonomy->labels->singular_name,
-					'enabled' => true,
+					'label'   => sprintf( '%s (%s)', $taxonomy->labels->singular_name, $taxonomy->name ) . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'airtable-sync' ) : '' ),
+					'enabled' => $enabled,
 				);
 			}
 		}
