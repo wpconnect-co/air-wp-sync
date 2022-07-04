@@ -9,17 +9,6 @@ if ( ! defined( 'WPINC' ) ) {
 <table class="form-table">
     <tr valign="top">
         <th scope="row">
-            <label for="active"><?php _e( 'Active', 'airtable-sync' ); ?></label>
-        </th>
-        <td>
-            <label class="airtable-sync-toggle">
-                <input class="airtable-sync-toggle-checkbox" name="active" type="checkbox" x-model="config.active" />
-                <div class="airtable-sync-toggle-switch"></div>
-            </label>
-        </td>
-    </tr>
-    <tr valign="top">
-        <th scope="row">
             <label for="api_key">
                 <span><?php _e( 'API Key', 'airtable-sync' ); ?></span>
                 <span class="atsync-tooltip" aria-label="<?php echo esc_attr__('Visit your Airtable <a href="https://airtable.com/account" target="_blank">account overview page</a> to generate an API key.', 'airtable-sync') ?>">?</span>

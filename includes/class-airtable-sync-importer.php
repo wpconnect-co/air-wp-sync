@@ -67,10 +67,10 @@ class Airtable_Sync_Importer {
 	 * Init cron events
 	 */
 	protected function schedule_cron_event() {
-		if ( $this->get_active() && $this->get_scheduled_sync_enabled() && $this->get_scheduled_sync_recurrence() ) {
+		if ( 'cron' === $this->get_sync_type() && $this->get_sync_recurrence() ) {
 			add_action( $this->get_schedule_slug(), array( $this, 'cron' ) );
 			if ( false === $this->get_next_scheduled_sync() ) {
-				wp_schedule_event( time() + HOUR_IN_SECONDS, $this->get_scheduled_sync_recurrence(), $this->get_schedule_slug() );
+				wp_schedule_event( time() + HOUR_IN_SECONDS, $this->get_sync_recurrence(), $this->get_schedule_slug() );
 			}
 		} else {
 			if ( $this->get_next_scheduled_sync() ) {
@@ -108,12 +108,6 @@ class Airtable_Sync_Importer {
 	}
 
 	/**
-	 * Active getter
-	 */
-	public function get_active() {
-		return $this->settings['active'] ?? false;
-	}
-	/**
 	 * Get Sync strategy
 	 */
 	public function get_sync_strategy() {
@@ -121,16 +115,16 @@ class Airtable_Sync_Importer {
 	}
 
 	/**
-	 * Scheduled Sync enabled getter
+	 * Sync type getter
 	 */
-	public function get_scheduled_sync_enabled() {
-		return $this->settings['scheduled_sync']['enabled'] ?? false;
+	public function get_sync_type() {
+		return $this->settings['scheduled_sync']['type'] ?? false;
 	}
 
 	/**
-	 * Scheduled Sync recurrence getter
+	 * Sync recurrence getter
 	 */
-	public function get_scheduled_sync_recurrence() {
+	public function get_sync_recurrence() {
 		return $this->settings['scheduled_sync']['recurrence'] ?? false;
 	}
 

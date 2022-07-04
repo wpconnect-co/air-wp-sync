@@ -43,19 +43,4 @@ if ( ! defined( 'WPINC' ) ) {
             </select>
         </td>
     </tr>
-    <tr valign="top">
-        <th scope="row">
-            <label for="sync_strategy">
-                <span><?php _e( 'Sync Strategy', 'airtable-sync' ); ?></span>
-                <span class="atsync-tooltip" aria-label="<?php echo esc_attr__('Select the method to synchronize your Airtable content with WordPress.<br><br><strong>Add:</strong> only adds new content.<br><br><strong>Add & Update:</strong> same + updates content from modified records.<br><br><strong>Add, Update & Delete:</strong> same + deletes content that is no longer in Airtable.', 'airtable-sync') ?>">?</span>
-            </label>
-        </th>
-        <td>
-            <select class="regular-text ltr" name="at-sync::sync_strategy" x-model="config.sync_strategy" x-init="config.sync_strategy = config.sync_strategy || $el.value;">
-            <?php foreach ( $sync_strategies as $value => $label ) : ?>
-                <option value="<?php echo esc_attr(  $value ); ?>"><?php echo esc_html($label ); ?></option>
-            <?php endforeach; ?>
-            </select>
-        </td>
-    </tr>
 </table>

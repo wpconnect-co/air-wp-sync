@@ -296,6 +296,15 @@
   margin-left: 10px;
 }
 
+#airtable-sync-sync-settings .airtable-sync-radiogroup > label {
+  display: block;
+  margin-bottom: 1em !important
+}
+
+#airtable-sync-sync-settings .airtable-sync-radiogroup > .airtable-sync-field {
+  margin: 12px 0 12px 24px;
+}
+
 @keyframes at-sync-import-spin {
   from {
     transform:rotate(0deg);
@@ -364,5 +373,9 @@
     margin: 0;
     clip-path: none;
     position: relative;
+  }
+
+  #airtable-sync-sync-settings .airtable-sync-radiogroup > .airtable-sync-field {
+    margin: 12px 0 12px 32px;
   }
 }

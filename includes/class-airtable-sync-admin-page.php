@@ -108,10 +108,9 @@ class Airtable_Sync_Admin_Page {
 			'cb'            => $_columns['cb'],
 			'title'         => $_columns['title'],
 			'modified-date' => __( 'Last Modified Date', 'airtable-sync' ),
-			'status'        => __( 'Status', 'airtable-sync' ),
 			'post-type'     => __( 'Post Type', 'airtable-sync' ),
 			'sync-date'     => __( 'Last Synced Date', 'airtable-sync' ),
-			'autosync'      => __( 'Auto Sync', 'airtable-sync' ),
+			'sync-trigger'  => __( 'Sync Trigger', 'airtable-sync' ),
 		);
 		return $columns;
 	}
@@ -135,16 +134,13 @@ class Airtable_Sync_Admin_Page {
 					echo esc_html( $post_type_object->labels->name );
 				}
 				break;
-			case 'status':
-				$status = $settings['active'] ?? '';
-				echo '<span class="pill-status pill-' . esc_attr( $status ? 'active' : 'inactive' ) . '">' .
-						esc_html( $status ? __( 'Active', 'airtables-sync' ) : __( 'Inactive', 'airtables-sync' ) ) .
-						'</span>';
-				break;
-			case 'autosync':
-				$autosync = $settings['scheduled_sync']['enabled'] ?? false;
-				if ( $autosync ) {
-					echo __( 'Enabled', 'airtables-sync' );
+			case 'sync-trigger':
+				$type = $settings['scheduled_sync']['type'] ?? 'manual';
+				if ( 'manual' === $type ) {
+					echo __( 'Manual only', 'airtables-sync' );
+				}
+				if ( 'cron' === $type ) {
+					echo __( 'Recurring', 'airtables-sync' );
 					$recurrence = $settings['scheduled_sync']['recurrence'] ?? false;
 					if ( $recurrence ) {
 						$schedules = wp_get_schedules();
@@ -154,8 +150,6 @@ class Airtable_Sync_Admin_Page {
 							}
 						}
 					}
-				} else {
-					echo __( 'Disabled', 'airtables-sync' );
 				}
 				break;
 			case 'sync-date':
@@ -209,11 +203,11 @@ class Airtable_Sync_Admin_Page {
 			'atsync-importer',
 			'side'
 		);
-		// Scheduled Sync
+		// Sync Settings
 		add_meta_box(
-			'airtable-sync-scheduled-sync',
-			__( 'Scheduled Synchronization', 'airtable-sync' ),
-			array( $this, 'display_scheduled_sync' ),
+			'airtable-sync-sync-settings',
+			__( 'Sync Settings', 'airtable-sync' ),
+			array( $this, 'display_sync_metabox' ),
 			'atsync-importer',
 			'normal'
 		);
@@ -238,10 +232,9 @@ class Airtable_Sync_Admin_Page {
 	 * Output post settings metabox HTML
 	 */
 	public function display_post_settings_metabox( $post ) {
-		$post_types      = $this->get_post_types();
-		$post_stati      = $this->get_post_stati();
-		$post_authors    = $this->get_post_authors();
-		$sync_strategies = $this->get_sync_strategies();
+		$post_types   = $this->get_post_types();
+		$post_stati   = $this->get_post_stati();
+		$post_authors = $this->get_post_authors();
 		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-post-settings.php';
 	}
 
@@ -250,16 +243,17 @@ class Airtable_Sync_Admin_Page {
 	 */
 	public function display_side_metabox( $post ) {
 		$raw_settings          = Airtable_Sync_Helpers::get_import_settings( $post );
-		$import_button_enabled = get_post_status( $post->ID ) === 'publish' && ! empty( $raw_settings['active'] );
+		$import_button_enabled = get_post_status( $post->ID ) === 'publish';
 		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-side.php';
 	}
 
 	/**
-	 * Output scheduled sync metabox HTML
+	 * Output sync metabox HTML
 	 */
-	public function display_scheduled_sync( $post ) {
-		$schedules = $this->get_schedules();
-		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-scheduled-sync.php';
+	public function display_sync_metabox( $post ) {
+		$sync_strategies = $this->get_sync_strategies();
+		$schedules       = $this->get_schedules();
+		include_once AIRTABLE_SYNC_PLUGIN_DIR . 'views/metabox-sync.php';
 	}
 
 	/**
@@ -289,7 +283,7 @@ class Airtable_Sync_Admin_Page {
 		$new_settings = json_decode( stripslashes( $_POST['content'] ), true );
 
 		// Limit active importers
-		if ( isset( $new_settings['active'] ) && $new_settings['active'] === true ) {
+		if ( isset( $new_settings['scheduled_sync']['type'] ) && $new_settings['scheduled_sync']['type'] !== 'manual' ) {
 			$importer_posts        = get_posts(
 				array(
 					'post_type'      => 'atsync-importer',
@@ -301,9 +295,9 @@ class Airtable_Sync_Admin_Page {
 			foreach ( $importer_posts as $importer_post ) {
 				if ( $importer_post->ID !== $post_id ) {
 					$settings = Airtable_Sync_Helpers::get_import_settings( $importer_post );
-					if ( isset( $settings['active'] ) && $settings['active'] === true ) {
+					if ( isset( $new_settings['scheduled_sync']['type'] ) && $new_settings['scheduled_sync']['type'] !== 'manual' ) {
 						if ( $active_importer_count >= 2 ) {
-							$settings['active'] = false;
+							$settings['scheduled_sync']['type'] = 'manual';
 							Airtable_Sync_Helpers::set_import_settings( $importer_post->ID, $settings );
 						}
 						$active_importer_count++;

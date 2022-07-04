@@ -1,4 +1,5 @@
 function airtableSyncSettingsHandler() {
+    console.log(airtableSyncGetConfig());
     return {
         config: airtableSyncGetConfig(),
         addNewField() {
@@ -20,14 +21,9 @@ function airtableSyncGetConfig() {
         config.mapping = [];
     }
 
-    if (!config.hasOwnProperty('active')) {
-        config.active = true;
-    }
-
     if (!config.hasOwnProperty('scheduled_sync')) {
         config.scheduled_sync = {
-            enabled: false,
-            recurrence: null,
+            type: 'manual',
         };
     }
 
