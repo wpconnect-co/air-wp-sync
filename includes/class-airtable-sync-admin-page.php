@@ -91,13 +91,13 @@ class Airtable_Sync_Admin_Page {
 	 */
 	public function admin_table_columns( $_columns ) {
 		$columns = array(
-			'cb'           => $_columns['cb'],
-			'title'        => $_columns['title'],
-			'status'       => __( 'Status', 'airtable-sync' ),
-			'post-type'    => __( 'Post Type', 'airtable-sync' ),
-			'autosync'     => __( 'Auto Sync', 'airtable-sync' ),
-			'last-updated' => __( 'Last Updated', 'airtable-sync' ),
-
+			'cb'            => $_columns['cb'],
+			'title'         => $_columns['title'],
+			'modified-date' => __( 'Last Modified Date', 'airtable-sync' ),
+			'status'        => __( 'Status', 'airtable-sync' ),
+			'post-type'     => __( 'Post Type', 'airtable-sync' ),
+			'sync-date'     => __( 'Last Synced Date', 'airtable-sync' ),
+			'autosync'      => __( 'Auto Sync', 'airtable-sync' ),
 		);
 		return $columns;
 	}
@@ -110,7 +110,8 @@ class Airtable_Sync_Admin_Page {
 	 * @return  void
 	 */
 	public function admin_table_columns_html( $column_name, $post_id ) {
-		$settings = Airtable_Sync_Helpers::get_import_settings( get_post( $post_id ) );
+		$post     = get_post( $post_id );
+		$settings = Airtable_Sync_Helpers::get_import_settings( $post );
 		switch ( $column_name ) {
 			case 'post-type':
 				$post_type        = $settings['post_type'] ?? '';
@@ -143,9 +144,13 @@ class Airtable_Sync_Admin_Page {
 					echo __( 'Disabled', 'airtables-sync' );
 				}
 				break;
-			case 'last-updated':
+			case 'sync-date':
 				$last_updated = get_post_meta( $post_id, 'last_updated', true );
 				echo esc_html( $last_updated ? Airtable_Sync_Helpers::get_formatted_date_time( $last_updated ) : '--' );
+				break;
+			case 'modified-date':
+				$last_modified = $post->post_modified_gmt;
+				echo esc_html( $last_modified ? Airtable_Sync_Helpers::get_formatted_date_time( $last_modified ) : '--' );
 				break;
 		}
 	}
