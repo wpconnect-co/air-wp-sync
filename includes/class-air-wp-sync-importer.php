@@ -4,8 +4,11 @@
  * Importer
  */
 class Air_WP_Sync_Importer {
-	/** @var array Settings */
-	public $settings = array();
+	/** @var Air_WP_Sync_Importer_Settings Infos */
+	public $infos;
+
+	/** @var Air_WP_Sync_Importer_Settings Config */
+	public $config;
 
 	/** @var Air_WP_Sync_Airtable_Api_Client Api Client */
 	protected $api_client;
@@ -24,33 +27,17 @@ class Air_WP_Sync_Importer {
 	 * Load importer settings from post object
 	 */
 	protected function load_settings( $post ) {
-		$settings = array(
-			'id'    => $post->ID,
-			'slug'  => $post->post_name,
-			'title' => $post->post_title,
+		$infos = array(
+			'id'       => $post->ID,
+			'slug'     => $post->post_name,
+			'title'    => $post->post_title,
+			'modified' => $post->post_modified_gmt,
 		);
 
-		$raw_settings = Air_WP_Sync_Helpers::get_import_settings( $post );
+		$this->infos = new Air_WP_Sync_Importer_Settings( $infos );
 
-		if ( is_null( $raw_settings ) ) {
-			throw new Exception( 'Cannot decode connection settings' );
-		}
-
-		$required_keys = array(
-			'app_id',
-			'api_key',
-			'table',
-			'post_type',
-			'post_status',
-			'post_author',
-		);
-
-		foreach ( $required_keys as $required_key ) {
-			if ( empty( $raw_settings[ $required_key ] ) ) {
-				throw new Exception( "Missing required setting '$required_key'" );
-			}
-		}
-		$this->settings = array_merge( $this->settings, $settings, $raw_settings );
+		$config       = json_decode( $post->post_content, true );
+		$this->config = new Air_WP_Sync_Importer_Settings( $config );
 	}
 
 	/**
@@ -58,7 +45,7 @@ class Air_WP_Sync_Importer {
 	 */
 	protected function get_api_client() {
 		if ( null === $this->api_client ) {
-			$this->api_client = new Air_WP_Sync_Airtable_Api_Client( $this->settings['app_id'], $this->settings['api_key'] );
+			$this->api_client = new Air_WP_Sync_Airtable_Api_Client( $this->config->get( 'app_id' ), $this->config->get( 'api_key' ) );
 		}
 		return $this->api_client;
 	}
@@ -67,10 +54,10 @@ class Air_WP_Sync_Importer {
 	 * Init cron events
 	 */
 	protected function schedule_cron_event() {
-		if ( 'cron' === $this->get_sync_type() && $this->get_sync_recurrence() ) {
+		if ( 'cron' === $this->config()->get( 'scheduled_sync.type' ) && $this->config()->get( 'scheduled_sync.recurrence' ) ) {
 			add_action( $this->get_schedule_slug(), array( $this, 'cron' ) );
 			if ( false === $this->get_next_scheduled_sync() ) {
-				wp_schedule_event( time() + HOUR_IN_SECONDS, $this->get_sync_recurrence(), $this->get_schedule_slug() );
+				wp_schedule_event( time() + HOUR_IN_SECONDS, $this->config()->get( 'scheduled_sync.recurrence' ), $this->get_schedule_slug() );
 			}
 		} else {
 			if ( $this->get_next_scheduled_sync() ) {
@@ -80,52 +67,17 @@ class Air_WP_Sync_Importer {
 	}
 
 	/**
-	 * Get cron schedule slug
+	 * Infos getter
 	 */
-	protected function get_schedule_slug() {
-		return 'air_wp_sync_importer_' . $this->get_id();
+	public function infos() {
+		return $this->infos;
 	}
 
 	/**
-	 * ID getter
+	 * Config getter
 	 */
-	public function get_id() {
-		return $this->settings['id'];
-	}
-
-	/**
-	 * Slug getter
-	 */
-	public function get_slug() {
-		return $this->settings['slug'];
-	}
-
-	/**
-	 * Title getter
-	 */
-	public function get_title() {
-		return $this->settings['title'];
-	}
-
-	/**
-	 * Get Sync strategy
-	 */
-	public function get_sync_strategy() {
-		return $this->settings['sync_strategy'] ?? false;
-	}
-
-	/**
-	 * Sync type getter
-	 */
-	public function get_sync_type() {
-		return $this->settings['scheduled_sync']['type'] ?? false;
-	}
-
-	/**
-	 * Sync recurrence getter
-	 */
-	public function get_sync_recurrence() {
-		return $this->settings['scheduled_sync']['recurrence'] ?? false;
+	public function config() {
+		return $this->config;
 	}
 
 	/**
@@ -133,6 +85,13 @@ class Air_WP_Sync_Importer {
 	 */
 	public function get_next_scheduled_sync() {
 		return wp_next_scheduled( $this->get_schedule_slug() );
+	}
+
+	/**
+	 * Get cron schedule slug
+	 */
+	protected function get_schedule_slug() {
+		return 'air_wp_sync_importer_' . $this->infos->get( 'id' );
 	}
 
 	/**
@@ -186,17 +145,17 @@ class Air_WP_Sync_Importer {
 			} while ( ! empty( $offset ) );
 
 			// Delete removed posts
-			if ( 'add_update_delete' === $this->get_sync_strategy() ) {
+			if ( 'add_update_delete' === $this->config()->get( 'sync_strategy' ) ) {
 				$this->delete_removed_posts( $post_ids );
 			}
 
 			// Save successful update data
-			update_post_meta( $this->settings['id'], 'last_updated', gmdate( 'Y-m-d H:i:s' ) );
-			update_post_meta( $this->settings['id'], 'status', 'success' );
+			update_post_meta( $this->infos()->get( 'id' ), 'last_updated', gmdate( 'Y-m-d H:i:s' ) );
+			update_post_meta( $this->infos()->get( 'id' ), 'status', 'success' );
 			return true;
 		} catch ( Exception $e ) {
-			update_post_meta( $this->settings['id'], 'last_error', $e->getMessage() );
-			update_post_meta( $this->settings['id'], 'status', 'error' );
+			update_post_meta( $this->infos()->get( 'id' ), 'last_error', $e->getMessage() );
+			update_post_meta( $this->infos()->get( 'id' ), 'status', 'error' );
 			$this->log( $e->getMessage() );
 			return new WP_Error( 'air-wp-sync-run-error', $e->getMessage() );
 		}
@@ -206,7 +165,7 @@ class Air_WP_Sync_Importer {
 	 * Get AT records from API
 	 */
 	public function get_records( $offset = null ) {
-		$data = $this->get_api_client()->list( $this->settings['table'], array( 'offset' => $offset ) );
+		$data = $this->get_api_client()->list( $this->config()->get( 'table' ), array( 'offset' => $offset ) );
 		// Loop through all records
 		$post_ids         = array();
 		$updated_post_ids = array();
@@ -214,12 +173,12 @@ class Air_WP_Sync_Importer {
 		foreach ( $data->records as $record ) {
 			$this->log( sprintf( 'Record ID %s', $record->id ) );
 			// Check if we have existing post for this record
-			$post_id = $this->get_object_id_from_record_id( $record->id, $this->settings['post_type'] );
+			$post_id = $this->get_object_id_from_record_id( $record->id, $this->config()->get( 'post_type' ) );
 			if ( $post_id ) {
 				$this->log( sprintf( '- Found matching post, ID %s', $post_id ) );
 				$post_ids[] = $post_id;
 				// Check if we must update it
-				if ( 'add' !== $this->get_sync_strategy() && $this->needs_update( $post_id, $record ) ) {
+				if ( 'add' !== $this->config()->get( 'sync_strategy' ) && $this->needs_update( $post_id, $record ) ) {
 					$post_id = $this->import_record( $record, $post_id );
 					if ( ! empty( $post_id ) && ! is_wp_error( $post_id ) ) {
 						$updated_post_ids[] = $post_id;
@@ -233,7 +192,7 @@ class Air_WP_Sync_Importer {
 				$updated_post_ids[] = $post_id;
 			}
 		}
-		do_action( 'air_wp_sync_import_records_after', $post_ids, $updated_post_ids, $this->settings['table'], $data );
+		do_action( 'air_wp_sync_import_records_after', $post_ids, $updated_post_ids, $this->config()->get( 'table' ), $data );
 
 		$offset = ! empty( $data->offset ) ? $data->offset : false;
 		return compact( 'offset', 'post_ids', 'updated_post_ids' );
@@ -245,7 +204,7 @@ class Air_WP_Sync_Importer {
 	public function delete_removed_posts( $post_ids ) {
 		$posts = get_posts(
 			array(
-				'post_type'      => $this->settings['post_type'],
+				'post_type'      => $this->config()->get( 'post_type' ),
 				'post__not_in'   => $post_ids,
 				'fields'         => 'ids',
 				'posts_per_page' => -1,
@@ -271,13 +230,13 @@ class Air_WP_Sync_Importer {
 		$record = apply_filters( 'air_wp_sync_import_record_data', $record );
 
 		// Convert fields to array
-		$fields = json_decode( wp_wp_json_encode( $record->fields ), true );
+		$fields = json_decode( wp_json_encode( $record->fields ), true );
 		// Keep mapped fields
 		$airtable_keys = array_map(
 			function( $mapping ) {
 				return $mapping['airtable'];
 			},
-			! empty( $this->settings['mapping'] ) ? $this->settings['mapping'] : array()
+			! empty( $this->config()->get( 'mapping' ) ) ? $this->config()->get( 'mapping' ) : array()
 		);
 		$fields        = array_filter(
 			$fields,
@@ -290,9 +249,9 @@ class Air_WP_Sync_Importer {
 		$fields = apply_filters( 'air_wp_sync_import_record_fields', $fields, $this );
 
 		$post_data = array(
-			'post_type'   => $this->settings['post_type'],
-			'post_author' => $this->settings['post_author'],
-			'post_status' => $this->settings['post_status'],
+			'post_type'   => $this->config()->get( 'post_type' ),
+			'post_author' => $this->config()->get( 'post_author' ),
+			'post_status' => $this->config()->get( 'post_status' ),
 			'post_title'  => 'Airtable Imported Content',
 		);
 
@@ -302,7 +261,7 @@ class Air_WP_Sync_Importer {
 			'_air_wp_sync_updated_at' => gmdate( 'Y-m-d H:i:s' ),
 		);
 
-		$post_data = apply_filters( 'air_wp_sync_import_post_data', $post_data, $this->settings, $fields, $record, $post_id );
+		$post_data = apply_filters( 'air_wp_sync_import_post_data', $post_data, $this, $fields, $record, $post_id );
 
 		// Insert or update post
 		if ( $post_id ) {
@@ -363,9 +322,9 @@ class Air_WP_Sync_Importer {
 	 */
 	protected function generate_hash( $record ) {
 		// Remove cs & ts query strings from urls in AT record
-		$record_json = preg_replace( '/cs=[^"]+/i', '', wp_wp_json_encode( $record ) );
+		$record_json = preg_replace( '/cs=[^"]+/i', '', wp_json_encode( $record ) );
 		$record_json = preg_replace( '/ts=[^"]+/i', '', $record_json );
-		return md5( $record_json . wp_wp_json_encode( $this->settings ) );
+		return md5( $record_json . wp_json_encode( $this->config()->to_array() ) );
 	}
 
 	/**
@@ -375,7 +334,7 @@ class Air_WP_Sync_Importer {
 		if ( ! is_dir( AIR_WP_SYNC_LOGDIR ) ) {
 			wp_mkdir_p( AIR_WP_SYNC_LOGDIR );
 		}
-		$file = fopen( AIR_WP_SYNC_LOGDIR . '/' . $this->get_slug() . '-' . gmdate( 'Y-m-d' ) . '-' . md5( getmypid() ) . '.log', 'a' );
+		$file = fopen( AIR_WP_SYNC_LOGDIR . '/' . $this->infos->get( 'slug' ) . '-' . gmdate( 'Y-m-d' ) . '-' . md5( getmypid() ) . '.log', 'a' );
 		if ( ! is_string( $message ) ) {
 			$message = var_export( $message, true );
 		}

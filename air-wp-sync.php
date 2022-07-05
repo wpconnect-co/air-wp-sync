@@ -24,6 +24,7 @@ define( 'AIR_WP_SYNC_LOGDIR', wp_upload_dir( null, false )['basedir'] . '/airwps
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'vendor/parsedown/Parsedown.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-importer.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-importer-settings.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-helpers.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-admin-page.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-airtable-api-client.php';

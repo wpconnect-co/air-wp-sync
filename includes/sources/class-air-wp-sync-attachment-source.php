@@ -239,7 +239,7 @@ class Air_WP_Sync_Attachment_Source {
 	 * Generate hash for given Airtable record
 	 */
 	protected function generate_hash( $record ) {
-		return md5( wp_wp_json_encode( $record ) );
+		return md5( wp_json_encode( $record ) );
 	}
 }
 

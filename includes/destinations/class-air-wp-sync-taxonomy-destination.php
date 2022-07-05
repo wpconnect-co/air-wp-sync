@@ -55,7 +55,7 @@ class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination 
 	 */
 	public function import( $importer, $fields, $record, $post_id ) {
 		$this->importer = $importer;
-		$mapped_fields  = $this->get_my_mapping( $importer->settings, $fields );
+		$mapped_fields  = $this->get_my_mapping( $importer, $fields );
 		foreach ( $mapped_fields as $mapped_field ) {
 			$value = $fields[ $mapped_field['airtable'] ] ?? false;
 			if ( ! empty( $value ) ) {

@@ -18,8 +18,8 @@ class Air_WP_Sync_CLI {
 		$formatted_importers = array_map(
 			function( $importer ) {
 				return array(
-					'slug'  => $importer->get_slug(),
-					'title' => $importer->get_title(),
+					'slug'  => $importer->infos->get( 'slug' ),
+					'title' => $importer->infos->get( 'title' ),
 				);
 			},
 			$this->importers
@@ -70,7 +70,7 @@ class Air_WP_Sync_CLI {
 		return array_reduce(
 			$this->importers,
 			function( $result, $importer ) use ( $slug ) {
-				return $importer->get_slug() === $slug ? $importer : $result;
+				return $importer->infos->get( 'slug' ) === $slug ? $importer : $result;
 			},
 			false
 		);

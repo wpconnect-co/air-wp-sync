@@ -37,7 +37,7 @@ class Air_WP_Sync {
 	 * Load translations
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain( 'air-wp-sync', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+		load_plugin_textdomain( 'airwpsync', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	}
 
 	/**
@@ -101,15 +101,7 @@ class Air_WP_Sync {
 		);
 
 		foreach ( $importer_posts as $importer_post ) {
-			$raw_settings = Air_WP_Sync_Helpers::get_import_settings( $importer_post );
-
-			try {
-				$importer          = new Air_WP_Sync_Importer( $importer_post );
-				$this->importers[] = $importer;
-			} catch ( Exception $e ) {
-				// TODO handle exception
-				var_dump( $e->getMessage() );
-			}
+			$this->importers[] = new Air_WP_Sync_Importer( $importer_post );
 		}
 	}
 }

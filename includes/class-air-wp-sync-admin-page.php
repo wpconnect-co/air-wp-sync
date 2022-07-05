@@ -46,8 +46,9 @@ class Air_WP_Sync_Admin_Page {
 	 */
 	public function add_header( $post ) {
 		if ( 'airwpsync-connection' === get_post_type() ) {
-			$json = wp_json_encode( Air_WP_Sync_Helpers::get_import_settings( $post ) );
-			echo '<script>window.airwpsyncImporterData = ' . $json . ';</script>';
+			$importer = $this->get_importer_by_id( $post->ID );
+			$config   = $importer ? $importer->config()->to_array() : array();
+			echo '<script>window.airwpsyncImporterData = ' . wp_json_encode( $config ) . ';</script>';
 			echo '<div id="airwpsync-alpine-container" x-data="airWpSyncSettingsHandler">';
 			echo '<div id="airwpsync-validation-notice" class="notice notice-error" style="display:none"><p><strong>' . esc_html__( 'Error:', 'airwpsync' ) . '</strong> ' . esc_html__( 'Some required fields are missing.', 'airwpsync' ) . '</p></div>';
 		}
@@ -109,10 +110,10 @@ class Air_WP_Sync_Admin_Page {
 		$columns = array(
 			'cb'            => $_columns['cb'],
 			'title'         => $_columns['title'],
-			'modified-date' => __( 'Last Modified Date', 'airwpsync' ),
+			'modified-date' => __( 'Last Modified On', 'airwpsync' ),
 			'post-type'     => __( 'Post Type', 'airwpsync' ),
-			'sync-date'     => __( 'Last Synced Date', 'airwpsync' ),
-			'sync-trigger'  => __( 'Sync Trigger', 'airwpsync' ),
+			'sync-date'     => __( 'Last Synced On', 'airwpsync' ),
+			'sync-trigger'  => __( 'Trigger', 'airwpsync' ),
 		);
 		return $columns;
 	}
@@ -125,11 +126,13 @@ class Air_WP_Sync_Admin_Page {
 	 * @return  void
 	 */
 	public function admin_table_columns_html( $column_name, $post_id ) {
-		$post     = get_post( $post_id );
-		$settings = Air_WP_Sync_Helpers::get_import_settings( $post );
+		$importer = $this->get_importer_by_id( $post_id );
+		if ( ! $importer ) {
+			return;
+		}
 		switch ( $column_name ) {
 			case 'post-type':
-				$post_type        = $settings['post_type'] ?? '';
+				$post_type        = $importer->config()->get( 'post_type' );
 				$post_type_object = get_post_type_object( $post_type );
 				if ( $post_type_object ) {
 					echo '<span class="dashicons ' . esc_attr( $post_type_object->menu_icon ) . '"></span> ';
@@ -137,17 +140,15 @@ class Air_WP_Sync_Admin_Page {
 				}
 				break;
 			case 'sync-trigger':
-				$type = $settings['scheduled_sync']['type'] ?? 'manual';
-				if ( 'manual' === $type ) {
+				if ( 'manual' === $importer->config()->get( 'scheduled_sync.type' ) ) {
 					esc_html_e( 'Manual only', 'airwpsync' );
 				}
-				if ( 'cron' === $type ) {
+				if ( 'cron' === $importer->config()->get( 'scheduled_sync.type' ) ) {
 					esc_html_e( 'Recurring', 'airwpsync' );
-					$recurrence = $settings['scheduled_sync']['recurrence'] ?? false;
-					if ( $recurrence ) {
+					if ( $importer->config()->get( 'scheduled_sync.recurrence' ) ) {
 						$schedules = wp_get_schedules();
 						foreach ( $schedules as $slug => $schedule ) {
-							if ( $slug === $recurrence ) {
+							if ( $slug === $importer->config()->get( 'scheduled_sync.recurrence' ) ) {
 								echo esc_html( ' (' . $schedule['display'] . ')' );
 							}
 						}
@@ -159,7 +160,7 @@ class Air_WP_Sync_Admin_Page {
 				echo esc_html( $last_updated ? Air_WP_Sync_Helpers::get_formatted_date_time( $last_updated ) : '--' );
 				break;
 			case 'modified-date':
-				$last_modified = $post->post_modified_gmt;
+				$last_modified = $importer->infos()->get( 'modified' );
 				echo esc_html( $last_modified ? Air_WP_Sync_Helpers::get_formatted_date_time( $last_modified ) : '--' );
 				break;
 		}
@@ -244,7 +245,7 @@ class Air_WP_Sync_Admin_Page {
 	 * Output side metabox HTML
 	 */
 	public function display_side_metabox( $post ) {
-		$raw_settings = Air_WP_Sync_Helpers::get_import_settings( $post );
+		$importer = $this->get_importer_by_id( $post->ID );
 		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-side.php';
 	}
 
@@ -278,25 +279,24 @@ class Air_WP_Sync_Admin_Page {
 			return $data;
 		}
 
-		$post_id      = $postarr['ID'] ?? 0;
+		$post_id         = $postarr['ID'] ?? 0;
+		$edited_importer = $this->get_importer_by_id( $post_id );
+
+		if ( ! $edited_importer ) {
+			return $data;
+		}
+
 		$new_settings = json_decode( stripslashes( $data['post_content'] ?? '' ), true );
 
 		// Limit active importers
 		if ( isset( $new_settings['scheduled_sync']['type'] ) && 'manual' !== $new_settings['scheduled_sync']['type'] ) {
-			$importer_posts        = get_posts(
-				array(
-					'post_type'      => 'airwpsync-connection',
-					'post_status'    => array( 'publish' ),
-					'posts_per_page' => -1,
-				)
-			);
 			$active_importer_count = 0;
-			foreach ( $importer_posts as $importer_post ) {
-				if ( $importer_post->ID !== $post_id ) {
-					$settings = Air_WP_Sync_Helpers::get_import_settings( $importer_post );
-					if ( isset( $settings['scheduled_sync']['type'] ) && 'manual' !== $settings['scheduled_sync']['type'] ) {
+			foreach ( $this->importers as $importer ) {
+				if ( $importer->infos->get( 'id' ) !== $edited_importer->infos->get( 'id' ) ) {
+					if ( 'manual' !== $importer->config()->get( 'scheduled_sync.type' ) ) {
 						$active_importer_count++;
 						if ( $active_importer_count >= 2 ) {
+							// Force manual type
 							$new_settings['scheduled_sync']['type'] = 'manual';
 							$data['post_content']                   = wp_json_encode( $new_settings );
 							$this->display_max_recurring_sync       = true;
@@ -379,7 +379,7 @@ class Air_WP_Sync_Admin_Page {
 			wp_send_json_success(
 				array(
 					'nonce'     => $nonce,
-					'infosHtml' => $this->get_stats_html( $importer->get_id() ),
+					'infosHtml' => $this->get_stats_html( $importer->infos->get( 'id' ) ),
 					'feedback'  => __( 'Finished!', 'airwpsync' ),
 				)
 			);
@@ -387,7 +387,7 @@ class Air_WP_Sync_Admin_Page {
 			wp_send_json_error(
 				array(
 					'nonce'     => $nonce,
-					'infosHtml' => $this->get_stats_html( $importer->get_id(), $e->getMessage() ),
+					'infosHtml' => $this->get_stats_html( $importer->infos->get( 'id' ), $e->getMessage() ),
 					'feedback'  => __( 'Finished with errors.', 'airwpsync' ),
 				)
 			);
@@ -401,7 +401,7 @@ class Air_WP_Sync_Admin_Page {
 		return array_reduce(
 			$this->importers,
 			function( $result, $importer ) use ( $id ) {
-				return $importer->get_id() === $id ? $importer : $result;
+				return $importer->infos->get( 'id' ) === $id ? $importer : $result;
 			},
 			false
 		);

@@ -12,9 +12,10 @@ class Air_WP_Sync_Abstract_Destination {
 		add_filter( 'air_wp_sync_wp_fields', array( $this, 'add_fields' ) );
 	}
 
-	protected function get_my_mapping( $settings, $fields ) {
+	protected function get_my_mapping( $importer, $fields ) {
+		$mappings   = ! empty( $importer->config()->get( 'mapping' ) ) ? $importer->config()->get( 'mapping' ) : array();
 		$my_mapping = array();
-		foreach ( $settings['mapping'] as $mapping ) {
+		foreach ( $mappings as $mapping ) {
 			$wp_field_parts = explode( '::', $mapping['wordpress'] );
 			$wp_field_type  = $wp_field_parts[0];
 			$wp_field       = $wp_field_parts[1];

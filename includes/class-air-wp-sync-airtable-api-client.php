@@ -49,7 +49,7 @@ class Air_WP_Sync_Airtable_Api_Client {
 	 * Create record
 	 */
 	public function create( $table, $data = array() ) {
-		$data = wp_wp_json_encode( array( 'records' => $data ) );
+		$data = wp_json_encode( array( 'records' => $data ) );
 		if ( false === $data ) {
 			throw new Exception( 'Cannot encode data into json' );
 		}

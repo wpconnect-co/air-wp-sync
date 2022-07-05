@@ -21,7 +21,7 @@ class Air_WP_Sync_Default_Source {
 	 */
 	public function convert_fields( $fields, $importer ) {
 		foreach ( $fields as $field_name => &$field ) {
-			if ( $this->is_markdown( $field_name, $importer->settings ) && is_string( $field ) ) {
+			if ( $this->is_markdown( $field_name, $importer ) && is_string( $field ) ) {
 				$field = $this->convert_markdown( $field );
 			}
 		}
@@ -31,8 +31,8 @@ class Air_WP_Sync_Default_Source {
 	/**
 	 * Check if field needs markdown conversion
 	 */
-	protected function is_markdown( $field_name, $settings ) {
-		$mappings = ! empty( $settings['mapping'] ) ? $settings['mapping'] : array();
+	protected function is_markdown( $field_name, $importer ) {
+		$mappings = ! empty( $importer->config()->get( 'mapping' ) ) ? $importer->config()->get( 'mapping' ) : array();
 		foreach ( $mappings as $mapping ) {
 			if ( $mapping['airtable'] === $field_name ) {
 				return $mapping['markdown'] ?? false;
