@@ -1,11 +1,11 @@
 <?php
 /**
  * Plugin Name: Air WP Sync
- * Plugin URI: https://www.digitalkorner.fr
- * Description: Import Airtable content into WP
+ * Plugin URI: https://wpconnect.co/air-wp-sync-plugin/
+ * Description: Sync Airtable content with WordPress
  * Version: 1.0.0
- * Author: Digital Korner
- * Author URI: https://www.digitalkorner.fr
+ * Author: WP connect
+ * Author URI: https://wpconnect.co/
  * Text Domain: airwpsync
  * Domain Path: /languages/
  */
