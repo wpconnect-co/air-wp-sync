@@ -1,4 +1,6 @@
 function airWpSyncSettingsHandler() {
+    $ = jQuery;
+
     return {
         config: airWpSyncGetConfig(),
         originalConfigJson: JSON.stringify(airWpSyncGetConfig()),
@@ -11,14 +13,60 @@ function airWpSyncSettingsHandler() {
         },
         removeField(index) {
             this.config.mapping.splice(index, 1);
-        }
+        },
+        getValidationCssClass(key) {
+            if (this.config.validation[key]) {
+                if (this.config.validation[key].status === 'success') {
+                    return 'dashicons-before dashicons-yes-alt';
+                }
+                if (this.config.validation[key].status === 'error') {
+                    return 'dashicons-before dashicons-dismiss';
+                }
+            }
+            return '';
+        },
+        checkAirtableSettings(e) {
+            $nonceField = $('#air-wp-sync-trigger-update-nonce');
+            this.config.validation.apiKey = { status: null };
+            this.config.validation.appId = { status: null };
+            this.config.validation.table = { status: null };
+
+            self = this;
+            if (this.config.api_key && this.config.app_id && this.config.table) {
+                var data = {
+                    'action': 'air_wp_sync_check_airtable_settings',
+                    'nonce': $nonceField.val(),
+                    'apiKey': this.config.api_key,
+                    'appId': this.config.app_id,
+                    'table': this.config.table,
+                };
+                $.post(window.ajaxurl, data, function(response) {
+                    $nonceField.val(response.data.nonce);
+                    if (response.success) {
+                        self.config.validation.apiKey = { status: 'success' };
+                        self.config.validation.appId = { status: 'success' };
+                        self.config.validation.table = { status: 'success' };
+                    }
+                    else {
+                        $.each(response.data.fields, function(i, field) {
+                            self.config.validation[field] = { status: 'error' };
+                        });
+                    }
+                });
+            }
+        } 
     }
 }
+
 
 function airWpSyncGetConfig() {
     var config = window.airwpsyncImporterData || {};
     if (!config.hasOwnProperty('mapping')) {
         config.mapping = [];
+    }
+
+    if (!config.hasOwnProperty('validation')) {
+        config.validation = {};
     }
 
     if (!config.hasOwnProperty('scheduled_sync')) {
@@ -56,8 +104,8 @@ function airWpSyncGetConfig() {
                 'action': 'air_wp_sync_trigger_update',
                 'nonce': $nonceField.val(),
                 'importer': $(this).data('importer'),
-              };
-              $.post(ajaxurl, data, function(response) {
+            };
+            $.post(window.ajaxurl, data, function(response) {
                 $nonceField.val(response.data.nonce);
                 $button.removeClass('loading').removeAttr('disabled');
                 $feedback.html(response.data.feedback);
@@ -65,9 +113,9 @@ function airWpSyncGetConfig() {
                 setTimeout(function() {
                     $feedback.fadeOut();
                 }, 6000);
-              }).fail(function() {
+            }).fail(function() {
                 $button.removeClass('loading').removeAttr('disabled');
-              });
+            });
         });
 
         $(window).on('beforeunload', beforeUnload);
@@ -107,14 +155,10 @@ function airWpSyncGetConfig() {
                 at: 'center-3 top-11',
             },
             open: function (event, ui) {
+                self = this;
                 if (typeof (event.originalEvent) === 'undefined') {
                     return false;
                 }
-                // set the tooltip offset on reveal based on tip width and offset of trigger to handle dynamic changes in overflow
-                setTimeout(function() {
-                    var leftOffset = (this.getBoundingClientRect().left - ((ui.tooltip[0].offsetWidth / 2) - 5)).toFixed(3);
-                    ui.tooltip.css('left', leftOffset + 'px');
-                }.bind(this), 100);
     
                 var $id = ui.tooltip.attr('id');
                 $('div.ui-tooltip').not('#' + $id).remove();

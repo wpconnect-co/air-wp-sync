@@ -29,6 +29,7 @@ class Air_WP_Sync_Admin_Page {
 		add_action( 'admin_notices', array( $this, 'admin_notices' ), 10 );
 		add_action( 'wp_ajax_air_wp_sync_trigger_update', array( $this, 'trigger_update' ) );
 		add_filter( 'post_updated_messages', array( $this, 'post_updated_messages' ) );
+		add_action( 'wp_ajax_air_wp_sync_check_airtable_settings', array( $this, 'check_airtable_settings' ) );
 	}
 
 	/**
@@ -396,6 +397,52 @@ class Air_WP_Sync_Admin_Page {
 					'feedback'  => __( 'Finished with errors.', 'airwpsync' ),
 				)
 			);
+		}
+	}
+
+	public function check_airtable_settings() {
+		// AJAX check
+		if ( empty( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && strtolower( $_SERVER['HTTP_X_REQUESTED_WITH'] ) === 'xmlhttprequest' )  {
+			wp_die();
+		}
+		// Data check
+		if ( empty( $_POST['apiKey'] ) || empty( $_POST['appId'] ) || empty( $_POST['table'] ) )  {
+			wp_die();
+		}
+		// Nonce check
+		check_ajax_referer( 'air-wp-sync-trigger-update', 'nonce' );
+	
+		// Get data
+		$api_key = sanitize_text_field( $_POST['apiKey'] );
+		$app_id = sanitize_text_field( $_POST['appId'] );
+		$table = sanitize_text_field( $_POST['table'] );
+
+		$nonce       = wp_create_nonce( 'air-wp-sync-trigger-update' );
+
+		try {
+			$client = new Air_WP_Sync_Airtable_Api_Client($app_id, $api_key);
+			$client->list($table);
+
+			wp_send_json_success(
+				array(
+					'nonce'     => $nonce,
+					'feedback'  => __( 'Finished!', 'airwpsync' ),
+				)
+			);
+		} catch ( Exception $e ) {
+			$response = array(
+				'nonce'     => $nonce,
+			);
+
+			if (strpos($e->getMessage(), 'Could not find table') > -1) {
+				$response['fields'] = array('appId', 'table');
+				$response['message'] = $e->getMessage();
+			}
+			if (strpos($e->getMessage(), 'Authentication required') > -1) {
+				$response['fields'] = array('apiKey');
+				$response['message'] = __('Wrong API Key', 'airwpsync');
+			}
+			wp_send_json_error($response);
 		}
 	}
 
