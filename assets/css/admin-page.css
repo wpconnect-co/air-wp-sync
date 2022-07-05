@@ -1,3 +1,4 @@
+/* Header */
 .air-wp-sync-admin-header {
   background-color: white;
   margin-left: -20px;
@@ -63,6 +64,11 @@
   background-color: rgba(26, 53, 80, 0.85);
 }
 
+/* List page */
+.post-type-airwpsync-connection .wp-list-table .type-airwpsync-connection .row-actions .inline { display: none; }
+.post-type-airwpsync-connection #bulk-action-selector-bottom option[value="edit"] { display: none; }
+
+/* Edit page */
 .post-type-airwpsync-connection .tablenav.top,
 .post-type-airwpsync-connection #minor-publishing-actions,
 .post-type-airwpsync-connection #misc-publishing-actions #visibility,
@@ -83,22 +89,6 @@
   cursor: pointer;
 }
 
-.wp-list-table .type-airwpsync-connection .row-actions .inline { display: none; }
-
-.wp-list-table .type-airwpsync-connection .pill-status {
-  display: inline-block;
-  padding: 0.15rem 0.75rem;
-  border-radius: 0.75rem;
-  background: #ecedf8;
-  border: 1px solid #d5d7e9;
-}
-
-.wp-list-table .type-airwpsync-connection .pill-status.pill-active {
-  background: #e1f6ed;
-  border-color: rgba(87, 192, 145, 0.24);
-  color: #276a52;
-}
-
 #air-wp-sync-settings .inside { 
   margin-top: 0;
   padding: 0;
@@ -110,7 +100,6 @@
   background: #F9F9F9;
   padding-left: 12px;
 }
-
 
 #air-wp-sync-settings .form-table th,
 #air-wp-sync-settings .form-table td {
