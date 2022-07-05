@@ -47,8 +47,8 @@ class Air_WP_Sync_Admin_Page {
 	public function add_header( $post ) {
 		if ( 'airwpsync-connection' === get_post_type() ) {
 			$importer = $this->get_importer_by_id( $post->ID );
-			$config   = $importer ? $importer->config()->to_array() : array();
-			echo '<script>window.airwpsyncImporterData = ' . wp_json_encode( $config ) . ';</script>';
+			$json     = $importer ? wp_json_encode( $importer->config()->to_array() ) : '{}';
+			echo '<script>window.airwpsyncImporterData = ' . $json . ';</script>';
 			echo '<div id="airwpsync-alpine-container" x-data="airWpSyncSettingsHandler">';
 			echo '<div id="airwpsync-validation-notice" class="notice notice-error" style="display:none"><p><strong>' . esc_html__( 'Error:', 'airwpsync' ) . '</strong> ' . esc_html__( 'Some required fields are missing.', 'airwpsync' ) . '</p></div>';
 		}
