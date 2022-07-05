@@ -306,6 +306,11 @@ class Air_WP_Sync_Admin_Page {
 			}
 		}
 
+		// Update slug
+		if ( array_key_exists( 'post_title', $data ) ) {
+			$data['post_name'] = sanitize_title( $data['post_title'] );
+		}
+
 		// Clear schedule
 		if ( ! empty( $post_id ) ) {
 			wp_clear_scheduled_hook( 'air_wp_sync_importer_' . $post_id );
