@@ -430,7 +430,7 @@ class Air_WP_Sync_Admin_Page {
 				'nonce' => $nonce,
 			);
 
-			if ( strpos( $e->getMessage(), 'Could not find table' ) > -1 ) {
+			if ( strpos( $e->getMessage(), 'Could not find table' ) > -1 || strpos( $e->getMessage(), 'NOT_FOUND' ) > -1 ) {
 				$response['fields']  = array( 'appId', 'table' );
 				$response['message'] = $e->getMessage();
 			}
