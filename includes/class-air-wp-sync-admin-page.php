@@ -410,14 +410,14 @@ class Air_WP_Sync_Admin_Page {
 			wp_die();
 		}
 		// Nonce check
-		check_ajax_referer( 'air-wp-sync-trigger-update', 'nonce' );
+		check_ajax_referer( 'air-wp-sync-check-airtable-settings', 'nonce' );
 	
 		// Get data
 		$api_key = sanitize_text_field( $_POST['apiKey'] );
 		$app_id = sanitize_text_field( $_POST['appId'] );
 		$table = sanitize_text_field( $_POST['table'] );
 
-		$nonce       = wp_create_nonce( 'air-wp-sync-trigger-update' );
+		$nonce       = wp_create_nonce( 'air-wp-sync-check-airtable-settings' );
 
 		try {
 			$client = new Air_WP_Sync_Airtable_Api_Client($app_id, $api_key);

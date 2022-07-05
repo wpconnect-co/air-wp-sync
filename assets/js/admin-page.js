@@ -1,6 +1,4 @@
 function airWpSyncSettingsHandler() {
-    $ = jQuery;
-
     return {
         config: airWpSyncGetConfig(),
         originalConfigJson: JSON.stringify(airWpSyncGetConfig()),
@@ -25,8 +23,14 @@ function airWpSyncSettingsHandler() {
             }
             return '';
         },
+        configHasChanged() {
+            var config = JSON.parse(JSON.stringify(this.config));
+            delete config.validation;
+            var originalConfig = JSON.parse(this.originalConfigJson);
+            delete originalConfig.validation;
+            return JSON.stringify(config) !== JSON.stringify(originalConfig);
+        },
         checkAirtableSettings(e) {
-            $nonceField = $('#air-wp-sync-trigger-update-nonce');
             this.config.validation.apiKey = { status: null };
             this.config.validation.appId = { status: null };
             this.config.validation.table = { status: null };
@@ -35,20 +39,20 @@ function airWpSyncSettingsHandler() {
             if (this.config.api_key && this.config.app_id && this.config.table) {
                 var data = {
                     'action': 'air_wp_sync_check_airtable_settings',
-                    'nonce': $nonceField.val(),
+                    'nonce': document.getElementById('air-wp-sync-check-airtable-settings-nonce').value,
                     'apiKey': this.config.api_key,
                     'appId': this.config.app_id,
                     'table': this.config.table,
                 };
-                $.post(window.ajaxurl, data, function(response) {
-                    $nonceField.val(response.data.nonce);
+                jQuery.post(window.ajaxurl, data, function(response) {
+                    document.getElementById('air-wp-sync-check-airtable-settings-nonce').value = response.data.nonce;
                     if (response.success) {
                         self.config.validation.apiKey = { status: 'success' };
                         self.config.validation.appId = { status: 'success' };
                         self.config.validation.table = { status: 'success' };
                     }
                     else {
-                        $.each(response.data.fields, function(i, field) {
+                        jQuery.each(response.data.fields, function(i, field) {
                             self.config.validation[field] = { status: 'error' };
                         });
                     }

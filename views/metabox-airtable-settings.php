@@ -7,6 +7,7 @@ if ( ! defined( 'WPINC' ) ) {
 ?>
 
 <table class="form-table">
+    <?php wp_nonce_field( 'air-wp-sync-check-airtable-settings', 'air-wp-sync-check-airtable-settings-nonce' ); ?>
     <tr valign="top">
         <th scope="row">
             <label for="api_key">
