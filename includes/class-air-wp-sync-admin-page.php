@@ -283,17 +283,13 @@ class Air_WP_Sync_Admin_Page {
 		$post_id         = $postarr['ID'] ?? 0;
 		$edited_importer = $this->get_importer_by_id( $post_id );
 
-		if ( ! $edited_importer ) {
-			return $data;
-		}
-
 		$new_settings = json_decode( stripslashes( $data['post_content'] ?? '' ), true );
 
 		// Limit active importers
 		if ( isset( $new_settings['scheduled_sync']['type'] ) && 'manual' !== $new_settings['scheduled_sync']['type'] ) {
 			$active_importer_count = 0;
 			foreach ( $this->importers as $importer ) {
-				if ( $importer->infos->get( 'id' ) !== $edited_importer->infos->get( 'id' ) ) {
+				if ( ! $edited_importer || $importer->infos->get( 'id' ) !== $edited_importer->infos->get( 'id' ) ) {
 					if ( 'manual' !== $importer->config()->get( 'scheduled_sync.type' ) ) {
 						$active_importer_count++;
 						if ( $active_importer_count >= 2 ) {
@@ -402,47 +398,47 @@ class Air_WP_Sync_Admin_Page {
 
 	public function check_airtable_settings() {
 		// AJAX check
-		if ( empty( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && strtolower( $_SERVER['HTTP_X_REQUESTED_WITH'] ) === 'xmlhttprequest' )  {
+		if ( empty( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && strtolower( $_SERVER['HTTP_X_REQUESTED_WITH'] ) === 'xmlhttprequest' ) {
 			wp_die();
 		}
 		// Data check
-		if ( empty( $_POST['apiKey'] ) || empty( $_POST['appId'] ) || empty( $_POST['table'] ) )  {
+		if ( empty( $_POST['apiKey'] ) || empty( $_POST['appId'] ) || empty( $_POST['table'] ) ) {
 			wp_die();
 		}
 		// Nonce check
 		check_ajax_referer( 'air-wp-sync-check-airtable-settings', 'nonce' );
-	
+
 		// Get data
 		$api_key = sanitize_text_field( $_POST['apiKey'] );
-		$app_id = sanitize_text_field( $_POST['appId'] );
-		$table = sanitize_text_field( $_POST['table'] );
+		$app_id  = sanitize_text_field( $_POST['appId'] );
+		$table   = sanitize_text_field( $_POST['table'] );
 
-		$nonce       = wp_create_nonce( 'air-wp-sync-check-airtable-settings' );
+		$nonce = wp_create_nonce( 'air-wp-sync-check-airtable-settings' );
 
 		try {
-			$client = new Air_WP_Sync_Airtable_Api_Client($app_id, $api_key);
-			$client->list($table);
+			$client = new Air_WP_Sync_Airtable_Api_Client( $app_id, $api_key );
+			$client->list( $table );
 
 			wp_send_json_success(
 				array(
-					'nonce'     => $nonce,
-					'feedback'  => __( 'Finished!', 'airwpsync' ),
+					'nonce'    => $nonce,
+					'feedback' => __( 'Finished!', 'airwpsync' ),
 				)
 			);
 		} catch ( Exception $e ) {
 			$response = array(
-				'nonce'     => $nonce,
+				'nonce' => $nonce,
 			);
 
-			if (strpos($e->getMessage(), 'Could not find table') > -1) {
-				$response['fields'] = array('appId', 'table');
+			if ( strpos( $e->getMessage(), 'Could not find table' ) > -1 ) {
+				$response['fields']  = array( 'appId', 'table' );
 				$response['message'] = $e->getMessage();
 			}
-			if (strpos($e->getMessage(), 'Authentication required') > -1) {
-				$response['fields'] = array('apiKey');
-				$response['message'] = __('Wrong API Key', 'airwpsync');
+			if ( strpos( $e->getMessage(), 'Authentication required' ) > -1 ) {
+				$response['fields']  = array( 'apiKey' );
+				$response['message'] = __( 'Wrong API Key', 'airwpsync' );
 			}
-			wp_send_json_error($response);
+			wp_send_json_error( $response );
 		}
 	}
 
