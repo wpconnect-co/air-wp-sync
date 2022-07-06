@@ -54,20 +54,18 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 	public function add_to_post_data( $post_data, $importer, $fields ) {
 		$mapped_fields = $this->get_my_mapping( $importer, $fields );
 		foreach ( $mapped_fields as $mapped_field ) {
-			$value = $fields[ $mapped_field['airtable'] ] ?? false;
-			if ( ! empty( $value ) ) {
-				if ( in_array(
-					$mapped_field['wordpress'],
-					array(
-						'post_title',
-						'post_name',
-					),
-					true
-				) ) {
-					$value = wp_strip_all_tags( $value );
-				}
-				$post_data[ $mapped_field['wordpress'] ] = $value;
+			$value = $fields[ $mapped_field['airtable'] ] ?? '';
+			if ( in_array(
+				$mapped_field['wordpress'],
+				array(
+					'post_title',
+					'post_name',
+				),
+				true
+			) ) {
+				$value = wp_strip_all_tags( $value );
 			}
+			$post_data[ $mapped_field['wordpress'] ] = $value;
 		}
 		return $post_data;
 	}

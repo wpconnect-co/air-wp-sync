@@ -45,11 +45,11 @@ class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 				}
 				$key = $mapped_field['wordpress'];
 			} else {
-				$value = $fields[ $mapped_field['airtable'] ] ?? false;
+				$value = $fields[ $mapped_field['airtable'] ] ?? '';
 				$key   = $mapped_field['options']['name'] ?? false;
 			}
 
-			if ( ! empty( $value ) && ! empty( $key ) ) {
+			if ( ! empty( $key ) ) {
 				update_post_meta( $post_id, $key, $value );
 			}
 		}
