@@ -205,6 +205,7 @@ class Air_WP_Sync_Importer {
 		$posts = get_posts(
 			array(
 				'post_type'      => $this->config()->get( 'post_type' ),
+				'post_status'    => 'any',
 				'post__not_in'   => $post_ids,
 				'fields'         => 'ids',
 				'posts_per_page' => -1,
