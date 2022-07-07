@@ -117,7 +117,7 @@
 
 #air-wp-sync-global-settings .form-required.dashicons-before::before {
   position: absolute;
-  right: 6px;
+  right: -30px;
   top: 5px;
 }
 
@@ -338,6 +338,11 @@
     order: 10;
     margin: 24px 0 0;
   }
+
+  #air-wp-sync-global-settings .form-required.dashicons-before::before {
+    top: 10px;
+  }
+  
 
   #air-wp-sync-mapping .air-wp-sync-field:first-child label { display: block; }
   #air-wp-sync-mapping .form-table thead { display: none; }
