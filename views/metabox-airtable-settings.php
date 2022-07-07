@@ -38,7 +38,7 @@ if ( ! defined( 'WPINC' ) ) {
         <th scope="row">
             <label for="table">
                 <span><?php _e( 'Table ID', 'airwpsync' ); ?></span>
-                <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__('Enter the name of the table from which you want to synchronize your posts. You can also use the part starting with ‘tbl’ located between two slashes in the URL.', 'airwpsync') ?>">?</span>
+                <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__('Enter the table name from which you want to synchronize your posts. You can also use the part starting with ‘tbl’ located between two slashes in the URL.', 'airwpsync') ?>">?</span>
             </label>
         </th>
         <td>

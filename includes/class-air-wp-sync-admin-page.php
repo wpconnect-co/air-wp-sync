@@ -190,7 +190,7 @@ class Air_WP_Sync_Admin_Page {
 			'high'
 		);
 		// Mapping
-		$tooltip_html = '<span class="airwpsync-tooltip" aria-label="' . esc_attr__( 'Add all the Airtable fields you want to synchronize and then select the corresponding data types where they will be imported into your post. Make sure the column names are entered identically to your database', 'airwpsync' ) . '">?</span>';
+		$tooltip_html = '<span class="airwpsync-tooltip" aria-label="' . esc_attr__( 'Add all the Airtable fields you want to synchronize and then select the corresponding data types where they will be imported into your post. Make sure the column names are entered identically into your database', 'airwpsync' ) . '">?</span>';
 		add_meta_box(
 			'air-wp-sync-mapping',
 			__( 'Field Mapping', 'airwpsync' ) . $tooltip_html,
