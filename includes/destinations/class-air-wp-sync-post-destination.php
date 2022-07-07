@@ -16,7 +16,7 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 
 	protected function get_group() {
 		return array(
-			'label' => __( 'Post' ),
+			'label' => __( 'Post', 'airwpsync' ),
 			'slug'  => 'post',
 		);
 	}
@@ -25,17 +25,17 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 		return array(
 			array(
 				'value'   => 'post_title',
-				'label'   => __( 'Title' ),
+				'label'   => __( 'Title', 'airwpsync' ),
 				'enabled' => true,
 			),
 			array(
 				'value'   => 'post_content',
-				'label'   => __( 'Content' ),
+				'label'   => __( 'Content', 'airwpsync' ),
 				'enabled' => true,
 			),
 			array(
 				'value'   => 'post_excerpt',
-				'label'   => __( 'Excerpt' ),
+				'label'   => __( 'Excerpt', 'airwpsync' ),
 				'enabled' => true,
 			),
 			array(
@@ -45,7 +45,7 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 			),
 			array(
 				'value'   => 'post_date',
-				'label'   => __( 'Publication Date' ),
+				'label'   => __( 'Publication Date', 'airwpsync' ),
 				'enabled' => true,
 			),
 		);

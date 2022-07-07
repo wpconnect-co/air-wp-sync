@@ -24,12 +24,12 @@ class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 		return array(
 			array(
 				'value'   => '_thumbnail_id',
-				'label'   => __( 'Featured Image' ),
+				'label'   => __( 'Featured Image', 'airwpsync' ),
 				'enabled' => true,
 			),
 			array(
 				'value'   => 'custom_field',
-				'label'   => __( 'Custom Field (Pro version, coming soon)' ),
+				'label'   => __( 'Custom Field (Pro version, coming soon)', 'airwpsync' ),
 				'enabled' => false,
 			),
 		);

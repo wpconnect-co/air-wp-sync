@@ -19,7 +19,7 @@ class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination 
 
 	protected function get_group() {
 		return array(
-			'label' => __( 'Taxonomies' ),
+			'label' => __( 'Taxonomies', 'airwpsync' ),
 			'slug'  => 'taxonomy',
 		);
 	}

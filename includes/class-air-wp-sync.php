@@ -37,7 +37,7 @@ class Air_WP_Sync {
 	 * Load translations
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain( 'airwpsync', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+		load_plugin_textdomain( 'airwpsync', false, dirname( AIR_WP_SYNC_BASENAME ) . '/languages' );
 	}
 
 	/**

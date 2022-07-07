@@ -1,4 +1,4 @@
-<h4><?php _e( 'Last Synced Status', 'airwpsync' ); ?></h4>
+<h4><?php _e( 'Last Sync Status', 'airwpsync' ); ?></h4>
 
 <p class="<?php echo !empty( $status ) ? ( $status === 'success' ? 'dashicons-before dashicons-yes-alt' : 'dashicons-before dashicons-dismiss' ) : ''; ?>">
     <?php if ( $status === 'success' ) : ?>
@@ -14,7 +14,7 @@
     <p class="air-wp-sync-last-error"><?php echo esc_html( $last_error ); ?></p>
 <?php endif; ?>
 
-<h4><?php _e( 'Last Synced On', 'airwpsync' ); ?></h4>
+<h4><?php _e( 'Last Sync', 'airwpsync' ); ?></h4>
 <p>
     <?php if ( $last_updated ) : ?>
         <?php echo Air_WP_Sync_Helpers::get_formatted_date_time( $last_updated ); ?>
