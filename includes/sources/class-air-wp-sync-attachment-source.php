@@ -134,7 +134,7 @@ class Air_WP_Sync_Attachment_Source {
 				update_post_meta( $attachment_id, $meta_key, $meta_value );
 			}
 		}
-		return $attachment_id;
+		return (int) $attachment_id;
 	}
 
 	/**

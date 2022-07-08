@@ -65,6 +65,10 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 			) ) {
 				$value = wp_strip_all_tags( $value );
 			}
+
+			if ( 'post_date' === $mapped_field['wordpress'] && false === strtotime( $value ) ) {
+				throw new Exception( __( 'The Airtable field mapped to the publication date seems invalid.', 'airwpsync' ) );
+			}
 			$post_data[ $mapped_field['wordpress'] ] = $value;
 		}
 		return $post_data;

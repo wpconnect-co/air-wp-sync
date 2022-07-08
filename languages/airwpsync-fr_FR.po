@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Air WP Sync 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/air-wp-sync\n"
-"POT-Creation-Date: 2022-07-08T14:06:07+02:00\n"
-"PO-Revision-Date: 2022-07-08 14:15+0200\n"
+"POT-Creation-Date: 2022-07-08T16:27:37+02:00\n"
+"PO-Revision-Date: 2022-07-08 16:33+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -17,10 +17,10 @@ msgstr ""
 "X-Domain: airwpsync\n"
 
 #. Plugin Name of the plugin
-#: includes/class-air-wp-sync-admin-page.php:72
-#: includes/class-air-wp-sync-admin-page.php:73 views/header.php:13
+#: includes/class-air-wp-sync-admin-page.php:74
+#: includes/class-air-wp-sync-admin-page.php:75 views/header.php:13
 msgid "Air WP Sync"
-msgstr ""
+msgstr "Air WP Sync"
 
 #. Plugin URI of the plugin
 msgid "https://wpconnect.co/air-wp-sync-plugin/"
@@ -38,63 +38,63 @@ msgstr "WP connect"
 msgid "https://wpconnect.co/"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:54
+#: includes/class-air-wp-sync-admin-page.php:56
 msgid "Error:"
 msgstr "Erreur :"
 
-#: includes/class-air-wp-sync-admin-page.php:54
+#: includes/class-air-wp-sync-admin-page.php:56
 msgid "Some required fields are missing."
 msgstr "Certains champs obligatoires sont manquants."
 
-#: includes/class-air-wp-sync-admin-page.php:81
-#: includes/class-air-wp-sync-admin-page.php:82
+#: includes/class-air-wp-sync-admin-page.php:83
+#: includes/class-air-wp-sync-admin-page.php:84
 msgid "All Connections"
 msgstr "Toutes les connexions"
 
-#: includes/class-air-wp-sync-admin-page.php:88
-#: includes/class-air-wp-sync-admin-page.php:89
+#: includes/class-air-wp-sync-admin-page.php:90
+#: includes/class-air-wp-sync-admin-page.php:91
 #: includes/class-air-wp-sync.php:53
 msgid "Add New"
 msgstr "Ajouter"
 
-#: includes/class-air-wp-sync-admin-page.php:102
+#: includes/class-air-wp-sync-admin-page.php:104
 msgid "Settings"
 msgstr "Paramètres"
 
-#: includes/class-air-wp-sync-admin-page.php:114
+#: includes/class-air-wp-sync-admin-page.php:116
 msgid "Last Modified On"
 msgstr "Dernière modification le"
 
-#: includes/class-air-wp-sync-admin-page.php:115
+#: includes/class-air-wp-sync-admin-page.php:117
 #: views/metabox-post-settings.php:12
 msgid "Post Type"
 msgstr "Type de publication"
 
-#: includes/class-air-wp-sync-admin-page.php:116
+#: includes/class-air-wp-sync-admin-page.php:118
 msgid "Last Synced On"
 msgstr "Dernière synchronisation le"
 
-#: includes/class-air-wp-sync-admin-page.php:117 views/metabox-sync.php:27
+#: includes/class-air-wp-sync-admin-page.php:119 views/metabox-sync.php:27
 msgid "Trigger"
 msgstr "Déclencheur"
 
-#: includes/class-air-wp-sync-admin-page.php:145 views/metabox-sync.php:33
+#: includes/class-air-wp-sync-admin-page.php:147 views/metabox-sync.php:33
 msgid "Manual only"
 msgstr "Manuel uniquement"
 
-#: includes/class-air-wp-sync-admin-page.php:148 views/metabox-sync.php:38
+#: includes/class-air-wp-sync-admin-page.php:150 views/metabox-sync.php:38
 msgid "Recurring"
 msgstr "Récurrent"
 
-#: includes/class-air-wp-sync-admin-page.php:177
+#: includes/class-air-wp-sync-admin-page.php:179
 msgid "Airtable Settings"
 msgstr "Paramètres Airtable"
 
-#: includes/class-air-wp-sync-admin-page.php:186
+#: includes/class-air-wp-sync-admin-page.php:188
 msgid "Import As..."
 msgstr "Importer en tant que..."
 
-#: includes/class-air-wp-sync-admin-page.php:193
+#: includes/class-air-wp-sync-admin-page.php:195
 msgid ""
 "Add all the Airtable fields you want to synchronize and then select the "
 "corresponding data types where they will be imported into your post. Make "
@@ -105,70 +105,66 @@ msgstr ""
 "votre publication. Assurez-vous que les noms des colonnes sont identiques "
 "dans Airtable"
 
-#: includes/class-air-wp-sync-admin-page.php:196
+#: includes/class-air-wp-sync-admin-page.php:198
 msgid "Field Mapping"
 msgstr "Mapping de Champs"
 
-#: includes/class-air-wp-sync-admin-page.php:205
+#: includes/class-air-wp-sync-admin-page.php:207
 msgid "Actions"
 msgstr "Actions"
 
-#: includes/class-air-wp-sync-admin-page.php:213
+#: includes/class-air-wp-sync-admin-page.php:215
 msgid "Sync Settings"
 msgstr "Paramètres de synchronisation"
 
-#: includes/class-air-wp-sync-admin-page.php:332
+#: includes/class-air-wp-sync-admin-page.php:330
 msgid ""
-"You are currently using the free version of our plugin.\n"
-"\t\t\t\t\t\t<br>To be able to activate more than two simultaneous "
-"connections, you can upgrade to the Pro version (thanks for your support!).\n"
-"\t\t\t\t\t\t<br>Otherwise, you just have to deactivate at least one of the "
-"two active connections you already have and then try come back to activate "
-"this one."
+"Thank you for using the free version of our plugin! To be able to create as "
+"many connections as you want, <a href=\"https://wpconnect.co/air-wp-sync-"
+"plugin/#pro-version\" target=\"_blank\">upgrade to Pro version</a>."
 msgstr ""
-"Vous utilisez actuellement la version gratuite de notre plugin.<br>Pour "
-"pouvoir activer plus de deux connexions simultanées, vous pouvez passer à la "
-"version Pro (merci pour votre soutien !).<br>Sinon, il vous suffit de "
-"désactiver au moins une des deux connexions actives que vous avez déjà, puis "
-"de revenir pour activer celle-ci."
+"Merci d’utiliser la version gratuite de notre plugin ! Pour pouvoir créer "
+"autant de connexions que vous le souhaitez, <a href=\"https://wpconnect.co/"
+"air-wp-sync-plugin/#pro-version\" target=\"_blank\">passez à la version Pro</"
+"a>."
 
-#: includes/class-air-wp-sync-admin-page.php:351
+#: includes/class-air-wp-sync-admin-page.php:349
 msgid "Back to list"
 msgstr "Retour à la liste"
 
-#: includes/class-air-wp-sync-admin-page.php:385
-#: includes/class-air-wp-sync-admin-page.php:425
+#: includes/class-air-wp-sync-admin-page.php:383
+#: includes/class-air-wp-sync-admin-page.php:423
 msgid "Finished!"
 msgstr "Terminé !"
 
-#: includes/class-air-wp-sync-admin-page.php:393
+#: includes/class-air-wp-sync-admin-page.php:391
 msgid "Finished with errors."
 msgstr "Terminé avec des erreurs."
 
-#: includes/class-air-wp-sync-admin-page.php:439
+#: includes/class-air-wp-sync-admin-page.php:437
 msgid "Wrong API Key"
 msgstr "Mauvaise clé API"
 
-#: includes/class-air-wp-sync-admin-page.php:490
-#: includes/class-air-wp-sync-admin-page.php:520
-#: includes/class-air-wp-sync-admin-page.php:566
+#: includes/class-air-wp-sync-admin-page.php:488
+#: includes/class-air-wp-sync-admin-page.php:518
+#: includes/class-air-wp-sync-admin-page.php:564
 #: includes/destinations/class-air-wp-sync-taxonomy-destination.php:44
 msgid "(Pro version, coming soon)"
 msgstr "(Version Pro, à venir)"
 
-#: includes/class-air-wp-sync-admin-page.php:498
+#: includes/class-air-wp-sync-admin-page.php:496
 msgid "Custom Post Type (Pro version, coming soon)"
 msgstr "Type de publication personnalisé (version Pro, à venir)"
 
-#: includes/class-air-wp-sync-admin-page.php:548
+#: includes/class-air-wp-sync-admin-page.php:546
 msgid "Add"
 msgstr "Ajouter"
 
-#: includes/class-air-wp-sync-admin-page.php:549
+#: includes/class-air-wp-sync-admin-page.php:547
 msgid "Add & Update"
 msgstr "Ajouter et mettre à jour"
 
-#: includes/class-air-wp-sync-admin-page.php:550
+#: includes/class-air-wp-sync-admin-page.php:548
 msgid "Add, Update & Delete"
 msgstr "Ajouter, mettre à jour et supprimer"
 
@@ -228,6 +224,11 @@ msgstr "Image mise en avant"
 msgid "Custom Field (Pro version, coming soon)"
 msgstr "Champ personnalisé (version Pro, à venir)"
 
+#: includes/destinations/class-air-wp-sync-meta-destination.php:47
+msgid "The Airtable field mapped to the featured image seems invalid."
+msgstr ""
+"Le champs Airtable choisi pour l’image mise en avant ne semble pas valide."
+
 #: includes/destinations/class-air-wp-sync-post-destination.php:19
 msgid "Post"
 msgstr "Publication"
@@ -251,6 +252,11 @@ msgstr "Slug"
 #: includes/destinations/class-air-wp-sync-post-destination.php:48
 msgid "Publication Date"
 msgstr "Date de publication"
+
+#: includes/destinations/class-air-wp-sync-post-destination.php:70
+msgid "The Airtable field mapped to the publication date seems invalid."
+msgstr ""
+"Le champs Airtable choisi pour la date de publication ne semble pas valide."
 
 #: includes/destinations/class-air-wp-sync-taxonomy-destination.php:22
 msgid "Taxonomies"
@@ -434,6 +440,21 @@ msgstr ""
 "Permet la synchronisation instantanée de votre contenu Airtable. À l’aide "
 "des webhooks Airtable, choisissez votre propre déclencheur et la connexion "
 "sera mise à jour dès que l’événement choisi se produira."
+
+#~ msgid ""
+#~ "You are currently using the free version of our plugin.\n"
+#~ "\t\t\t\t\t\t<br>To be able to activate more than two simultaneous "
+#~ "connections, you can upgrade to the Pro version (thanks for your "
+#~ "support!).\n"
+#~ "\t\t\t\t\t\t<br>Otherwise, you just have to deactivate at least one of "
+#~ "the two active connections you already have and then try come back to "
+#~ "activate this one."
+#~ msgstr ""
+#~ "Vous utilisez actuellement la version gratuite de notre plugin.<br>Pour "
+#~ "pouvoir activer plus de deux connexions simultanées, vous pouvez passer à "
+#~ "la version Pro (merci pour votre soutien !).<br>Sinon, il vous suffit de "
+#~ "désactiver au moins une des deux connexions actives que vous avez déjà, "
+#~ "puis de revenir pour activer celle-ci."
 
 #~ msgid "Recurrence"
 #~ msgstr "Récurrence"

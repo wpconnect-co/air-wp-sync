@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-07-08T14:06:07+02:00\n"
+"POT-Creation-Date: 2022-07-08T16:27:37+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: airwpsync\n"
 
 #. Plugin Name of the plugin
-#: includes/class-air-wp-sync-admin-page.php:72
-#: includes/class-air-wp-sync-admin-page.php:73
+#: includes/class-air-wp-sync-admin-page.php:74
+#: includes/class-air-wp-sync-admin-page.php:75
 #: views/header.php:13
 msgid "Air WP Sync"
 msgstr ""
@@ -37,125 +37,122 @@ msgstr ""
 msgid "https://wpconnect.co/"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:54
+#: includes/class-air-wp-sync-admin-page.php:56
 msgid "Error:"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:54
+#: includes/class-air-wp-sync-admin-page.php:56
 msgid "Some required fields are missing."
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:81
-#: includes/class-air-wp-sync-admin-page.php:82
+#: includes/class-air-wp-sync-admin-page.php:83
+#: includes/class-air-wp-sync-admin-page.php:84
 msgid "All Connections"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:88
-#: includes/class-air-wp-sync-admin-page.php:89
+#: includes/class-air-wp-sync-admin-page.php:90
+#: includes/class-air-wp-sync-admin-page.php:91
 #: includes/class-air-wp-sync.php:53
 msgid "Add New"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:102
+#: includes/class-air-wp-sync-admin-page.php:104
 msgid "Settings"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:114
+#: includes/class-air-wp-sync-admin-page.php:116
 msgid "Last Modified On"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:115
+#: includes/class-air-wp-sync-admin-page.php:117
 #: views/metabox-post-settings.php:12
 msgid "Post Type"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:116
+#: includes/class-air-wp-sync-admin-page.php:118
 msgid "Last Synced On"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:117
+#: includes/class-air-wp-sync-admin-page.php:119
 #: views/metabox-sync.php:27
 msgid "Trigger"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:145
+#: includes/class-air-wp-sync-admin-page.php:147
 #: views/metabox-sync.php:33
 msgid "Manual only"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:148
+#: includes/class-air-wp-sync-admin-page.php:150
 #: views/metabox-sync.php:38
 msgid "Recurring"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:177
+#: includes/class-air-wp-sync-admin-page.php:179
 msgid "Airtable Settings"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:186
+#: includes/class-air-wp-sync-admin-page.php:188
 msgid "Import As..."
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:193
+#: includes/class-air-wp-sync-admin-page.php:195
 msgid "Add all the Airtable fields you want to synchronize and then select the corresponding data types where they will be imported into your post. Make sure the column names are entered identically into your database"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:196
+#: includes/class-air-wp-sync-admin-page.php:198
 msgid "Field Mapping"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:205
+#: includes/class-air-wp-sync-admin-page.php:207
 msgid "Actions"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:213
+#: includes/class-air-wp-sync-admin-page.php:215
 msgid "Sync Settings"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:332
-msgid ""
-"You are currently using the free version of our plugin.\n"
-"\t\t\t\t\t\t<br>To be able to activate more than two simultaneous connections, you can upgrade to the Pro version (thanks for your support!).\n"
-"\t\t\t\t\t\t<br>Otherwise, you just have to deactivate at least one of the two active connections you already have and then try come back to activate this one."
+#: includes/class-air-wp-sync-admin-page.php:330
+msgid "Thank you for using the free version of our plugin! To be able to create as many connections as you want, <a href=\"https://wpconnect.co/air-wp-sync-plugin/#pro-version\" target=\"_blank\">upgrade to Pro version</a>."
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:351
+#: includes/class-air-wp-sync-admin-page.php:349
 msgid "Back to list"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:385
-#: includes/class-air-wp-sync-admin-page.php:425
+#: includes/class-air-wp-sync-admin-page.php:383
+#: includes/class-air-wp-sync-admin-page.php:423
 msgid "Finished!"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:393
+#: includes/class-air-wp-sync-admin-page.php:391
 msgid "Finished with errors."
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:439
+#: includes/class-air-wp-sync-admin-page.php:437
 msgid "Wrong API Key"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:490
-#: includes/class-air-wp-sync-admin-page.php:520
-#: includes/class-air-wp-sync-admin-page.php:566
+#: includes/class-air-wp-sync-admin-page.php:488
+#: includes/class-air-wp-sync-admin-page.php:518
+#: includes/class-air-wp-sync-admin-page.php:564
 #: includes/destinations/class-air-wp-sync-taxonomy-destination.php:44
 msgid "(Pro version, coming soon)"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:498
+#: includes/class-air-wp-sync-admin-page.php:496
 msgid "Custom Post Type (Pro version, coming soon)"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:548
+#: includes/class-air-wp-sync-admin-page.php:546
 msgid "Add"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:549
+#: includes/class-air-wp-sync-admin-page.php:547
 msgid "Add & Update"
 msgstr ""
 
-#: includes/class-air-wp-sync-admin-page.php:550
+#: includes/class-air-wp-sync-admin-page.php:548
 msgid "Add, Update & Delete"
 msgstr ""
 
@@ -215,6 +212,10 @@ msgstr ""
 msgid "Custom Field (Pro version, coming soon)"
 msgstr ""
 
+#: includes/destinations/class-air-wp-sync-meta-destination.php:47
+msgid "The Airtable field mapped to the featured image seems invalid."
+msgstr ""
+
 #: includes/destinations/class-air-wp-sync-post-destination.php:19
 msgid "Post"
 msgstr ""
@@ -237,6 +238,10 @@ msgstr ""
 
 #: includes/destinations/class-air-wp-sync-post-destination.php:48
 msgid "Publication Date"
+msgstr ""
+
+#: includes/destinations/class-air-wp-sync-post-destination.php:70
+msgid "The Airtable field mapped to the publication date seems invalid."
 msgstr ""
 
 #: includes/destinations/class-air-wp-sync-taxonomy-destination.php:22
