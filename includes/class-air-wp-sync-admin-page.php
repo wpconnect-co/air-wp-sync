@@ -7,7 +7,7 @@ class Air_WP_Sync_Admin_Page {
 	/** @var array List of available importers */
 	protected $importers = array();
 
-	protected $display_max_recurring_sync = false;
+	protected $display_max_connection = false;
 
 	/**
 	 * Constructor
@@ -47,8 +47,8 @@ class Air_WP_Sync_Admin_Page {
 	 */
 	public function add_header( $post ) {
 		if ( 'airwpsync-connection' === get_post_type() ) {
-			$importer = $this->get_importer_by_id( $post->ID );
-			$json     = $importer ? wp_json_encode( $importer->config()->to_array() ) : '{}';
+			$config = json_decode( $post->post_content, true );
+			$json   = $config ? wp_json_encode( $config ) : '{}';
 			echo '<script>window.airwpsyncImporterData = ' . $json . ';</script>';
 			echo '<div id="airwpsync-alpine-container" x-data="airWpSyncSettingsHandler">';
 			echo '<div id="airwpsync-validation-notice" class="notice notice-error" style="display:none"><p><strong>' . esc_html__( 'Error:', 'airwpsync' ) . '</strong> ' . esc_html__( 'Some required fields are missing.', 'airwpsync' ) . '</p></div>';
@@ -280,27 +280,19 @@ class Air_WP_Sync_Admin_Page {
 			return $data;
 		}
 
-		$post_id         = $postarr['ID'] ?? 0;
-		$edited_importer = $this->get_importer_by_id( $post_id );
-
-		$new_settings = json_decode( stripslashes( $data['post_content'] ?? '' ), true );
+		$post_id = $postarr['ID'] ?? 0;
 
 		// Limit active importers
-		if ( isset( $new_settings['scheduled_sync']['type'] ) && 'manual' !== $new_settings['scheduled_sync']['type'] ) {
-			$active_importer_count = 0;
-			foreach ( $this->importers as $importer ) {
-				if ( ! $edited_importer || $importer->infos->get( 'id' ) !== $edited_importer->infos->get( 'id' ) ) {
-					if ( 'manual' !== $importer->config()->get( 'scheduled_sync.type' ) ) {
-						$active_importer_count++;
-						if ( $active_importer_count >= 2 ) {
-							// Force manual type
-							$new_settings['scheduled_sync']['type'] = 'manual';
-							$data['post_content']                   = wp_json_encode( $new_settings );
-							$this->display_max_recurring_sync       = true;
-						}
-					}
-				}
-			}
+		$importers = get_posts(
+			array(
+				'post_type'      => 'airwpsync-connection',
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+			)
+		);
+		if ( count( $importers ) > 0 ) {
+			$data['post_status']          = 'draft';
+			$this->display_max_connection = true;
 		}
 
 		// Update slug
@@ -316,26 +308,26 @@ class Air_WP_Sync_Admin_Page {
 	}
 
 	public function redirect_post_location( $location, $post_id ) {
-		if ( $this->display_max_recurring_sync ) {
-			$location = add_query_arg( 'display_max_recurring_sync', 1, $location );
+		if ( $this->display_max_connection ) {
+			$location = add_query_arg( 'display_max_connection', 1, $location );
 		}
 		return $location;
 	}
 
 
 	public function admin_notices() {
-		if ( ! empty( $_GET['display_max_recurring_sync'] ) && '1' === $_GET['display_max_recurring_sync'] ) {
+		if ( ! empty( $_GET['display_max_connection'] ) && '1' === $_GET['display_max_connection'] ) {
 			printf(
 				'<div class="%1$s"><p>%2$s</p></div>',
 				esc_attr( 'notice notice-error' ),
 				wp_kses(
-					__(
-						'You are currently using the free version of our plugin.
-						<br>To be able to activate more than two simultaneous connections, you can upgrade to the Pro version (thanks for your support!).
-						<br>Otherwise, you just have to deactivate at least one of the two active connections you already have and then try come back to activate this one.',
-						'airwpsync'
-					),
-					array( 'br' => array() )
+					__( 'Thank you for using the free version of our plugin! To be able to create as many connections as you want, <a href="https://wpconnect.co/air-wp-sync-plugin/#pro-version" target="_blank">upgrade to Pro version</a>.', 'airwpsync' ),
+					array(
+						'a' => array(
+							'href'   => array(),
+							'target' => array(),
+						),
+					)
 				)
 			);
 		}
