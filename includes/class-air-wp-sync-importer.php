@@ -192,7 +192,7 @@ class Air_WP_Sync_Importer {
 				$updated_post_ids[] = $post_id;
 			}
 		}
-		do_action( 'air_wp_sync_import_records_after', $post_ids, $updated_post_ids, $this->config()->get( 'table' ), $data );
+		do_action( 'airwpsync/import_records_after', $post_ids, $updated_post_ids, $this->config()->get( 'table' ), $data );
 
 		$offset = ! empty( $data->offset ) ? $data->offset : false;
 		return compact( 'offset', 'post_ids', 'updated_post_ids' );
@@ -228,7 +228,7 @@ class Air_WP_Sync_Importer {
 	protected function import_record( $record, $post_id = null ) {
 		$this->log( sprintf( $post_id ? '- Update record %s' : '- Create record %s', $record->id ) );
 
-		$record = apply_filters( 'air_wp_sync_import_record_data', $record );
+		$record = apply_filters( 'airwpsync/import_record_data', $record, $this );
 
 		// Convert fields to array
 		$fields = json_decode( wp_json_encode( $record->fields ), true );
@@ -247,7 +247,7 @@ class Air_WP_Sync_Importer {
 			ARRAY_FILTER_USE_KEY
 		);
 
-		$fields = apply_filters( 'air_wp_sync_import_record_fields', $fields, $this );
+		$fields = apply_filters( 'airwpsync/import_record_fields', $fields, $this );
 
 		$post_data = array(
 			'post_type'   => $this->config()->get( 'post_type' ),
@@ -262,7 +262,7 @@ class Air_WP_Sync_Importer {
 			'_air_wp_sync_updated_at' => gmdate( 'Y-m-d H:i:s' ),
 		);
 
-		$post_data = apply_filters( 'air_wp_sync_import_post_data', $post_data, $this, $fields, $record, $post_id );
+		$post_data = apply_filters( 'airwpsync/import_post_data', $post_data, $this, $fields, $record, $post_id );
 
 		// Insert or update post
 		if ( $post_id ) {
@@ -276,7 +276,7 @@ class Air_WP_Sync_Importer {
 			update_post_meta( $post_id, $meta_key, $meta_value );
 		}
 
-		do_action( 'air_wp_sync_import_record_after', $this, $fields, $record, $post_id );
+		do_action( 'airwpsync/import_record_after', $this, $fields, $record, $post_id );
 
 		// Force wp_insert_post retrigger after metas
 		do_action( 'wp_insert_post', $post_id, get_post( $post_id ), true );

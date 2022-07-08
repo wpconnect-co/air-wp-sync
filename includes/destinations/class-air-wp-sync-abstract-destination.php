@@ -9,7 +9,7 @@ class Air_WP_Sync_Abstract_Destination {
 	protected $fields;
 
 	public function __construct() {
-		add_filter( 'air_wp_sync_wp_fields', array( $this, 'add_fields' ) );
+		add_filter( 'airwpsync/get_wp_fields', array( $this, 'add_fields' ) );
 	}
 
 	protected function get_my_mapping( $importer, $fields ) {

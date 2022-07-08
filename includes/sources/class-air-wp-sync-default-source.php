@@ -13,7 +13,7 @@ class Air_WP_Sync_Default_Source {
 	public function __construct() {
 		$this->parsedown = new Parsedown();
 
-		add_filter( 'air_wp_sync_import_record_fields', array( $this, 'convert_fields' ), 10, 2 );
+		add_filter( 'airwpsync/import_record_fields', array( $this, 'convert_fields' ), 10, 2 );
 	}
 
 	/**

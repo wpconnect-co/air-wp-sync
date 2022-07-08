@@ -12,8 +12,8 @@ class Air_WP_Sync_Attachment_Source {
 	 * Constructor
 	 */
 	public function __construct() {
-		add_filter( 'air_wp_sync_import_record_fields', array( $this, 'convert_fields' ), 20, 2 );
-		add_action( 'air_wp_sync_import_record_after', array( $this, 'set_attachments_parent' ), 10, 4 );
+		add_filter( 'airwpsync/import_record_fields', array( $this, 'convert_fields' ), 20, 2 );
+		add_action( 'airwpsync/import_record_after', array( $this, 'set_attachments_parent' ), 10, 4 );
 	}
 
 	public function convert_fields( $fields, $importer ) {

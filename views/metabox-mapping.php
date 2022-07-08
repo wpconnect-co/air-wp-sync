@@ -46,7 +46,7 @@ if ( ! defined( 'WPINC' ) ) {
                             <?php endforeach; ?>
                         </select>
                     </div>
-                    <?php do_action( 'air_wp_sync_metabox_mapping_wordpress_after' ); ?>
+                    <?php do_action( 'airwpsync/metabox_mapping_wordpress_after' ); ?>
                 </td>
                 <td class="col-actions">
                     <button type="button" class="btn btn-remove" @click="removeField(index)">
@@ -56,7 +56,7 @@ if ( ! defined( 'WPINC' ) ) {
                 </td>
             </tr>
             <tr class="options">
-                <?php do_action( 'air_wp_sync_metabox_mapping_after' ); ?>
+                <?php do_action( 'airwpsync/metabox_mapping_after' ); ?>
             </tr>
         </template>
     </tbody>

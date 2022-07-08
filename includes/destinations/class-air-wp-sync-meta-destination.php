@@ -11,7 +11,7 @@ class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 	 */
 	public function __construct() {
 		parent::__construct();
-		add_action( 'air_wp_sync_import_record_after', array( $this, 'add_metas' ), 10, 4 );
+		add_action( 'airwpsync/import_record_after', array( $this, 'add_metas' ), 10, 4 );
 	}
 
 	protected function get_group() {
