@@ -158,7 +158,12 @@ class Air_WP_Sync_Importer {
 			update_post_meta( $this->infos()->get( 'id' ), 'status', 'error' );
 			$this->log( $e->getMessage() );
 			return new WP_Error( 'air-wp-sync-run-error', $e->getMessage() );
-		}
+		} catch ( TypeError $e ) {
+			update_post_meta( $this->infos()->get( 'id' ), 'last_error', $e->getMessage() );
+			update_post_meta( $this->infos()->get( 'id' ), 'status', 'error' );
+			$this->log( $e->getMessage() );
+			return new WP_Error( 'air-wp-sync-run-error', $e->getMessage() );
+		} 
 	}
 
 	/**
