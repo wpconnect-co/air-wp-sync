@@ -11,7 +11,7 @@ if ( ! defined( 'WPINC' ) ) {
         <th scope="row">
             <label for="sync_strategy">
                 <span><?php _e( 'Strategy', 'airwpsync' ); ?></span>
-                <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__('Select the method to synchronize your Airtable content with WordPress.<br><br><strong>Add:</strong> only adds new content.<br><br><strong>Add & Update:</strong> same + updates content from modified records.<br><br><strong>Add, Update & Delete:</strong> same + deletes content that is no longer in Airtable.', 'airwpsync') ?>">?</span>
+                <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__( 'Select the method to synchronize your Airtable content with WordPress.<br><br><strong>Add:</strong> only adds new content.<br><br><strong>Add & Update:</strong> same + updates content from modified records.<br><br><strong>Add, Update & Delete:</strong> same + deletes content that is no longer in Airtable.', 'airwpsync') ?>">?</span>
             </label>
         </th>
         <td>
@@ -31,17 +31,17 @@ if ( ! defined( 'WPINC' ) ) {
                 <label>
                     <input name="airwpsync::scheduled_sync::type" type="radio" value="manual" x-model="config.scheduled_sync.type" />
                     <span><?php _e( 'Manual only', 'airwpsync' ); ?></span>
-                    <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__('Disables automatic synchronization of your Airtable content. You can still do it manually by clicking on the \'Sync Now\' button in the side panel.', 'airwpsync') ?>">?</span>
+                    <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__( 'Disables automatic synchronization of your Airtable content. You can still do it manually by clicking on the \'Sync Now\' button in the side panel.', 'airwpsync') ?>">?</span>
                 </label>
                 <label>
                     <input name="airwpsync::scheduled_sync::type" type="radio" value="cron" x-model="config.scheduled_sync.type" />
                     <span><?php _e( 'Recurring', 'airwpsync' ); ?></span>
-                    <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__('Enables recurring synchronization of your Airtable content. Choose a frequency and it will take effect from the date and time the connection is updated.', 'airwpsync') ?>">?</span>
+                    <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__( 'Enables recurring synchronization of your Airtable content. Choose a frequency and it will take effect from the date and time the connection is updated.', 'airwpsync') ?>">?</span>
                 </label>
 
                 <template x-if="config.scheduled_sync.type === 'cron'">
                     <div class="air-wp-sync-field">
-                        <label for="recurrence"><?php _e( 'Recurrence', 'airwpsync' ); ?></label>
+                        <label for="recurrence"><?php _e( 'Frequency', 'airwpsync' ); ?></label>
                         <select class="regular-text ltr" name="airwpsync::scheduled_sync::recurrence" type="text" x-model="config.scheduled_sync.recurrence" x-init="config.scheduled_sync.recurrence = config.scheduled_sync.recurrence || $el.value;">
                             <?php foreach ( $schedules as $schedule ) : ?>
                                 <option value="<?php echo esc_attr( $schedule['value'] ); ?>" <?php echo !$schedule['enabled'] ? 'disabled="disabled"' : ''; ?>><?php echo esc_html( $schedule['label'] ); ?></option>
@@ -53,7 +53,7 @@ if ( ! defined( 'WPINC' ) ) {
                 <label style="color: #aaa;">
                     <input name="airwpsync::scheduled_sync::type" type="radio" disabled="disabled" />
                     <span><?php _e( 'Instant (Pro version, coming soon)', 'airwpsync' ); ?></span>
-                    <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__('Enables instant synchronization of your Airtable content. Using Airtable webhooks, choose your own trigger and the connection will be updated as soon as the chosen event occurs.', 'airwpsync') ?>">?</span>
+                    <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__( 'Enables instant synchronization of your Airtable content. Using Airtable webhooks, choose your own trigger and the connection will be updated as soon as the chosen event occurs.', 'airwpsync') ?>">?</span>
                 </label>
             </fieldset>
         </td>

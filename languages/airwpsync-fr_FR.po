@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Air WP Sync 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/air-wp-sync\n"
-"POT-Creation-Date: 2022-07-07T14:53:33+02:00\n"
-"PO-Revision-Date: 2022-07-07 14:53+0200\n"
+"POT-Creation-Date: 2022-07-08T14:06:07+02:00\n"
+"PO-Revision-Date: 2022-07-08 14:15+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -28,11 +28,11 @@ msgstr ""
 
 #. Description of the plugin
 msgid "Sync Airtable content with WordPress"
-msgstr "Synchroniser vos contenus Airtable avec WordPress"
+msgstr "Synchronisez vos contenus Airtable avec WordPress"
 
 #. Author of the plugin
 msgid "WP connect"
-msgstr ""
+msgstr "WP connect"
 
 #. Author URI of the plugin
 msgid "https://wpconnect.co/"
@@ -132,6 +132,10 @@ msgstr ""
 "désactiver au moins une des deux connexions actives que vous avez déjà, puis "
 "de revenir pour activer celle-ci."
 
+#: includes/class-air-wp-sync-admin-page.php:351
+msgid "Back to list"
+msgstr "Retour à la liste"
+
 #: includes/class-air-wp-sync-admin-page.php:385
 #: includes/class-air-wp-sync-admin-page.php:425
 msgid "Finished!"
@@ -143,7 +147,7 @@ msgstr "Terminé avec des erreurs."
 
 #: includes/class-air-wp-sync-admin-page.php:439
 msgid "Wrong API Key"
-msgstr "Mauvaise Clé API"
+msgstr "Mauvaise clé API"
 
 #: includes/class-air-wp-sync-admin-page.php:490
 #: includes/class-air-wp-sync-admin-page.php:520
@@ -151,6 +155,10 @@ msgstr "Mauvaise Clé API"
 #: includes/destinations/class-air-wp-sync-taxonomy-destination.php:44
 msgid "(Pro version, coming soon)"
 msgstr "(Version Pro, à venir)"
+
+#: includes/class-air-wp-sync-admin-page.php:498
+msgid "Custom Post Type (Pro version, coming soon)"
+msgstr "Type de publication personnalisé (version Pro, à venir)"
 
 #: includes/class-air-wp-sync-admin-page.php:548
 msgid "Add"
@@ -174,7 +182,7 @@ msgstr "Connexion"
 
 #: includes/class-air-wp-sync.php:54
 msgid "Add New Connection"
-msgstr "Ajouter une nouvelle connection"
+msgstr "Ajouter une nouvelle connexion"
 
 #: includes/class-air-wp-sync.php:55
 msgid "Edit Connection"
@@ -236,6 +244,10 @@ msgstr "Contenu"
 msgid "Excerpt"
 msgstr "Extrait"
 
+#: includes/destinations/class-air-wp-sync-post-destination.php:43
+msgid "Slug"
+msgstr "Slug"
+
 #: includes/destinations/class-air-wp-sync-post-destination.php:48
 msgid "Publication Date"
 msgstr "Date de publication"
@@ -246,11 +258,11 @@ msgstr "Taxonomies"
 
 #: views/header.php:17
 msgid ""
-"Want more features? <strong>Pro version</strong> is coming soon... Keep me "
+"Want more features? <strong>Pro version</strong> is coming soon... Keep "
 "informed!"
 msgstr ""
 "Vous voulez plus de fonctionnalités? <strong>La version Pro</strong> arrive "
-"bientôt... Tenez-moi au courant!"
+"bientôt... Restez au courant!"
 
 #: views/metabox-airtable-settings.php:14
 msgid "API Key"
@@ -306,8 +318,8 @@ msgstr ""
 "premier champ."
 
 #: views/metabox-mapping.php:33
-msgid "Convert rich text formatting"
-msgstr "Convertir la mise en forme de texte riche"
+msgid "Convert Airtable rich text formatting"
+msgstr "Convertir le texte riche de Airtable"
 
 #: views/metabox-mapping.php:54
 msgid "Remove"
@@ -382,7 +394,7 @@ msgid ""
 "do it manually by clicking on the 'Sync Now' button in the side panel."
 msgstr ""
 "Désactive la synchronisation automatique de votre contenu Airtable. Vous "
-"pouvez toujours le faire manuellement en cliquant sur le bouton "
+"pouvez toujours la faire manuellement en cliquant sur le bouton "
 "« Synchroniser » dans le panneau latéral."
 
 #: views/metabox-sync.php:39
@@ -396,8 +408,8 @@ msgstr ""
 "mise à jour de la connexion."
 
 #: views/metabox-sync.php:44
-msgid "Recurrence"
-msgstr "Récurrence"
+msgid "Frequency"
+msgstr "Fréquence"
 
 #: views/metabox-sync.php:50
 msgid ""
@@ -422,3 +434,6 @@ msgstr ""
 "Permet la synchronisation instantanée de votre contenu Airtable. À l’aide "
 "des webhooks Airtable, choisissez votre propre déclencheur et la connexion "
 "sera mise à jour dès que l’événement choisi se produira."
+
+#~ msgid "Recurrence"
+#~ msgstr "Récurrence"

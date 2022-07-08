@@ -30,7 +30,7 @@ if ( ! defined( 'WPINC' ) ) {
                         <input x-model="field.airtable" type="text" name="airtable[]" class="regular-text ltr">
                     </div>
                     <div class="air-wp-sync-field">
-                        <label><input type="checkbox" x-model="field.markdown"> <?php _e( 'Convert rich text formatting', 'airwpsync' ); ?></label>
+                        <label><input type="checkbox" x-model="field.markdown"> <?php _e( 'Convert Airtable rich text formatting', 'airwpsync' ); ?></label>
                     </div>
                 </td>
                 <td>

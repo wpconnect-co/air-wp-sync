@@ -40,7 +40,7 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 			),
 			array(
 				'value'   => 'post_name',
-				'label'   => __( 'Slug' ),
+				'label'   => __( 'Slug', 'airwpsync' ),
 				'enabled' => true,
 			),
 			array(

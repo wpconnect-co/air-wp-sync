@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-07-07T14:53:33+02:00\n"
+"POT-Creation-Date: 2022-07-08T14:06:07+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: airwpsync\n"
@@ -119,6 +119,10 @@ msgid ""
 "\t\t\t\t\t\t<br>Otherwise, you just have to deactivate at least one of the two active connections you already have and then try come back to activate this one."
 msgstr ""
 
+#: includes/class-air-wp-sync-admin-page.php:351
+msgid "Back to list"
+msgstr ""
+
 #: includes/class-air-wp-sync-admin-page.php:385
 #: includes/class-air-wp-sync-admin-page.php:425
 msgid "Finished!"
@@ -137,6 +141,10 @@ msgstr ""
 #: includes/class-air-wp-sync-admin-page.php:566
 #: includes/destinations/class-air-wp-sync-taxonomy-destination.php:44
 msgid "(Pro version, coming soon)"
+msgstr ""
+
+#: includes/class-air-wp-sync-admin-page.php:498
+msgid "Custom Post Type (Pro version, coming soon)"
 msgstr ""
 
 #: includes/class-air-wp-sync-admin-page.php:548
@@ -223,6 +231,10 @@ msgstr ""
 msgid "Excerpt"
 msgstr ""
 
+#: includes/destinations/class-air-wp-sync-post-destination.php:43
+msgid "Slug"
+msgstr ""
+
 #: includes/destinations/class-air-wp-sync-post-destination.php:48
 msgid "Publication Date"
 msgstr ""
@@ -232,7 +244,7 @@ msgid "Taxonomies"
 msgstr ""
 
 #: views/header.php:17
-msgid "Want more features? <strong>Pro version</strong> is coming soon... Keep me informed!"
+msgid "Want more features? <strong>Pro version</strong> is coming soon... Keep informed!"
 msgstr ""
 
 #: views/metabox-airtable-settings.php:14
@@ -274,7 +286,7 @@ msgid "Click the <strong>+ Add Field</strong> button to create your first field.
 msgstr ""
 
 #: views/metabox-mapping.php:33
-msgid "Convert rich text formatting"
+msgid "Convert Airtable rich text formatting"
 msgstr ""
 
 #: views/metabox-mapping.php:54
@@ -338,7 +350,7 @@ msgid "Enables recurring synchronization of your Airtable content. Choose a freq
 msgstr ""
 
 #: views/metabox-sync.php:44
-msgid "Recurrence"
+msgid "Frequency"
 msgstr ""
 
 #: views/metabox-sync.php:50

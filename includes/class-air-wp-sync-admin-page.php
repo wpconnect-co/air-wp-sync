@@ -348,7 +348,7 @@ class Air_WP_Sync_Admin_Page {
 		$back_link_html       = sprintf(
 			' <a href="%1$s">%2$s</a>',
 			esc_url( admin_url( 'edit.php?post_type=airwpsync-connection' ) ),
-			__( 'Back to list' )
+			__( 'Back to list', 'airwpsync' )
 		);
 		$messages['post'][1] .= $back_link_html;
 		return $messages;
@@ -495,7 +495,7 @@ class Air_WP_Sync_Admin_Page {
 
 		$post_types[] = array(
 			'value'   => 'custom',
-			'label'   => __( 'Custom Post Type (Pro version, coming soon)' ),
+			'label'   => __( 'Custom Post Type (Pro version, coming soon)', 'airwpsync' ),
 			'enabled' => false,
 		);
 
