@@ -49,6 +49,8 @@ class Air_WP_Sync_Admin_Page {
 		if ( 'airwpsync-connection' === get_post_type() ) {
 			$config = json_decode( $post->post_content, true );
 			$json   = $config ? wp_json_encode( $config ) : '{}';
+			// Json output is already encoded
+			// phpcs:ignore
 			echo '<script>window.airwpsyncImporterData = ' . $json . ';</script>';
 			echo '<div id="airwpsync-alpine-container" x-data="airWpSyncSettingsHandler">';
 			echo '<div id="airwpsync-validation-notice" class="notice notice-error" style="display:none"><p><strong>' . esc_html__( 'Error:', 'airwpsync' ) . '</strong> ' . esc_html__( 'Some required fields are missing.', 'airwpsync' ) . '</p></div>';
@@ -316,6 +318,7 @@ class Air_WP_Sync_Admin_Page {
 
 
 	public function admin_notices() {
+		// phpcs:ignore
 		if ( ! empty( $_GET['display_max_connection'] ) && '1' === $_GET['display_max_connection'] ) {
 			printf(
 				'<div class="%1$s"><p>%2$s</p></div>',
