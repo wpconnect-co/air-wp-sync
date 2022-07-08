@@ -47,8 +47,9 @@
   color: white;
   text-decoration: none;
   border-radius: 6px;
-  padding: 10px 24px;
+  padding: 14px 28px;
   margin: 0 12px;
+  font-size: 14px;
   transition: background-color 250ms ease-in-out;
 }
 
