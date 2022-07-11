@@ -67,7 +67,6 @@
 
 /* List page */
 .post-type-airwpsync-connection .wp-list-table .type-airwpsync-connection .row-actions .inline { display: none; }
-.post-type-airwpsync-connection #bulk-action-selector-bottom option[value="edit"] { display: none; }
 
 /* Edit page */
 .post-type-airwpsync-connection .tablenav.top,
