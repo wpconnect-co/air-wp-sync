@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Air WP Sync 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/air-wp-sync\n"
-"POT-Creation-Date: 2022-07-08T16:27:37+02:00\n"
-"PO-Revision-Date: 2022-07-08 16:33+0200\n"
+"POT-Creation-Date: 2022-07-11T15:34:21+02:00\n"
+"PO-Revision-Date: 2022-07-11 15:36+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.1\n"
+"X-Generator: Poedit 3.1.1\n"
 "X-Domain: airwpsync\n"
 
 #. Plugin Name of the plugin
@@ -27,8 +27,8 @@ msgid "https://wpconnect.co/air-wp-sync-plugin/"
 msgstr ""
 
 #. Description of the plugin
-msgid "Sync Airtable content with WordPress"
-msgstr "Synchronisez vos contenus Airtable avec WordPress"
+msgid "Swiftly sync Airtable to your WordPress website!"
+msgstr "Synchronisez facilement Airtable avec votre site WordPress !"
 
 #. Author of the plugin
 msgid "WP connect"
