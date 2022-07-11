@@ -19,6 +19,6 @@ if ( ! defined( 'WPINC' ) ) {
 </template>
 
 <div id="air-wp-sync-import-stats">
-    <?php echo $this->get_stats_html( $importer ? $importer->infos->get('id') : 0 ); ?>
+    <?php echo $this->get_stats_html( $importer ? $importer->infos()->get('id') : 0 ); ?>
 </div>
 

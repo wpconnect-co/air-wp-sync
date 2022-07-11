@@ -379,7 +379,7 @@ class Air_WP_Sync_Admin_Page {
 			wp_send_json_success(
 				array(
 					'nonce'     => $nonce,
-					'infosHtml' => $this->get_stats_html( $importer->infos->get( 'id' ) ),
+					'infosHtml' => $this->get_stats_html( $importer_id ),
 					'feedback'  => __( 'Finished!', 'airwpsync' ),
 				)
 			);
@@ -387,7 +387,7 @@ class Air_WP_Sync_Admin_Page {
 			wp_send_json_error(
 				array(
 					'nonce'     => $nonce,
-					'infosHtml' => $this->get_stats_html( $importer->infos->get( 'id' ), $e->getMessage() ),
+					'infosHtml' => $this->get_stats_html( $importer_id, $e->getMessage() ),
 					'feedback'  => __( 'Finished with errors.', 'airwpsync' ),
 				)
 			);
@@ -447,7 +447,7 @@ class Air_WP_Sync_Admin_Page {
 		return array_reduce(
 			$this->importers,
 			function( $result, $importer ) use ( $id ) {
-				return $importer->infos->get( 'id' ) === $id ? $importer : $result;
+				return $importer->infos()->get( 'id' ) === (int) $id ? $importer : $result;
 			},
 			false
 		);
@@ -458,10 +458,10 @@ class Air_WP_Sync_Admin_Page {
 	 */
 	protected function get_stats_html( $importer_id, $last_error = null ) {
 		ob_start();
-		$status       = get_post_meta( $importer_id, 'status', true );
-		$last_updated = get_post_meta( $importer_id, 'last_updated', true );
-		$next_sync    = wp_next_scheduled( 'air_wp_sync_importer_' . $importer_id );
-		$last_error   = $last_error ? $last_error : get_post_meta( $importer_id, 'last_error', true );
+		$status       = $importer_id ? get_post_meta( $importer_id, 'status', true ) : '';
+		$last_updated = $importer_id ? get_post_meta( $importer_id, 'last_updated', true ) : '';
+		$next_sync    = $importer_id ? wp_next_scheduled( 'air_wp_sync_importer_' . $importer_id ) : '';
+		$last_error   = $last_error ? $last_error : ( $importer_id ? get_post_meta( $importer_id, 'last_error', true ) : '' );
 		include AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-side/infos.php';
 		return ob_get_clean();
 	}

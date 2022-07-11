@@ -45,7 +45,7 @@ class Air_WP_Sync_Importer {
 	 */
 	protected function get_api_client() {
 		if ( null === $this->api_client ) {
-			$this->api_client = new Air_WP_Sync_Airtable_Api_Client( $this->config->get( 'app_id' ), $this->config->get( 'api_key' ) );
+			$this->api_client = new Air_WP_Sync_Airtable_Api_Client( $this->config()->get( 'app_id' ), $this->config()->get( 'api_key' ) );
 		}
 		return $this->api_client;
 	}
@@ -91,7 +91,7 @@ class Air_WP_Sync_Importer {
 	 * Get cron schedule slug
 	 */
 	protected function get_schedule_slug() {
-		return 'air_wp_sync_importer_' . $this->infos->get( 'id' );
+		return 'air_wp_sync_importer_' . $this->infos()->get( 'id' );
 	}
 
 	/**
@@ -340,7 +340,7 @@ class Air_WP_Sync_Importer {
 		if ( ! is_dir( AIR_WP_SYNC_LOGDIR ) ) {
 			wp_mkdir_p( AIR_WP_SYNC_LOGDIR );
 		}
-		$file = fopen( AIR_WP_SYNC_LOGDIR . '/' . $this->infos->get( 'slug' ) . '-' . gmdate( 'Y-m-d' ) . '-' . md5( getmypid() ) . '.log', 'a' );
+		$file = fopen( AIR_WP_SYNC_LOGDIR . '/' . $this->infos()->get( 'slug' ) . '-' . gmdate( 'Y-m-d' ) . '-' . md5( getmypid() ) . '.log', 'a' );
 		if ( ! is_string( $message ) ) {
 			$message = var_export( $message, true );
 		}
