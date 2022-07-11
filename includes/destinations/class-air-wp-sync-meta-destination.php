@@ -43,7 +43,7 @@ class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 				if ( is_array( $value ) ) {
 					$value = array_shift( $value );
 				}
-				if ( ! is_int( $value ) ) {
+				if ( ! empty( $value ) && ! is_int( $value ) ) {
 					throw new Exception( __( 'The Airtable field mapped to the featured image seems invalid.', 'airwpsync' ) );
 				}
 				$key = $mapped_field['wordpress'];
