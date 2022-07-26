@@ -15,12 +15,13 @@ Swiftly sync Airtable to your WordPress website!
 == Description == 
 
 By connecting your Airtable database platform to your WordPress website, this plugin helps you manage your content better. Identify the Airtable fields you wish to link to WordPress and choose the format for your imported contents: articles, pages, products, etc. Simply define your ideal update frequency. Your plugin will automatically sync everything swiftly!
+The Pro Version will soon be available ([be informed here](https://wpconnect.co/air-wp-sync-plugin/#pro-version)) to unleash advanced features.
 
 == Features == 
 
 = Create connections to your Airtable tables =
 * Set up as many connections as you want
-* Create an unlimited number of connections (Pro version)
+* Publish an unlimited number of connections (Pro version)
 
 = Choose the content format you want to import =
 * Import your contents in your preferred format: articles, pages, etc.
@@ -51,19 +52,21 @@ By connecting your Airtable database platform to your WordPress website, this pl
 
 == How to unleash your plugin's full potential? ==
 
-1. Go to the Air WP Sync plugin page, click on "Add New" next to "Connections".
+1. Go to the Air WP Sync plugin page, click on “Add New” next to “Connections”.
 
 2. Enter a name for your new connection.
 
-3. Fill in the general settings (Airtable API key available [here](https://airtable.com/account)). Don't forget to activate the connection.
+3. Fill in the Airtable Settings (Airtable API key available [here](https://airtable.com/account)).
 
 4. Select the form in which you want to import your content from your table (article, page, etc.) and set up the additional settings.
 
 5. Link your table fields with WordPress fields. Be careful to respect the exact name of the Airtable columns (names are case sensitive).
 
-6. Check that the connection is activated then click on Publish.
+6. Choose the Sync Settings (Strategy and Trigger).
 
-7. Choose if you want to sync your Airtable contents immediately or later.
+7. Publish the connection, and you’re done!
+
+8. Tip: By pressing the "Sync Now" button, you can synchronize your contents for the first time (even if you didn’t choose “Manual only” trigger).
 
 
 == Frequently Asked Questions ==
@@ -72,7 +75,7 @@ By connecting your Airtable database platform to your WordPress website, this pl
 Offered in SaaS mode, Airtable is a database tool designed to create a simple online form and a project management environment or even a custom CRM. Equipped with an automatic translation function, Airtable manages multiple views: maps, calendars, Kanban boards, Gantt charts, etc.
 
 = Why do I need an Airtable account? =
-Air WP Sync plugin uses the Airtable API to link columns with fields and send data. Creating an account on Airtable is free. Once connected, you can get the API keyÂ on this page.
+Air WP Sync plugin uses the Airtable API to link columns with fields and send data. Creating an account on Airtable is free. Once connected, you can get the API key on this page.
 
 = Do I have to pay to use the plugin and Airtable? =
 For the time being, the only version of the plugin available is free. Our Pro Version will soon be available ([be informed here](https://wpconnect.co/air-wp-sync-plugin/#pro-version)) to unleash advanced features.
