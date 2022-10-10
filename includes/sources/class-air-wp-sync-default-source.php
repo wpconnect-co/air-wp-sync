@@ -11,7 +11,7 @@ class Air_WP_Sync_Default_Source {
 	 * Constructor
 	 */
 	public function __construct() {
-		$this->parsedown = new Parsedown();
+		$this->parsedown = new Air_WP_Sync_Parsedown();
 
 		add_filter( 'airwpsync/import_record_fields', array( $this, 'convert_fields' ), 10, 2 );
 	}

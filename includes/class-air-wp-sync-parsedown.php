@@ -13,7 +13,7 @@
 #
 #
 
-class Parsedown
+class Air_WP_Sync_Parsedown
 {
     # ~
 
