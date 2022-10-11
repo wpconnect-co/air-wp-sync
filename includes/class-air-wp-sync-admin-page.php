@@ -340,15 +340,27 @@ class Air_WP_Sync_Admin_Page {
 	}
 
 	/**
-	 * Add back link to message when connection is updated.
+	 * Customize connections update messages
 	 */
 	public function post_updated_messages( $messages ) {
-		$back_link_html       = sprintf(
+		$back_link_html = sprintf(
 			' <a href="%1$s">%2$s</a>',
 			esc_url( admin_url( 'edit.php?post_type=airwpsync-connection' ) ),
 			__( 'Back to list', 'air-wp-sync' )
 		);
-		$messages['post'][1] .= $back_link_html;
+
+		$messages['airwpsync-connection'] = array_replace(
+			$messages['post'],
+			array(
+				0  => '', // Unused. Messages start at index 1.
+				1  => __( 'Connection updated.', 'air-wp-sync' ) . $back_link_html,
+				4  => __( 'Connection updated.', 'air-wp-sync' ),
+				6  => __( 'Connection published.', 'air-wp-sync' ),
+				7  => __( 'Connection saved.', 'air-wp-sync' ),
+				10 => __( 'Connection draft updated.', 'air-wp-sync' ),
+			)
+		);
+
 		return $messages;
 	}
 
