@@ -9,4 +9,5 @@
   <exclude-pattern>languages</exclude-pattern>
   <exclude-pattern>assets</exclude-pattern>
   <exclude-pattern>vendor</exclude-pattern>
+  <exclude-pattern>class-air-wp-sync-parsedown</exclude-pattern>
 </ruleset>
