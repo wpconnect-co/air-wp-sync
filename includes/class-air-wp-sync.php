@@ -37,7 +37,7 @@ class Air_WP_Sync {
 	 * Load translations
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain( 'airwpsync', false, dirname( AIR_WP_SYNC_BASENAME ) . '/languages' );
+		load_plugin_textdomain( 'air-wp-sync', false, dirname( AIR_WP_SYNC_BASENAME ) . '/languages' );
 	}
 
 	/**
@@ -48,16 +48,16 @@ class Air_WP_Sync {
 			'airwpsync-connection',
 			array(
 				'labels'          => array(
-					'name'               => __( 'Connections', 'airwpsync' ),
-					'singular_name'      => __( 'Connection', 'airwpsync' ),
-					'add_new'            => __( 'Add New', 'airwpsync' ),
-					'add_new_item'       => __( 'Add New Connection', 'airwpsync' ),
-					'edit_item'          => __( 'Edit Connection', 'airwpsync' ),
-					'new_item'           => __( 'New Connection', 'airwpsync' ),
-					'view_item'          => __( 'View Connection', 'airwpsync' ),
-					'search_items'       => __( 'Search Connections', 'airwpsync' ),
-					'not_found'          => __( 'No Connections found', 'airwpsync' ),
-					'not_found_in_trash' => __( 'No Connections found in Trash', 'airwpsync' ),
+					'name'               => __( 'Connections', 'air-wp-sync' ),
+					'singular_name'      => __( 'Connection', 'air-wp-sync' ),
+					'add_new'            => __( 'Add New', 'air-wp-sync' ),
+					'add_new_item'       => __( 'Add New Connection', 'air-wp-sync' ),
+					'edit_item'          => __( 'Edit Connection', 'air-wp-sync' ),
+					'new_item'           => __( 'New Connection', 'air-wp-sync' ),
+					'view_item'          => __( 'View Connection', 'air-wp-sync' ),
+					'search_items'       => __( 'Search Connections', 'air-wp-sync' ),
+					'not_found'          => __( 'No Connections found', 'air-wp-sync' ),
+					'not_found_in_trash' => __( 'No Connections found in Trash', 'air-wp-sync' ),
 				),
 				'public'          => false,
 				'show_ui'         => true,
@@ -77,15 +77,15 @@ class Air_WP_Sync {
 			array(
 				'airwpsync_fiveminutes'   => array(
 					'interval' => 300,
-					'display'  => __( 'Every 5 minutes', 'airwpsync' ),
+					'display'  => __( 'Every 5 minutes', 'air-wp-sync' ),
 				),
 				'airwpsync_tenminutes'    => array(
 					'interval' => 600,
-					'display'  => __( 'Every 10 minutes', 'airwpsync' ),
+					'display'  => __( 'Every 10 minutes', 'air-wp-sync' ),
 				),
 				'airwpsync_thirtyminutes' => array(
 					'interval' => 1800,
-					'display'  => __( 'Every 30 minutes', 'airwpsync' ),
+					'display'  => __( 'Every 30 minutes', 'air-wp-sync' ),
 				),
 			)
 		);

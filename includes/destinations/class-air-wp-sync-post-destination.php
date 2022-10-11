@@ -16,7 +16,7 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 
 	protected function get_group() {
 		return array(
-			'label' => __( 'Post', 'airwpsync' ),
+			'label' => __( 'Post', 'air-wp-sync' ),
 			'slug'  => 'post',
 		);
 	}
@@ -25,27 +25,27 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 		return array(
 			array(
 				'value'   => 'post_title',
-				'label'   => __( 'Title', 'airwpsync' ),
+				'label'   => __( 'Title', 'air-wp-sync' ),
 				'enabled' => true,
 			),
 			array(
 				'value'   => 'post_content',
-				'label'   => __( 'Content', 'airwpsync' ),
+				'label'   => __( 'Content', 'air-wp-sync' ),
 				'enabled' => true,
 			),
 			array(
 				'value'   => 'post_excerpt',
-				'label'   => __( 'Excerpt', 'airwpsync' ),
+				'label'   => __( 'Excerpt', 'air-wp-sync' ),
 				'enabled' => true,
 			),
 			array(
 				'value'   => 'post_name',
-				'label'   => __( 'Slug', 'airwpsync' ),
+				'label'   => __( 'Slug', 'air-wp-sync' ),
 				'enabled' => true,
 			),
 			array(
 				'value'   => 'post_date',
-				'label'   => __( 'Publication Date', 'airwpsync' ),
+				'label'   => __( 'Publication Date', 'air-wp-sync' ),
 				'enabled' => true,
 			),
 		);
@@ -67,7 +67,7 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 			}
 
 			if ( 'post_date' === $mapped_field['wordpress'] && ! empty( $value ) && false === strtotime( $value ) ) {
-				throw new Exception( __( 'The Airtable field mapped to the publication date seems invalid.', 'airwpsync' ) );
+				throw new Exception( __( 'The Airtable field mapped to the publication date seems invalid.', 'air-wp-sync' ) );
 			}
 			$post_data[ $mapped_field['wordpress'] ] = $value;
 		}

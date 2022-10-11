@@ -9,7 +9,7 @@ if ( ! defined( 'WPINC' ) ) {
 <table class="form-table">
     <tr valign="top">
         <th scope="row">
-            <label for="post_type"><?php _e( 'Post Type', 'airwpsync' ); ?></label>
+            <label for="post_type"><?php _e( 'Post Type', 'air-wp-sync' ); ?></label>
         </th>
         <td>
             <select class="regular-text ltr" name="airwpsync::post_type" x-model="config.post_type" x-init="config.post_type = config.post_type || $el.value;">
@@ -21,7 +21,7 @@ if ( ! defined( 'WPINC' ) ) {
     </tr>
     <tr valign="top">
         <th scope="row">
-            <label for="post_status"><?php _e( 'Post Status', 'airwpsync' ); ?></label>
+            <label for="post_status"><?php _e( 'Post Status', 'air-wp-sync' ); ?></label>
         </th>
         <td>
             <select class="regular-text ltr" name="airwpsync::post_status" x-model="config.post_status" x-init="config.post_status = config.post_status || $el.value;">
@@ -33,7 +33,7 @@ if ( ! defined( 'WPINC' ) ) {
     </tr>
     <tr valign="top">
         <th scope="row">
-            <label for="post_author"><?php _e( 'Post Author', 'airwpsync' ); ?></label>
+            <label for="post_author"><?php _e( 'Post Author', 'air-wp-sync' ); ?></label>
         </th>
         <td>
             <select class="regular-text ltr" name="airwpsync::post_author" x-model="config.post_author" x-init="config.post_author = config.post_author || $el.value;">

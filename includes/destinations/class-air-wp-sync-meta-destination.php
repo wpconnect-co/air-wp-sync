@@ -24,12 +24,12 @@ class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 		return array(
 			array(
 				'value'   => '_thumbnail_id',
-				'label'   => __( 'Featured Image', 'airwpsync' ),
+				'label'   => __( 'Featured Image', 'air-wp-sync' ),
 				'enabled' => true,
 			),
 			array(
 				'value'   => 'custom_field',
-				'label'   => __( 'Custom Field (Pro version, coming soon)', 'airwpsync' ),
+				'label'   => __( 'Custom Field (Pro version, coming soon)', 'air-wp-sync' ),
 				'enabled' => false,
 			),
 		);
@@ -44,7 +44,7 @@ class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 					$value = array_shift( $value );
 				}
 				if ( ! empty( $value ) && ! is_int( $value ) ) {
-					throw new Exception( __( 'The Airtable field mapped to the featured image seems invalid.', 'airwpsync' ) );
+					throw new Exception( __( 'The Airtable field mapped to the featured image seems invalid.', 'air-wp-sync' ) );
 				}
 				$key = $mapped_field['wordpress'];
 			} else {

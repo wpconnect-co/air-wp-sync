@@ -53,7 +53,7 @@ class Air_WP_Sync_Admin_Page {
 			// phpcs:ignore
 			echo '<script>window.airwpsyncImporterData = ' . $json . ';</script>';
 			echo '<div id="airwpsync-alpine-container" x-data="airWpSyncSettingsHandler">';
-			echo '<div id="airwpsync-validation-notice" class="notice notice-error" style="display:none"><p><strong>' . esc_html__( 'Error:', 'airwpsync' ) . '</strong> ' . esc_html__( 'Some required fields are missing.', 'airwpsync' ) . '</p></div>';
+			echo '<div id="airwpsync-validation-notice" class="notice notice-error" style="display:none"><p><strong>' . esc_html__( 'Error:', 'air-wp-sync' ) . '</strong> ' . esc_html__( 'Some required fields are missing.', 'air-wp-sync' ) . '</p></div>';
 		}
 	}
 
@@ -71,8 +71,8 @@ class Air_WP_Sync_Admin_Page {
 	 */
 	public function add_menu() {
 		add_menu_page(
-			__( 'Air WP Sync', 'airwpsync' ),
-			__( 'Air WP Sync', 'airwpsync' ),
+			__( 'Air WP Sync', 'air-wp-sync' ),
+			__( 'Air WP Sync', 'air-wp-sync' ),
 			apply_filters( 'airwpsync/manage_options_capability', 'manage_options' ),
 			'edit.php?post_type=airwpsync-connection',
 			false,
@@ -80,15 +80,15 @@ class Air_WP_Sync_Admin_Page {
 		);
 		add_submenu_page(
 			'edit.php?post_type=airwpsync-connection',
-			__( 'All Connections', 'airwpsync' ),
-			__( 'All Connections', 'airwpsync' ),
+			__( 'All Connections', 'air-wp-sync' ),
+			__( 'All Connections', 'air-wp-sync' ),
 			apply_filters( 'airwpsync/manage_options_capability', 'manage_options' ),
 			'edit.php?post_type=airwpsync-connection'
 		);
 		add_submenu_page(
 			'edit.php?post_type=airwpsync-connection',
-			__( 'Add New', 'airwpsync' ),
-			__( 'Add New', 'airwpsync' ),
+			__( 'Add New', 'air-wp-sync' ),
+			__( 'Add New', 'air-wp-sync' ),
 			apply_filters( 'airwpsync/manage_options_capability', 'manage_options' ),
 			'post-new.php?post_type=airwpsync-connection'
 		);
@@ -101,7 +101,7 @@ class Air_WP_Sync_Admin_Page {
 		return array_merge(
 			$links,
 			array(
-				'settings' => '<a href="' . admin_url( 'edit.php?post_type=airwpsync-connection' ) . '">' . esc_html__( 'Settings', 'airwpsync' ) . '</a>',
+				'settings' => '<a href="' . admin_url( 'edit.php?post_type=airwpsync-connection' ) . '">' . esc_html__( 'Settings', 'air-wp-sync' ) . '</a>',
 			)
 		);
 	}
@@ -113,10 +113,10 @@ class Air_WP_Sync_Admin_Page {
 		$columns = array(
 			'cb'            => $_columns['cb'],
 			'title'         => $_columns['title'],
-			'modified-date' => __( 'Last Modified On', 'airwpsync' ),
-			'post-type'     => __( 'Post Type', 'airwpsync' ),
-			'sync-date'     => __( 'Last Synced On', 'airwpsync' ),
-			'sync-trigger'  => __( 'Trigger', 'airwpsync' ),
+			'modified-date' => __( 'Last Modified On', 'air-wp-sync' ),
+			'post-type'     => __( 'Post Type', 'air-wp-sync' ),
+			'sync-date'     => __( 'Last Synced On', 'air-wp-sync' ),
+			'sync-trigger'  => __( 'Trigger', 'air-wp-sync' ),
 		);
 		return $columns;
 	}
@@ -144,10 +144,10 @@ class Air_WP_Sync_Admin_Page {
 				break;
 			case 'sync-trigger':
 				if ( 'manual' === $importer->config()->get( 'scheduled_sync.type' ) ) {
-					esc_html_e( 'Manual only', 'airwpsync' );
+					esc_html_e( 'Manual only', 'air-wp-sync' );
 				}
 				if ( 'cron' === $importer->config()->get( 'scheduled_sync.type' ) ) {
-					esc_html_e( 'Recurring', 'airwpsync' );
+					esc_html_e( 'Recurring', 'air-wp-sync' );
 					if ( $importer->config()->get( 'scheduled_sync.recurrence' ) ) {
 						$schedules = wp_get_schedules();
 						foreach ( $schedules as $slug => $schedule ) {
@@ -176,7 +176,7 @@ class Air_WP_Sync_Admin_Page {
 		// Settings
 		add_meta_box(
 			'air-wp-sync-global-settings',
-			__( 'Airtable Settings', 'airwpsync' ),
+			__( 'Airtable Settings', 'air-wp-sync' ),
 			array( $this, 'display_airtable_settings_metabox' ),
 			'airwpsync-connection',
 			'normal',
@@ -185,17 +185,17 @@ class Air_WP_Sync_Admin_Page {
 		// Post Settings
 		add_meta_box(
 			'air-wp-sync-post-settings',
-			__( 'Import As...', 'airwpsync' ),
+			__( 'Import As...', 'air-wp-sync' ),
 			array( $this, 'display_post_settings_metabox' ),
 			'airwpsync-connection',
 			'normal',
 			'high'
 		);
 		// Mapping
-		$tooltip_html = '<span class="airwpsync-tooltip" aria-label="' . esc_attr__( 'Add all the Airtable fields you want to synchronize and then select the corresponding data types where they will be imported into your post. Make sure the column names are entered identically into your database', 'airwpsync' ) . '">?</span>';
+		$tooltip_html = '<span class="airwpsync-tooltip" aria-label="' . esc_attr__( 'Add all the Airtable fields you want to synchronize and then select the corresponding data types where they will be imported into your post. Make sure the column names are entered identically into your database', 'air-wp-sync' ) . '">?</span>';
 		add_meta_box(
 			'air-wp-sync-mapping',
-			__( 'Field Mapping', 'airwpsync' ) . $tooltip_html,
+			__( 'Field Mapping', 'air-wp-sync' ) . $tooltip_html,
 			array( $this, 'display_mapping_metabox' ),
 			'airwpsync-connection',
 			'normal',
@@ -204,7 +204,7 @@ class Air_WP_Sync_Admin_Page {
 		// Import Infos
 		add_meta_box(
 			'air-wp-sync-infos',
-			__( 'Actions', 'airwpsync' ),
+			__( 'Actions', 'air-wp-sync' ),
 			array( $this, 'display_side_metabox' ),
 			'airwpsync-connection',
 			'side'
@@ -212,7 +212,7 @@ class Air_WP_Sync_Admin_Page {
 		// Sync Settings
 		add_meta_box(
 			'air-wp-sync-sync-settings',
-			__( 'Sync Settings', 'airwpsync' ),
+			__( 'Sync Settings', 'air-wp-sync' ),
 			array( $this, 'display_sync_metabox' ),
 			'airwpsync-connection',
 			'normal'
@@ -327,7 +327,7 @@ class Air_WP_Sync_Admin_Page {
 				'<div class="%1$s"><p>%2$s</p></div>',
 				esc_attr( 'notice notice-error' ),
 				wp_kses(
-					__( 'Thank you for using the free version of our plugin! To be able to create as many connections as you want, <a href="https://wpconnect.co/air-wp-sync-plugin/#pro-version" target="_blank">upgrade to Pro version</a>.', 'airwpsync' ),
+					__( 'Thank you for using the free version of our plugin! To be able to create as many connections as you want, <a href="https://wpconnect.co/air-wp-sync-plugin/#pro-version" target="_blank">upgrade to Pro version</a>.', 'air-wp-sync' ),
 					array(
 						'a' => array(
 							'href'   => array(),
@@ -346,7 +346,7 @@ class Air_WP_Sync_Admin_Page {
 		$back_link_html       = sprintf(
 			' <a href="%1$s">%2$s</a>',
 			esc_url( admin_url( 'edit.php?post_type=airwpsync-connection' ) ),
-			__( 'Back to list', 'airwpsync' )
+			__( 'Back to list', 'air-wp-sync' )
 		);
 		$messages['post'][1] .= $back_link_html;
 		return $messages;
@@ -380,7 +380,7 @@ class Air_WP_Sync_Admin_Page {
 				array(
 					'nonce'     => $nonce,
 					'infosHtml' => $this->get_stats_html( $importer_id ),
-					'feedback'  => __( 'Finished!', 'airwpsync' ),
+					'feedback'  => __( 'Finished!', 'air-wp-sync' ),
 				)
 			);
 		} catch ( Exception $e ) {
@@ -388,7 +388,7 @@ class Air_WP_Sync_Admin_Page {
 				array(
 					'nonce'     => $nonce,
 					'infosHtml' => $this->get_stats_html( $importer_id, $e->getMessage() ),
-					'feedback'  => __( 'Finished with errors.', 'airwpsync' ),
+					'feedback'  => __( 'Finished with errors.', 'air-wp-sync' ),
 				)
 			);
 		}
@@ -420,7 +420,7 @@ class Air_WP_Sync_Admin_Page {
 			wp_send_json_success(
 				array(
 					'nonce'    => $nonce,
-					'feedback' => __( 'Finished!', 'airwpsync' ),
+					'feedback' => __( 'Finished!', 'air-wp-sync' ),
 				)
 			);
 		} catch ( Exception $e ) {
@@ -434,7 +434,7 @@ class Air_WP_Sync_Admin_Page {
 			}
 			if ( strpos( $e->getMessage(), 'Authentication required' ) > -1 ) {
 				$response['fields']  = array( 'apiKey' );
-				$response['message'] = __( 'Wrong API Key', 'airwpsync' );
+				$response['message'] = __( 'Wrong API Key', 'air-wp-sync' );
 			}
 			wp_send_json_error( $response );
 		}
@@ -485,7 +485,7 @@ class Air_WP_Sync_Admin_Page {
 			if ( ! in_array( $wp_post_type->name, $excluded, true ) ) {
 				$post_types[] = array(
 					'value'   => $wp_post_type->name,
-					'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled, true ) ? ' ' . __( '(Pro version, coming soon)', 'airwpsync' ) : '' ),
+					'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled, true ) ? ' ' . __( '(Pro version, coming soon)', 'air-wp-sync' ) : '' ),
 					'enabled' => in_array( $wp_post_type->name, $enabled, true ),
 				);
 			}
@@ -493,7 +493,7 @@ class Air_WP_Sync_Admin_Page {
 
 		$post_types[] = array(
 			'value'   => 'custom',
-			'label'   => __( 'Custom Post Type (Pro version, coming soon)', 'airwpsync' ),
+			'label'   => __( 'Custom Post Type (Pro version, coming soon)', 'air-wp-sync' ),
 			'enabled' => false,
 		);
 
@@ -515,7 +515,7 @@ class Air_WP_Sync_Admin_Page {
 			$enabled      = in_array( $wp_post_status->name, $whitelist, true );
 			$post_stati[] = array(
 				'value'   => $wp_post_status->name,
-				'label'   => $wp_post_status->label . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'airwpsync' ) : '' ),
+				'label'   => $wp_post_status->label . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'air-wp-sync' ) : '' ),
 				'enabled' => $enabled,
 			);
 		}
@@ -543,9 +543,9 @@ class Air_WP_Sync_Admin_Page {
 	 */
 	protected function get_sync_strategies() {
 		return array(
-			'add'               => __( 'Add', 'airwpsync' ),
-			'add_update'        => __( 'Add & Update', 'airwpsync' ),
-			'add_update_delete' => __( 'Add, Update & Delete', 'airwpsync' ),
+			'add'               => __( 'Add', 'air-wp-sync' ),
+			'add_update'        => __( 'Add & Update', 'air-wp-sync' ),
+			'add_update_delete' => __( 'Add, Update & Delete', 'air-wp-sync' ),
 		);
 	}
 
@@ -561,7 +561,7 @@ class Air_WP_Sync_Admin_Page {
 				$enabled                            = $schedule['interval'] >= DAY_IN_SECONDS;
 				$schedules[ $schedule['interval'] ] = array(
 					'value'   => $key,
-					'label'   => $schedule['display'] . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'airwpsync' ) : '' ),
+					'label'   => $schedule['display'] . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'air-wp-sync' ) : '' ),
 					'enabled' => $enabled,
 				);
 			}

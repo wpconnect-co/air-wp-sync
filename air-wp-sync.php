@@ -10,7 +10,7 @@
  * Author: WP connect
  * Author URI: https://wpconnect.co/
  * License: GPLv2 or later License
- * Text Domain: airwpsync
+ * Text Domain: air-wp-sync
  * Domain Path: /languages/
  */
 
