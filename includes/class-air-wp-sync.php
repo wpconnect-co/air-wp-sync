@@ -12,6 +12,8 @@ class Air_WP_Sync {
 	public function __construct() {
 		add_action( 'init', array( $this, 'init' ), 100 );
 		add_filter( 'cron_schedules', array( $this, 'add_cron_schedules' ), 100 );
+		add_action( 'activated_plugin', array( $this, 'deactivate_other_instances' ) );
+		add_action( 'pre_current_active_plugins', array( $this, 'plugin_deactivated_notice' ) );
 	}
 
 	/**
@@ -31,6 +33,65 @@ class Air_WP_Sync {
 		if ( class_exists( 'WP_CLI' ) ) {
 			WP_CLI::add_command( 'air-wp-sync', new Air_WP_Sync_CLI( $this->importers ) );
 		}
+	}
+
+	/**
+	 * Checks if another version of Air WP Sync is active and deactivates it.
+	 * Hooked on `activated_plugin` so other plugin is deactivated when current plugin is activated.
+	 *
+	 * @param string $plugin The plugin being activated.
+	 */
+	public function deactivate_other_instances( $plugin ) {
+		if ( ! in_array( $plugin, array( 'air-wp-sync/air-wp-sync.php', 'air-wp-sync-pro/air-wp-sync.php' ), true ) ) {
+			return;
+		}
+
+		$plugin_to_deactivate  = 'air-wp-sync/air-wp-sync.php';
+		$deactivated_notice_id = '1';
+
+		// If we just activated the free version, deactivate the pro version.
+		if ( $plugin === $plugin_to_deactivate ) {
+			$plugin_to_deactivate  = 'air-wp-sync-pro/air-wp-sync.php';
+			$deactivated_notice_id = '2';
+		}
+
+		if ( is_multisite() && is_network_admin() ) {
+			$active_plugins = (array) get_site_option( 'active_sitewide_plugins', array() );
+			$active_plugins = array_keys( $active_plugins );
+		} else {
+			$active_plugins = (array) get_option( 'active_plugins', array() );
+		}
+
+		foreach ( $active_plugins as $plugin_basename ) {
+			if ( $plugin_to_deactivate === $plugin_basename ) {
+				set_transient( 'airwpsync_deactivated_notice_id', $deactivated_notice_id, 1 * HOUR_IN_SECONDS );
+				deactivate_plugins( $plugin_basename );
+				return;
+			}
+		}
+	}
+
+	/**
+	 * Displays a notice when Air WP Sync free or pro is automatically deactivated.
+	 */
+	public function plugin_deactivated_notice() {
+		$deactivated_notice_id = (int) get_transient( 'airwpsync_deactivated_notice_id' );
+		if ( ! in_array( $deactivated_notice_id, array( 1, 2 ), true ) ) {
+			return;
+		}
+
+		$message = __( "Air WP Sync and Air WP Sync Pro should not be active at the same time. We've automatically deactivated Air WP Sync.", 'air-wp-sync' );
+		if ( 2 === $deactivated_notice_id ) {
+			$message = __( "Air WP Sync and Air WP Sync Pro should not be active at the same time. We've automatically deactivated Air WP Sync Pro.", 'air-wp-sync' );
+		}
+
+		?>
+		<div class="notice notice-warning">
+			<p><?php echo esc_html( $message ); ?></p>
+		</div>
+		<?php
+
+		delete_transient( 'airwpsync_deactivated_notice_id' );
 	}
 
 	/**
