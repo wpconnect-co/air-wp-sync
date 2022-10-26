@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Air WP Sync plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Air WP Sync 1.0.0\n"
+"Project-Id-Version: Air WP Sync 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/air-wp-sync\n"
-"POT-Creation-Date: 2022-07-11T15:34:21+02:00\n"
-"PO-Revision-Date: 2022-07-11 15:36+0200\n"
+"POT-Creation-Date: 2022-10-17T09:34:46+02:00\n"
+"PO-Revision-Date: 2022-10-17 09:52+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -132,39 +132,56 @@ msgstr ""
 msgid "Back to list"
 msgstr "Retour à la liste"
 
-#: includes/class-air-wp-sync-admin-page.php:383
-#: includes/class-air-wp-sync-admin-page.php:423
+#: includes/class-air-wp-sync-admin-page.php:356
+#: includes/class-air-wp-sync-admin-page.php:357
+msgid "Connection updated."
+msgstr "Connection mise à jour."
+
+#: includes/class-air-wp-sync-admin-page.php:358
+msgid "Connection published."
+msgstr "Connexion mise en ligne."
+
+#: includes/class-air-wp-sync-admin-page.php:359
+msgid "Connection saved."
+msgstr "Connexion enregistrée."
+
+#: includes/class-air-wp-sync-admin-page.php:360
+msgid "Connection draft updated."
+msgstr "Le brouillon de la connection a été mis à jour."
+
+#: includes/class-air-wp-sync-admin-page.php:395
+#: includes/class-air-wp-sync-admin-page.php:435
 msgid "Finished!"
 msgstr "Terminé !"
 
-#: includes/class-air-wp-sync-admin-page.php:391
+#: includes/class-air-wp-sync-admin-page.php:403
 msgid "Finished with errors."
 msgstr "Terminé avec des erreurs."
 
-#: includes/class-air-wp-sync-admin-page.php:437
+#: includes/class-air-wp-sync-admin-page.php:449
 msgid "Wrong API Key"
 msgstr "Mauvaise clé API"
 
-#: includes/class-air-wp-sync-admin-page.php:488
-#: includes/class-air-wp-sync-admin-page.php:518
-#: includes/class-air-wp-sync-admin-page.php:564
+#: includes/class-air-wp-sync-admin-page.php:500
+#: includes/class-air-wp-sync-admin-page.php:530
+#: includes/class-air-wp-sync-admin-page.php:576
 #: includes/destinations/class-air-wp-sync-taxonomy-destination.php:44
 msgid "(Pro version, coming soon)"
 msgstr "(Version Pro, à venir)"
 
-#: includes/class-air-wp-sync-admin-page.php:496
+#: includes/class-air-wp-sync-admin-page.php:508
 msgid "Custom Post Type (Pro version, coming soon)"
 msgstr "Type de publication personnalisé (version Pro, à venir)"
 
-#: includes/class-air-wp-sync-admin-page.php:546
+#: includes/class-air-wp-sync-admin-page.php:558
 msgid "Add"
 msgstr "Ajouter"
 
-#: includes/class-air-wp-sync-admin-page.php:547
+#: includes/class-air-wp-sync-admin-page.php:559
 msgid "Add & Update"
 msgstr "Ajouter et mettre à jour"
 
-#: includes/class-air-wp-sync-admin-page.php:548
+#: includes/class-air-wp-sync-admin-page.php:560
 msgid "Add, Update & Delete"
 msgstr "Ajouter, mettre à jour et supprimer"
 
