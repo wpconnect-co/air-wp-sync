@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Air WP Sync plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Air WP Sync 1.0.1\n"
+"Project-Id-Version: Air WP Sync 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/air-wp-sync\n"
 "POT-Creation-Date: 2022-10-26T10:22:04+02:00\n"
 "PO-Revision-Date: 2022-10-26 10:22+0200\n"
