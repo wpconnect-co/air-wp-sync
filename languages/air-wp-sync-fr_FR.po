@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Air WP Sync plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Air WP Sync 1.0.1\n"
+"Project-Id-Version: Air WP Sync 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/air-wp-sync\n"
-"POT-Creation-Date: 2022-10-17T09:34:46+02:00\n"
-"PO-Revision-Date: 2022-10-17 09:52+0200\n"
+"POT-Creation-Date: 2022-10-26T10:22:04+02:00\n"
+"PO-Revision-Date: 2022-10-26 10:22+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.1.1\n"
+"X-Generator: Poedit 3.2\n"
 "X-Domain: airwpsync\n"
 
 #. Plugin Name of the plugin
@@ -53,7 +53,7 @@ msgstr "Toutes les connexions"
 
 #: includes/class-air-wp-sync-admin-page.php:90
 #: includes/class-air-wp-sync-admin-page.php:91
-#: includes/class-air-wp-sync.php:53
+#: includes/class-air-wp-sync.php:114
 msgid "Add New"
 msgstr "Ajouter"
 
@@ -185,51 +185,67 @@ msgstr "Ajouter et mettre à jour"
 msgid "Add, Update & Delete"
 msgstr "Ajouter, mettre à jour et supprimer"
 
-#: includes/class-air-wp-sync.php:51
+#: includes/class-air-wp-sync.php:83
+msgid ""
+"Air WP Sync and Air WP Sync Pro should not be active at the same time. We've "
+"automatically deactivated Air WP Sync."
+msgstr ""
+"Air WP Sync et Air WP Sync Pro ne doivent pas être actifs en même temps. "
+"Nous avons automatiquement désactivé Air WP Sync."
+
+#: includes/class-air-wp-sync.php:85
+msgid ""
+"Air WP Sync and Air WP Sync Pro should not be active at the same time. We've "
+"automatically deactivated Air WP Sync Pro."
+msgstr ""
+"Air WP Sync et Air WP Sync Pro ne doivent pas être actifs en même temps. "
+"Nous avons automatiquement désactivé Air WP Sync Pro."
+
+#: includes/class-air-wp-sync.php:112
 msgid "Connections"
 msgstr "Connexions"
 
-#: includes/class-air-wp-sync.php:52
+#: includes/class-air-wp-sync.php:113
 msgid "Connection"
 msgstr "Connexion"
 
-#: includes/class-air-wp-sync.php:54
+#: includes/class-air-wp-sync.php:115
 msgid "Add New Connection"
 msgstr "Ajouter une nouvelle connexion"
 
-#: includes/class-air-wp-sync.php:55
+#: includes/class-air-wp-sync.php:116
 msgid "Edit Connection"
 msgstr "Modifier la connexion"
 
-#: includes/class-air-wp-sync.php:56
+#: includes/class-air-wp-sync.php:117
 msgid "New Connection"
 msgstr "Nouvelle connexion"
 
-#: includes/class-air-wp-sync.php:57
+#: includes/class-air-wp-sync.php:118
 msgid "View Connection"
 msgstr "Afficher la connexion"
 
-#: includes/class-air-wp-sync.php:58
+#: includes/class-air-wp-sync.php:119
 msgid "Search Connections"
 msgstr "Rechercher des connexions"
 
-#: includes/class-air-wp-sync.php:59
+#: includes/class-air-wp-sync.php:120
 msgid "No Connections found"
 msgstr "Aucune connexion trouvée"
 
-#: includes/class-air-wp-sync.php:60
+#: includes/class-air-wp-sync.php:121
 msgid "No Connections found in Trash"
 msgstr "Aucune connexion trouvée dans la corbeille"
 
-#: includes/class-air-wp-sync.php:80
+#: includes/class-air-wp-sync.php:141
 msgid "Every 5 minutes"
 msgstr "Toutes les 5 minutes"
 
-#: includes/class-air-wp-sync.php:84
+#: includes/class-air-wp-sync.php:145
 msgid "Every 10 minutes"
 msgstr "Toutes les 10 minutes"
 
-#: includes/class-air-wp-sync.php:88
+#: includes/class-air-wp-sync.php:149
 msgid "Every 30 minutes"
 msgstr "Toutes les 30 minutes"
 
