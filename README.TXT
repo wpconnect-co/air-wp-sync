@@ -1,4 +1,4 @@
-=== Air WP Sync ===
+=== Air WP Sync - Airtable to WordPress ===
 Author: WP connect
 Author URI: https://wpconnect.co/
 Contributors: wpconnectco, thomascharbit
