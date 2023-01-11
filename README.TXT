@@ -15,7 +15,7 @@ Swiftly sync Airtable to your WordPress website!
 == Description == 
 
 By connecting your Airtable database platform to your WordPress website, this plugin helps you manage your content better. Identify the Airtable fields you wish to link to WordPress and choose the format for your imported contents: articles, pages, products, etc. Simply define your ideal update frequency. Your plugin will automatically sync everything swiftly!
-Upgrade to Pro Version ([here](https://wpconnect.co/air-wp-sync-plugin/#pro-version)) to unleash advanced features.
+Upgrade to Pro Version ([here](https://wpconnect.co/air-wp-sync-plugin/)) to unleash advanced features.
 
 == Features == 
 
@@ -89,7 +89,7 @@ Once you have defined the synchronization frequency and published your connectio
 You must enter the names of your columns rather than choosing them from a list because once your fields are linked, if you want to modify, add or delete links, Airtable has a somewhat restrictive handling. We preferred to offer you this solution, more simple, more direct, more scalable and more malleable!
 
 = How can I get support? =
-If you need some assistance, open a ticket on our Support center at [https://wpconnect.freshdesk.com](https://wpconnect.freshdesk.com/).
+If you need some assistance, open a ticket on our Support center at [https://support.wpconnect.co/](https://support.wpconnect.co/).
 
 
 == Screenshots ==
@@ -100,6 +100,9 @@ If you need some assistance, open a ticket on our Support center at [https://wpc
 
 
 == Changelog ==
+
+= 1.1.1 =
+- Release of the pro version
 
 = 1.1.0 =
 - Feature: handle pro version activation
@@ -120,7 +123,7 @@ Initial release
 
 
 == Support ==
-If you need some assistance, open a ticket on our Support center at [https://wpconnect.freshdesk.com](https://wpconnect.freshdesk.com/).
+If you need some assistance, open a ticket on our Support center at [https://support.wpconnect.co/](https://support.wpconnect.co/).
 
 
 == Troubleshooting ==
