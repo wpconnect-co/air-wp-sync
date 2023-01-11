@@ -52,7 +52,7 @@ if ( ! defined( 'WPINC' ) ) {
                 </template>
                 <label style="color: #aaa;">
                     <input name="airwpsync::scheduled_sync::type" type="radio" disabled="disabled" />
-                    <span><?php _e( 'Instant (Pro version, coming soon)', 'air-wp-sync' ); ?></span>
+                    <span><?php _e( 'Instant (Pro version)', 'air-wp-sync' ); ?></span>
                     <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__( 'Enables instant synchronization of your Airtable content. Using Airtable webhooks, choose your own trigger and the connection will be updated as soon as the chosen event occurs.', 'air-wp-sync') ?>">?</span>
                 </label>
             </fieldset>

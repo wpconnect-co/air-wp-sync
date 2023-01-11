@@ -29,7 +29,7 @@ class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 			),
 			array(
 				'value'   => 'custom_field',
-				'label'   => __( 'Custom Field (Pro version, coming soon)', 'air-wp-sync' ),
+				'label'   => __( 'Custom Field (Pro version)', 'air-wp-sync' ),
 				'enabled' => false,
 			),
 		);

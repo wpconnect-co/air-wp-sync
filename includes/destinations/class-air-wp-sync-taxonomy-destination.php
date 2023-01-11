@@ -41,7 +41,7 @@ class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination 
 				$enabled            = in_array( $taxonomy->name, $whitelist, true );
 				$taxonomy_options[] = array(
 					'value'   => $taxonomy->name,
-					'label'   => sprintf( '%s (%s)', $taxonomy->labels->singular_name, $taxonomy->name ) . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'air-wp-sync' ) : '' ),
+					'label'   => sprintf( '%s (%s)', $taxonomy->labels->singular_name, $taxonomy->name ) . ( ! $enabled ? ' ' . __( '(Pro version)', 'air-wp-sync' ) : '' ),
 					'enabled' => $enabled,
 				);
 			}
