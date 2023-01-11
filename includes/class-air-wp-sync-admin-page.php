@@ -101,6 +101,7 @@ class Air_WP_Sync_Admin_Page {
 		return array_merge(
 			$links,
 			array(
+				'upgrade' => '<a href="https://wpconnect.co/air-wp-sync-plugin/" target="_blank"><b>' . esc_html__( 'Upgrade to pro version', 'air-wp-sync' ) . '</b></a>',
 				'settings' => '<a href="' . admin_url( 'edit.php?post_type=airwpsync-connection' ) . '">' . esc_html__( 'Settings', 'air-wp-sync' ) . '</a>',
 			)
 		);
@@ -497,7 +498,7 @@ class Air_WP_Sync_Admin_Page {
 			if ( ! in_array( $wp_post_type->name, $excluded, true ) ) {
 				$post_types[] = array(
 					'value'   => $wp_post_type->name,
-					'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled, true ) ? ' ' . __( '(Pro version, coming soon)', 'air-wp-sync' ) : '' ),
+					'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled, true ) ? ' ' . __( '(Pro version)', 'air-wp-sync' ) : '' ),
 					'enabled' => in_array( $wp_post_type->name, $enabled, true ),
 				);
 			}
@@ -505,7 +506,7 @@ class Air_WP_Sync_Admin_Page {
 
 		$post_types[] = array(
 			'value'   => 'custom',
-			'label'   => __( 'Custom Post Type (Pro version, coming soon)', 'air-wp-sync' ),
+			'label'   => __( 'Custom Post Type (Pro version)', 'air-wp-sync' ),
 			'enabled' => false,
 		);
 
@@ -527,7 +528,7 @@ class Air_WP_Sync_Admin_Page {
 			$enabled      = in_array( $wp_post_status->name, $whitelist, true );
 			$post_stati[] = array(
 				'value'   => $wp_post_status->name,
-				'label'   => $wp_post_status->label . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'air-wp-sync' ) : '' ),
+				'label'   => $wp_post_status->label . ( ! $enabled ? ' ' . __( '(Pro version)', 'air-wp-sync' ) : '' ),
 				'enabled' => $enabled,
 			);
 		}
@@ -573,7 +574,7 @@ class Air_WP_Sync_Admin_Page {
 				$enabled                            = $schedule['interval'] >= DAY_IN_SECONDS;
 				$schedules[ $schedule['interval'] ] = array(
 					'value'   => $key,
-					'label'   => $schedule['display'] . ( ! $enabled ? ' ' . __( '(Pro version, coming soon)', 'air-wp-sync' ) : '' ),
+					'label'   => $schedule['display'] . ( ! $enabled ? ' ' . __( '(Pro version)', 'air-wp-sync' ) : '' ),
 					'enabled' => $enabled,
 				);
 			}

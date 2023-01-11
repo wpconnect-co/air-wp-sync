@@ -4,9 +4,9 @@ Author URI: https://wpconnect.co/
 Contributors: wpconnectco, thomascharbit
 Tags: wpconnect, airtable, wordpress, api
 Requires at least: 5.7
-Tested up to: 6.0
+Tested up to: 6.1.1
 Requires PHP: 7.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Swiftly sync Airtable to your WordPress website!
 == Description == 
 
 By connecting your Airtable database platform to your WordPress website, this plugin helps you manage your content better. Identify the Airtable fields you wish to link to WordPress and choose the format for your imported contents: articles, pages, products, etc. Simply define your ideal update frequency. Your plugin will automatically sync everything swiftly!
-The Pro Version will soon be available ([be informed here](https://wpconnect.co/air-wp-sync-plugin/#pro-version)) to unleash advanced features.
+Upgrade to Pro Version ([here](https://wpconnect.co/air-wp-sync-plugin/#pro-version)) to unleash advanced features.
 
 == Features == 
 
