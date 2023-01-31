@@ -65,6 +65,7 @@ class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination 
 	 * Get mapping fields
 	 */
 	protected function get_mapping_fields() {
+		$whitelist        = array( 'category', 'post_tag' );
 		$excluded         = array( 'link_category' );
 		$taxonomies       = get_taxonomies(
 			array(
@@ -76,10 +77,11 @@ class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination 
 
 		foreach ( $taxonomies as $taxonomy ) {
 			if ( ! in_array( $taxonomy->name, $excluded, true ) ) {
+				$enabled            = in_array( $taxonomy->name, $whitelist, true );
 				$taxonomy_options[] = array(
 					'value'             => $taxonomy->name,
-					'label'             => sprintf( '%s (%s)', $taxonomy->labels->singular_name, $taxonomy->name ),
-					'enabled'           => true,
+					'label'             => sprintf( '%s (%s)', $taxonomy->labels->singular_name, $taxonomy->name ) . ( ! $enabled ? ' ' . __( '(Pro version)', 'airwpsync' ) : '' ),
+					'enabled'           => $enabled,
 					'supported_sources' => array(
 						'autoNumber',
 						'barcode.type',
