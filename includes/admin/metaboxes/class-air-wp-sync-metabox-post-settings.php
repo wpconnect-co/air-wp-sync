@@ -45,6 +45,6 @@ class Air_WP_Sync_Metabox_Post_Settings {
 		);
 		$post_stati   = Air_WP_Sync_Helpers::get_post_stati();
 		$post_authors = Air_WP_Sync_Helpers::get_post_authors();
-		include_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'views/metabox-post-settings.php';
+		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-post-settings.php';
 	}
 }

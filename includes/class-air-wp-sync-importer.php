@@ -176,10 +176,10 @@ class Air_WP_Sync_Importer {
 	 * Log message to file and WPCLI output
 	 */
 	public function log( $message, $level = 'log' ) {
-		if ( ! is_dir( AIR_WP_SYNC_PRO_LOGDIR ) ) {
-			wp_mkdir_p( AIR_WP_SYNC_PRO_LOGDIR );
+		if ( ! is_dir( AIR_WP_SYNC_LOGDIR ) ) {
+			wp_mkdir_p( AIR_WP_SYNC_LOGDIR );
 		}
-		$file = fopen( AIR_WP_SYNC_PRO_LOGDIR . '/' . $this->infos()->get( 'slug' ) . '-' . gmdate( 'Y-m-d' ) . '-' . md5( getmypid() ) . '.log', 'a' );
+		$file = fopen( AIR_WP_SYNC_LOGDIR . '/' . $this->infos()->get( 'slug' ) . '-' . gmdate( 'Y-m-d' ) . '-' . md5( getmypid() ) . '.log', 'a' );
 		if ( ! is_string( $message ) ) {
 			$message = var_export( $message, true );
 		}
