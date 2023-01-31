@@ -1,5 +1,7 @@
 <?php
 
+namespace Air_WP_Sync_Pro;
+
 #
 #
 # Parsedown
