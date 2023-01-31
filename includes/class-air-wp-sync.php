@@ -12,12 +12,6 @@ class Air_WP_Sync {
 	/** @var array Available importers */
 	protected $importers = array();
 
-	/** @var Air_WP_Sync_Options Plugin settings */
-	protected $options;
-
-	/** @var Air_WP_Sync_Licensing Licensing API */
-	protected $licensing;
-
 	/**
 	 * Constructor
 	 */
@@ -37,12 +31,9 @@ class Air_WP_Sync {
 		$this->setup();
 		$this->load_importers();
 
-		$this->options   = new Air_WP_Sync_Options();
-		$this->licensing = new Air_WP_Sync_Licensing( AIR_WP_SYNC_WPC_URL, AIR_WP_SYNC_WPC_PRODUCT_ID );
-
 		// Admin
 		if ( is_admin() ) {
-			new Air_WP_Sync_Admin( $this->importers, $this->options, $this->licensing );
+			new Air_WP_Sync_Admin( $this->importers );
 		}
 
 		// Initalize WP_CLI only in cli mode
@@ -62,9 +53,6 @@ class Air_WP_Sync {
 		new Air_WP_Sync_Post_Destination( new Air_WP_Sync_Markdown_Formatter( new Air_WP_Sync_Parsedown() ), new Air_WP_Sync_Interval_Formatter() );
 		new Air_WP_Sync_Meta_Destination( new Air_WP_Sync_Markdown_Formatter( new Air_WP_Sync_Parsedown() ), new Air_WP_Sync_Attachments_Formatter() );
 		new Air_WP_Sync_Taxonomy_Destination( new Air_WP_Sync_Markdown_Formatter( new Air_WP_Sync_Parsedown() ), new Air_WP_Sync_Terms_Formatter(), new Air_WP_Sync_Interval_Formatter() );
-
-		// init updater
-		$this->load_updater();
 	}
 
 	/**
@@ -212,27 +200,6 @@ class Air_WP_Sync {
 
 		foreach ( $importer_posts as $importer_post ) {
 			$this->importers[] = new Air_WP_Sync_Importer( $importer_post );
-		}
-	}
-
-	/**
-	 * Enable plugin updates
-	 */
-	protected function load_updater() {
-		// To support auto-updates, this needs to run during the wp_version_check cron job for privileged users.
-		$doing_cron = defined( 'DOING_CRON' ) && DOING_CRON;
-		if ( current_user_can( 'manage_options' ) || $doing_cron ) {
-			// Instantiate self-contained classes.
-			$plugin_updater = new Air_WP_Sync_Updater(
-				AIR_WP_SYNC_WPC_URL,
-				AIR_WP_SYNC_PLUGIN_FILE,
-				array(
-					'version' => AIR_WP_SYNC_VERSION,
-					'license' => $this->options->get( 'license_key' ),
-					'item_id' => AIR_WP_SYNC_WPC_PRODUCT_ID,
-					'author'  => 'WP connect',
-				)
-			);
 		}
 	}
 }
