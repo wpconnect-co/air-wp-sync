@@ -1,6 +1,6 @@
 <?php
 
-namespace Air_WP_Sync_Pro;
+namespace Air_WP_Sync_Free;
 
 use DateTime, DateTimeZone, DateInterval;
 use Exception, TypeError;
