@@ -9,6 +9,9 @@ class Air_WP_Sync_Admin_Connection {
 	/** @var array List of available importers */
 	protected $importers = array();
 
+	/** @var bool Wether we should display max connection notice */
+	protected $display_max_connection = false;
+
 	/**
 	 * Constructor
 	 */
@@ -25,6 +28,8 @@ class Air_WP_Sync_Admin_Connection {
 		add_action( 'wp_insert_post_data', array( $this, 'wp_insert_post_data' ), 10, 2 );
 		add_filter( 'post_updated_messages', array( $this, 'post_updated_messages' ) );
 		add_filter( 'bulk_post_updated_messages', array( $this, 'bulk_post_updated_messages' ), 10, 2 );
+		add_filter( 'redirect_post_location', array( $this, 'redirect_post_location' ), 10, 2 );
+		add_action( 'admin_notices', array( $this, 'admin_notices' ), 10 );
 	}
 
 	/**
@@ -115,6 +120,24 @@ class Air_WP_Sync_Admin_Connection {
 			return $data;
 		}
 
+		// Limit active importers
+		$post_id = $postarr['ID'] ?? 0;
+
+		if ( ! isset( $data['post_status'] ) || $data['post_status'] === 'publish' ) {
+			$importers = get_posts(
+				array(
+					'post_type'      => 'airwpsync-connection',
+					'post_status'    => 'publish',
+					'posts_per_page' => -1,
+					'post__not_in'   => array( $post_id ),
+				)
+			);
+			if ( count( $importers ) > 0 ) {
+				$data['post_status']          = 'draft';
+				$this->display_max_connection = true;
+			}
+		}
+
 		// Update slug
 		if ( array_key_exists( 'post_title', $data ) ) {
 			$data['post_name'] = sanitize_title( $data['post_title'] );
@@ -170,6 +193,38 @@ class Air_WP_Sync_Admin_Connection {
 		);
 
 		return $messages;
+	}
+
+	/**
+	 * Add display max connection parameter to location url
+	 */
+	public function redirect_post_location( $location, $post_id ) {
+		if ( $this->display_max_connection ) {
+			$location = add_query_arg( 'display_max_connection', 1, $location );
+		}
+		return $location;
+	}
+
+	/**
+	 * Display max connection mesage if parameter was added
+	 */
+	public function admin_notices() {
+		// phpcs:ignore
+		if ( ! empty( $_GET['display_max_connection'] ) && '1' === $_GET['display_max_connection'] ) {
+			printf(
+				'<div class="%1$s"><p>%2$s</p></div>',
+				esc_attr( 'notice notice-error' ),
+				wp_kses(
+					__( 'Thank you for using the free version of our plugin! To be able to create as many connections as you want, <a href="https://wpconnect.co/air-wp-sync-plugin/#pro-version" target="_blank">upgrade to Pro version</a>.', 'airwpsync' ),
+					array(
+						'a' => array(
+							'href'   => array(),
+							'target' => array(),
+						),
+					)
+				)
+			);
+		}
 	}
 
 	/**
