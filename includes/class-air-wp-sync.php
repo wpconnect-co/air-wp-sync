@@ -20,7 +20,6 @@ class Air_WP_Sync {
 		add_filter( 'cron_schedules', array( $this, 'add_cron_schedules' ), 100 );
 		add_action( 'activated_plugin', array( $this, 'deactivate_other_instances' ) );
 		add_action( 'pre_current_active_plugins', array( $this, 'plugin_deactivated_notice' ) );
-		add_filter( 'load_textdomain_mofile', array( $this, 'load_textdomain_mofile' ), 10, 2 );
 	}
 
 	/**
@@ -119,17 +118,6 @@ class Air_WP_Sync {
 	 */
 	public function load_textdomain() {
 		load_plugin_textdomain( 'air-wp-sync', false, dirname( AIR_WP_SYNC_BASENAME ) . '/languages' );
-	}
-
-	/**
-	 * Use our own translation files for pro version
-	 */
-	public function load_textdomain_mofile( $mofile, $domain ) {
-		if ( 'air-wp-sync' === $domain && false !== strpos( $mofile, WP_LANG_DIR . '/plugins/' ) ) {
-			$locale = apply_filters( 'plugin_locale', determine_locale(), $domain );
-			$mofile = WP_PLUGIN_DIR . '/' . dirname( plugin_basename( __FILE__ ) ) . '/languages/' . $domain . '-' . $locale . '.mo';
-		}
-		return $mofile;
 	}
 
 	/**
