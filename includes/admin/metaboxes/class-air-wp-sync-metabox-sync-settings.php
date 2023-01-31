@@ -36,7 +36,6 @@ class Air_WP_Sync_Metabox_Sync_Settings {
 	 */
 	public function display( $post ) {
 		$importer        = Air_WP_Sync_Helpers::get_importer_by_id( $this->importers, $post->ID );
-		$webhook_url     = $importer ? get_rest_url( null, 'airwpsync/v1/import/' . $importer->infos()->get( 'hash' ) ) : null;
 		$sync_strategies = $this->get_sync_strategies();
 		$schedules       = $this->get_schedules();
 		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-sync.php';
