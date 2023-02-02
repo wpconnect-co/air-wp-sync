@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Air WP Sync 1.0.1-beta1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/air-wp-sync\n"
-"POT-Creation-Date: 2023-02-02T15:16:56+01:00\n"
-"PO-Revision-Date: 2023-02-02 15:21+0100\n"
+"POT-Creation-Date: 2023-02-02T15:25:07+01:00\n"
+"PO-Revision-Date: 2023-02-02 15:25+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -164,10 +164,14 @@ msgid "Add New"
 msgstr "Ajouter"
 
 #: includes/admin/class-air-wp-sync-admin.php:89
+msgid "Upgrade to pro version"
+msgstr "Passer à la version Pro"
+
+#: includes/admin/class-air-wp-sync-admin.php:90
 msgid "Settings"
 msgstr "Paramètres"
 
-#: includes/admin/class-air-wp-sync-admin.php:114
+#: includes/admin/class-air-wp-sync-admin.php:115
 msgid ""
 "<strong>Air WP Sync:</strong> The following connections are using deprecated "
 "user API key and need to be updated: %s"
