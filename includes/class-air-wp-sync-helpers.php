@@ -86,8 +86,8 @@ class Air_WP_Sync_Helpers {
 
 		$post_types[] = array(
 			'value'   => 'custom',
-			'label'   => __( 'Create new post type...', 'air-wp-sync' ),
-			'enabled' => true,
+			'label'   => __( 'Create new post type... (Pro version)', 'air-wp-sync' ),
+			'enabled' => false,
 		);
 
 		return apply_filters( 'airwpsync/get_post_types', $post_types );
