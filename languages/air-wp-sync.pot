@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-02-08T16:50:25+01:00\n"
+"POT-Creation-Date: 2023-02-08T16:54:12+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.0\n"
 "X-Domain: air-wp-sync\n"
@@ -106,6 +106,10 @@ msgid "%s connection restored from the Trash."
 msgid_plural "%s connections restored from the Trash."
 msgstr[0] ""
 msgstr[1] ""
+
+#: includes/admin/class-air-wp-sync-admin-connection.php:218
+msgid "Thank you for using the Free Version of our plugin! You already have an active connection. To be able to create as many active connections as you want, <a href=\"https://wpconnect.co/air-wp-sync-plugin/#pricing-plan\" target=\"_blank\">Upgrade to Pro Version</a>."
+msgstr ""
 
 #: includes/admin/class-air-wp-sync-admin-connections-list.php:30
 msgid "Last Modified On"
@@ -218,6 +222,13 @@ msgstr ""
 
 #: includes/admin/metaboxes/class-air-wp-sync-metabox-sync-settings.php:51
 msgid "Add"
+msgstr ""
+
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-sync-settings.php:67
+#: includes/class-air-wp-sync-helpers.php:82
+#: includes/class-air-wp-sync-helpers.php:111
+#: includes/destinations/class-air-wp-sync-taxonomy-destination.php:83
+msgid "(Pro version)"
 msgstr ""
 
 #: includes/class-air-wp-sync-helpers.php:89

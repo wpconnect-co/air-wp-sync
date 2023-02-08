@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Air WP Sync 1.2.0-beta1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/air-wp-sync\n"
-"POT-Creation-Date: 2023-02-08T16:50:25+01:00\n"
-"PO-Revision-Date: 2023-02-08 16:50+0100\n"
+"POT-Creation-Date: 2023-02-08T16:54:12+01:00\n"
+"PO-Revision-Date: 2023-02-08 16:55+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -114,6 +114,18 @@ msgid "%s connection restored from the Trash."
 msgid_plural "%s connections restored from the Trash."
 msgstr[0] "%s connexion restaurée depuis la corbeille."
 msgstr[1] "%s connexions restaurées depuis la corbeille."
+
+#: includes/admin/class-air-wp-sync-admin-connection.php:218
+msgid ""
+"Thank you for using the Free Version of our plugin! You already have an "
+"active connection. To be able to create as many active connections as you "
+"want, <a href=\"https://wpconnect.co/air-wp-sync-plugin/#pricing-plan\" "
+"target=\"_blank\">Upgrade to Pro Version</a>."
+msgstr ""
+"Merci d’utiliser la version gratuite de notre plugin ! Vous avez déjà une "
+"connexion active. Pour pouvoir créer autant de connexions actives que vous "
+"le souhaitez, <a href=\"https://wpconnect.co/air-wp-sync-plugin/#pricing-"
+"plan\" target=\"_blank\">passez à la version Pro</a>."
 
 #: includes/admin/class-air-wp-sync-admin-connections-list.php:30
 msgid "Last Modified On"
@@ -240,6 +252,13 @@ msgstr "Ajouter et mettre à jour"
 #: includes/admin/metaboxes/class-air-wp-sync-metabox-sync-settings.php:51
 msgid "Add"
 msgstr "Ajouter"
+
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-sync-settings.php:67
+#: includes/class-air-wp-sync-helpers.php:82
+#: includes/class-air-wp-sync-helpers.php:111
+#: includes/destinations/class-air-wp-sync-taxonomy-destination.php:83
+msgid "(Pro version)"
+msgstr "(Version Pro)"
 
 #: includes/class-air-wp-sync-helpers.php:89
 msgid "Create new post type... (Pro version)"
@@ -779,19 +798,6 @@ msgstr ""
 
 #~ msgid "Convert Airtable rich text formatting"
 #~ msgstr "Convertir le texte riche de Airtable"
-
-#~ msgid ""
-#~ "Thank you for using the free version of our plugin! To be able to create "
-#~ "as many connections as you want, <a href=\"https://wpconnect.co/air-wp-"
-#~ "sync-plugin/#pro-version\" target=\"_blank\">Upgrade to Pro Version</a>."
-#~ msgstr ""
-#~ "Merci d’utiliser la version gratuite de notre plugin ! Pour pouvoir créer "
-#~ "autant de connexions que vous le souhaitez, <a href=\"https://wpconnect."
-#~ "co/air-wp-sync-plugin/#pro-version\" target=\"_blank\">passez à la "
-#~ "version Pro</a>."
-
-#~ msgid "(Pro version, coming soon)"
-#~ msgstr "(Version Pro, à venir)"
 
 #~ msgid "Custom Post Type (Pro version, coming soon)"
 #~ msgstr "Type de publication personnalisé (version Pro, à venir)"
