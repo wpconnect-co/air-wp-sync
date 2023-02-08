@@ -215,7 +215,7 @@ class Air_WP_Sync_Admin_Connection {
 				'<div class="%1$s"><p>%2$s</p></div>',
 				esc_attr( 'notice notice-error' ),
 				wp_kses(
-					__( 'Thank you for using the free version of our plugin! To be able to create as many connections as you want, <a href="https://wpconnect.co/air-wp-sync-plugin/#pro-version" target="_blank">upgrade to Pro version</a>.', 'airwpsync' ),
+					__( 'Thank you for using the free version of our plugin! To be able to create as many connections as you want, <a href="https://wpconnect.co/air-wp-sync-plugin/#pro-version" target="_blank">Upgrade to Pro Version</a>.', 'airwpsync' ),
 					array(
 						'a' => array(
 							'href'   => array(),

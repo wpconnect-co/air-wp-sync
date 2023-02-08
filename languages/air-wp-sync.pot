@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-02-02T15:25:07+01:00\n"
+"POT-Creation-Date: 2023-02-08T16:46:25+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.0\n"
 "X-Domain: air-wp-sync\n"
@@ -157,7 +157,7 @@ msgid "Add New"
 msgstr ""
 
 #: includes/admin/class-air-wp-sync-admin.php:89
-msgid "Upgrade to pro version"
+msgid "Upgrade to Pro Version"
 msgstr ""
 
 #: includes/admin/class-air-wp-sync-admin.php:90
@@ -337,7 +337,7 @@ msgid "Name"
 msgstr ""
 
 #: views/header.php:17
-msgid "👋 Want more features? <strong>Upgrade to Pro version</strong>! 🚀"
+msgid "👋 Want more features? <strong>Upgrade to Pro Version</strong>! 🚀"
 msgstr ""
 
 #: views/metabox-airtable-settings.php:14
