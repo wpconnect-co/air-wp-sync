@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-02-08T16:46:25+01:00\n"
+"POT-Creation-Date: 2023-02-08T16:50:25+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.0\n"
 "X-Domain: air-wp-sync\n"
@@ -136,7 +136,7 @@ msgid "Recurring"
 msgstr ""
 
 #: includes/admin/class-air-wp-sync-admin-connections-list.php:76
-msgid "Instant"
+msgid "Instant via Webhook"
 msgstr ""
 
 #: includes/admin/class-air-wp-sync-admin.php:42
@@ -501,7 +501,7 @@ msgid "Time"
 msgstr ""
 
 #: views/metabox-sync.php:73
-msgid "Instant (Pro version)"
+msgid "Instant via Webhook (Pro version)"
 msgstr ""
 
 #: views/metabox-sync.php:74

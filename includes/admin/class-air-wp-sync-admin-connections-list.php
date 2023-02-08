@@ -73,7 +73,7 @@ class Air_WP_Sync_Admin_Connections_List {
 					}
 				}
 				if ( 'instant' === $importer->config()->get( 'scheduled_sync.type' ) ) {
-					esc_html_e( 'Instant', 'air-wp-sync' );
+					esc_html_e( 'Instant via Webhook', 'air-wp-sync' );
 				}
 				break;
 			case 'sync-date':

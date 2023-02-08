@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Air WP Sync 1.2.0-beta1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/air-wp-sync\n"
-"POT-Creation-Date: 2023-02-08T16:46:25+01:00\n"
-"PO-Revision-Date: 2023-02-08 16:47+0100\n"
+"POT-Creation-Date: 2023-02-08T16:50:25+01:00\n"
+"PO-Revision-Date: 2023-02-08 16:50+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -144,8 +144,8 @@ msgid "Recurring"
 msgstr "Récurrent"
 
 #: includes/admin/class-air-wp-sync-admin-connections-list.php:76
-msgid "Instant"
-msgstr "Instantané"
+msgid "Instant via Webhook"
+msgstr "Instantané via Webhook"
 
 #: includes/admin/class-air-wp-sync-admin.php:42
 #: includes/admin/class-air-wp-sync-admin.php:43 views/header.php:13
@@ -576,8 +576,8 @@ msgid "Time"
 msgstr "Heure"
 
 #: views/metabox-sync.php:73
-msgid "Instant (Pro version)"
-msgstr "Instantané (version Pro)"
+msgid "Instant via Webhook (Pro version)"
+msgstr "Instantané via Webhook (version Pro)"
 
 #: views/metabox-sync.php:74
 msgid ""
@@ -588,6 +588,9 @@ msgstr ""
 "Permet la synchronisation instantanée de votre contenu. Grâce à une "
 "automatisation Airtable, vous pouvez choisir votre propre déclencheur et la "
 "connexion sera mise à jour dès que le webhook ci-dessous sera appelé."
+
+#~ msgid "Instant"
+#~ msgstr "Instantané"
 
 #~ msgid "License successfully activated!"
 #~ msgstr "Licence activée avec succès!"
