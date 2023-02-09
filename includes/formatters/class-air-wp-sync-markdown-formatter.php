@@ -19,7 +19,7 @@ class Air_WP_Sync_Markdown_Formatter {
 	public function format( $value ) {
 		// Fix double backslash esacaping
 		$value = str_replace( '\_', '_', $value );
-		$html  = $this->parsedown->text( $value );
+		$html  = $this->parsedown->setBreaksEnabled(true)->text( $value );
 		return $html;
 	}
 }
