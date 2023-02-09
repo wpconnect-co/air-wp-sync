@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Air WP Sync 1.2.0-beta1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/air-wp-sync\n"
-"POT-Creation-Date: 2023-02-08T16:54:12+01:00\n"
-"PO-Revision-Date: 2023-02-08 16:55+0100\n"
+"POT-Creation-Date: 2023-02-09T14:35:26+01:00\n"
+"PO-Revision-Date: 2023-02-09 14:36+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -179,17 +179,16 @@ msgstr "Ajouter"
 msgid "Upgrade to Pro Version"
 msgstr "Passer à la version Pro"
 
-#: includes/admin/class-air-wp-sync-admin.php:90
-msgid "Settings"
-msgstr "Paramètres"
-
-#: includes/admin/class-air-wp-sync-admin.php:115
+#: includes/admin/class-air-wp-sync-admin.php:114
 msgid ""
-"<strong>Air WP Sync:</strong> The following connections are using deprecated "
-"user API key and need to be updated: %s"
+"<strong>Air WP Sync:</strong> The following connections use API Keys that "
+"will be deprecated. To benefit from all the features of our plugin in a more "
+"secure way, please use a personal access token instead: %s"
 msgstr ""
-"<strong>Air WP Sync:</strong> Les connexions suivantes utilisent une clé API "
-"utilisateur obsolète et doivent être mises à jour : %s"
+"<strong>Air WP Sync:</strong> Les connexions suivantes utilisent des clés "
+"API qui seront bientôt obsolètes. Pour bénéficier de toutes les "
+"fonctionnalités de notre plugin et de manière plus sécurisée, veuillez "
+"utiliser un jeton d’accès personnel à la place: %s"
 
 #: includes/admin/metaboxes/class-air-wp-sync-metabox-field-mapping.php:20
 msgid ""
@@ -607,6 +606,9 @@ msgstr ""
 "Permet la synchronisation instantanée de votre contenu. Grâce à une "
 "automatisation Airtable, vous pouvez choisir votre propre déclencheur et la "
 "connexion sera mise à jour dès que le webhook ci-dessous sera appelé."
+
+#~ msgid "Settings"
+#~ msgstr "Paramètres"
 
 #~ msgid "Instant"
 #~ msgstr "Instantané"

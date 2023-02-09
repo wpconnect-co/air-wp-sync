@@ -111,7 +111,7 @@ class Air_WP_Sync_Admin {
 				$deprecated_key_importers
 			);
 			$list    = implode( ', ', $list );
-			$message = sprintf( __( '<strong>Air WP Sync:</strong> The following connections are using deprecated user API key and need to be updated: %s', 'air-wp-sync' ), $list );
+			$message = sprintf( __( '<strong>Air WP Sync:</strong> The following connections use API Keys that will be deprecated. To benefit from all the features of our plugin in a more secure way, please use a personal access token instead: %s', 'air-wp-sync' ), $list );
 			echo "<div class='notice notice-warning'><p>{$message}</p></div>";
 		}
 	}

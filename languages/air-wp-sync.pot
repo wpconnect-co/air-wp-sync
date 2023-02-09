@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-02-08T16:54:12+01:00\n"
+"POT-Creation-Date: 2023-02-09T14:35:26+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.0\n"
 "X-Domain: air-wp-sync\n"
@@ -164,12 +164,8 @@ msgstr ""
 msgid "Upgrade to Pro Version"
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin.php:90
-msgid "Settings"
-msgstr ""
-
-#: includes/admin/class-air-wp-sync-admin.php:115
-msgid "<strong>Air WP Sync:</strong> The following connections are using deprecated user API key and need to be updated: %s"
+#: includes/admin/class-air-wp-sync-admin.php:114
+msgid "<strong>Air WP Sync:</strong> The following connections use API Keys that will be deprecated. To benefit from all the features of our plugin in a more secure way, please use a personal access token instead: %s"
 msgstr ""
 
 #: includes/admin/metaboxes/class-air-wp-sync-metabox-field-mapping.php:20
