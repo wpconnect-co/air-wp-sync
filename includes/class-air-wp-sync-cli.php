@@ -1,5 +1,9 @@
 <?php
 
+namespace Air_WP_Sync_Free;
+
+use WP_CLI;
+
 class Air_WP_Sync_CLI {
 	/** @var array List of available importers */
 	protected $importers = array();
@@ -25,7 +29,7 @@ class Air_WP_Sync_CLI {
 			$this->importers
 		);
 
-		$formatter = new \WP_CLI\Formatter(
+		$formatter = new WP_CLI\Formatter(
 			$assoc_args,
 			array(
 				'slug',

@@ -1,5 +1,9 @@
 <?php
 
+namespace Air_WP_Sync_Free;
+
+use Exception;
+
 /**
  * Airtable Api Client class
  */
@@ -7,63 +11,67 @@ class Air_WP_Sync_Airtable_Api_Client {
 	/** @var string API Endpoint */
 	protected $endpoint = 'https://api.airtable.com/v0';
 
-	/** @var string App Id */
-	protected $app_id;
-
-	/** @var string API Key */
-	protected $api_key;
+	/** @var string Authentication Token */
+	protected $token;
 
 	/**
 	 * Constructor
 	 */
-	public function __construct( $app_id, $api_key ) {
-		$this->app_id  = $app_id;
-		$this->api_key = $api_key;
+	public function __construct( $token ) {
+		$this->token = $token;
+	}
+
+	/**
+	 * List bases
+	 */
+	public function list_bases( $options = array() ) {
+		return $this->make_api_request( '/meta/bases', $options );
+	}
+
+	/**
+	 * Get tables
+	 */
+	public function get_tables( $base_id ) {
+		return $this->make_api_request( "/meta/bases/$base_id/tables" );
 	}
 
 	/**
 	 * List records
 	 */
-	public function list( $table, $options = array() ) {
-		$query = build_query( $options );
-		// Build Airtable API URL
-		$url = $this->endpoint . "/$this->app_id/$table?$query";
-		// Make API Call
-		$response = wp_remote_get( $url, $this->get_request_args() );
-		return $this->validate_response( $response );
+	public function list_records( $base_id, $table_id, $options = array() ) {
+		return $this->make_api_request( "/$base_id/$table_id", $options );
 	}
 
 	/**
 	 * Get record
 	 */
-	public function get( $table, $record_id, $options = array() ) {
-		$query = build_query( $options );
-		// Build Airtable API URL
-		$url = $this->endpoint . "/$this->app_id/$table/$record_id?$query";
-		// Make API Call
-		$response = wp_remote_get( $url, $this->get_request_args() );
-		return $this->validate_response( $response );
+	public function get_record( $base_id, $table_id, $record_id, $options = array() ) {
+		return $this->make_api_request( "/$base_id/$table_id/$record_id", $options );
 	}
 
 	/**
-	 * Create record
+	 * Create records
 	 */
-	public function create( $table, $data = array() ) {
-		$data = wp_json_encode( array( 'records' => $data ) );
-		if ( false === $data ) {
-			throw new Exception( 'Cannot encode data into json' );
+	public function create_records( $base_id, $table_id, $records ) {
+		return $this->make_api_request( "/$base_id/$table_id", array( 'records' => $records ), 'POST' );
+	}
+
+	/**
+	 * Performs API request
+	 */
+	protected function make_api_request( $url, $data = array(), $type = 'GET' ) {
+		$url = $this->endpoint . $url;
+
+		if ( 'POST' === $type ) {
+			$data = wp_json_encode( $data );
+			if ( false === $data ) {
+				throw new Exception( 'Cannot encode body in JSON' );
+			}
 		}
-		// Build Airtable API URL
-		$url = $this->endpoint . "/$this->app_id/$table";
-		// Make API Call
-		$response = wp_remote_post( $url, $this->get_request_args( array( 'body' => $data ) ) );
+		$args     = $this->get_request_args( array( 'body' => $data ) );
+		$response = 'POST' === $type ? wp_remote_post( $url, $args ) : wp_remote_get( $url, $args );
 		return $this->validate_response( $response );
 	}
-
-	/**
-	 * Update record
-	 */
-	public function update() {}
 
 	/**
 	 * Build request args
@@ -72,7 +80,7 @@ class Air_WP_Sync_Airtable_Api_Client {
 		return array_merge(
 			array(
 				'headers' => array(
-					'Authorization' => 'Bearer ' . $this->api_key,
+					'Authorization' => 'Bearer ' . $this->token,
 					'Content-Type'  => 'application/json',
 				),
 				'timeout' => 15,
@@ -94,7 +102,7 @@ class Air_WP_Sync_Airtable_Api_Client {
 			$body = wp_remote_retrieve_body( $response );
 			$data = json_decode( $body );
 			if ( ! empty( $data->error ) ) {
-				throw new Exception( sprintf( 'Airtable API: %s', ! empty( $data->error->message ) ? $data->error->message : $data->error ) );
+				throw new Exception( sprintf( 'Airtable API: %s', $this->get_error_message( $data ) ) );
 			}
 			throw new Exception( sprintf( 'Airtable API: Received HTTP Error, code %s', $reponse_code ) );
 		}
@@ -105,5 +113,21 @@ class Air_WP_Sync_Airtable_Api_Client {
 			throw new Exception( 'Airtable API: Couldnt decode JSON response' );
 		}
 		return $data;
+	}
+
+	/**
+	 * Get error message from Airtable response
+	 */
+	protected function get_error_message( $data ) {
+		if ( ! empty( $data->error->message ) ) {
+			return $data->error->message;
+		}
+		if ( ! empty( $data->error->type ) ) {
+			return $data->error->type;
+		}
+		if ( is_string( $data->error ) ) {
+			return $data->error;
+		}
+		return 'No error message';
 	}
 }

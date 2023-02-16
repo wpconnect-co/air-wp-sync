@@ -1,9 +1,15 @@
 <?php
 
+namespace Air_WP_Sync_Free;
+
+use WP_CLI;
+
 /**
  * Plugin Main class
  */
+
 class Air_WP_Sync {
+	/** @var array Available importers */
 	protected $importers = array();
 
 	/**
@@ -26,17 +32,27 @@ class Air_WP_Sync {
 
 		// Admin
 		if ( is_admin() ) {
-			new Air_WP_Sync_Admin_Page( $this->importers );
+			new Air_WP_Sync_Admin( $this->importers );
 		}
 
 		// Initalize WP_CLI only in cli mode
 		if ( class_exists( 'WP_CLI' ) ) {
 			WP_CLI::add_command( 'air-wp-sync', new Air_WP_Sync_CLI( $this->importers ) );
 		}
+
+		// Init Sources
+		new Air_WP_Sync_Barcode_Source();
+		new Air_WP_Sync_Collaborator_Source();
+		new Air_WP_Sync_Unsupported_Source();
+
+		// Init Destinations with Formatters
+		new Air_WP_Sync_Post_Destination( new Air_WP_Sync_Markdown_Formatter( new Air_WP_Sync_Parsedown() ), new Air_WP_Sync_Interval_Formatter() );
+		new Air_WP_Sync_Meta_Destination( new Air_WP_Sync_Markdown_Formatter( new Air_WP_Sync_Parsedown() ), new Air_WP_Sync_Attachments_Formatter() );
+		new Air_WP_Sync_Taxonomy_Destination( new Air_WP_Sync_Markdown_Formatter( new Air_WP_Sync_Parsedown() ), new Air_WP_Sync_Terms_Formatter(), new Air_WP_Sync_Interval_Formatter() );
 	}
 
 	/**
-	 * Checks if another version of Air WP Sync is active and deactivates it.
+	 * Checks if another version of Air WP Sync free/pro is active and deactivates it.
 	 * Hooked on `activated_plugin` so other plugin is deactivated when current plugin is activated.
 	 *
 	 * @param string $plugin The plugin being activated.
@@ -72,7 +88,7 @@ class Air_WP_Sync {
 	}
 
 	/**
-	 * Displays a notice when Air WP Sync free or pro is automatically deactivated.
+	 * Displays a notice when either ACF or ACF PRO is automatically deactivated.
 	 */
 	public function plugin_deactivated_notice() {
 		$deactivated_notice_id = (int) get_transient( 'airwpsync_deactivated_notice_id' );
@@ -102,7 +118,30 @@ class Air_WP_Sync {
 	}
 
 	/**
-	 * Init registered modules
+	 * Add custom cron schedules
+	 */
+	public function add_cron_schedules( $schedules ) {
+		return array_merge(
+			$schedules,
+			array(
+				'airwpsync_fiveminutes'   => array(
+					'interval' => 300,
+					'display'  => __( 'Every 5 minutes', 'air-wp-sync' ),
+				),
+				'airwpsync_tenminutes'    => array(
+					'interval' => 600,
+					'display'  => __( 'Every 10 minutes', 'air-wp-sync' ),
+				),
+				'airwpsync_thirtyminutes' => array(
+					'interval' => 1800,
+					'display'  => __( 'Every 30 minutes', 'air-wp-sync' ),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Plugin Setup
 	 */
 	protected function setup() {
 		register_post_type(
@@ -132,26 +171,9 @@ class Air_WP_Sync {
 		);
 	}
 
-	public function add_cron_schedules( $schedules ) {
-		return array_merge(
-			$schedules,
-			array(
-				'airwpsync_fiveminutes'   => array(
-					'interval' => 300,
-					'display'  => __( 'Every 5 minutes', 'air-wp-sync' ),
-				),
-				'airwpsync_tenminutes'    => array(
-					'interval' => 600,
-					'display'  => __( 'Every 10 minutes', 'air-wp-sync' ),
-				),
-				'airwpsync_thirtyminutes' => array(
-					'interval' => 1800,
-					'display'  => __( 'Every 30 minutes', 'air-wp-sync' ),
-				),
-			)
-		);
-	}
-
+	/**
+	 * Load availale importers
+	 */
 	protected function load_importers() {
 		$importer_posts = get_posts(
 			array(

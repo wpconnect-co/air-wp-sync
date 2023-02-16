@@ -1,64 +1,296 @@
 function airWpSyncSettingsHandler() {
     return {
         config: airWpSyncGetConfig(),
+        bases: [],
+        tables: [],
+        views: function() {
+            var views = [];
+            var tableId = this.config.table;
+            if (tableId) {
+                var table = this.tables.find(function(table) {
+                    return table.id == tableId;
+                });
+                if (table) {
+                    views = table.views;
+                }
+            }
+            return views;
+        },
+        fields: function() {
+            var fields = [];
+            var tableId = this.config.table;
+            if (tableId) {
+                var table = this.tables.find(function(table) {
+                    return table.id == tableId;
+                });
+                if (table) {
+                    fields = table.fields;
+                }
+            }
+            return fields;
+        },
         originalConfigJson: JSON.stringify(airWpSyncGetConfig()),
-        addNewField() {
+        originalPostTypeSlug: airWpSyncGetConfig().post_type_slug || '',
+        loadingBases: false,
+        loadingTables: false,
+        validation: {},
+        nonce: document.getElementById('air-wp-sync-ajax-nonce').value,
+        init() {
+            this.loadAirtableBases();
+        },
+        addMappingRow() {
             this.config.mapping.push({
-                airtable: '',
-                wordpress: 'post::post_title',
+                airtable: this.getAirtableFirstOption(),
+                wordpress: this.getWordpressFirstOption(this.getAirtableFirstOption()),
                 options: {},
             });
         },
-        removeField(index) {
+        removeMappingRow(index) {
             this.config.mapping.splice(index, 1);
         },
+        getWordPressOptions(airtableId) {
+            var airtableField = this.fields().find(function(field) {
+                return field.id === airtableId;
+            });
+
+            var self = this;
+            var mappingOptions = {};
+            var defaultMappingOptions = JSON.parse(JSON.stringify(window.airWpSync.mappingOptions));
+
+            // Filter options by post type
+            for (var groupName in defaultMappingOptions) {
+                var group = defaultMappingOptions[groupName];
+                group.options = group.options.filter(function(option) {
+                    return self.isOptionavailable(option.value);
+                });
+                if (group.options.length > 0) {
+                    mappingOptions[groupName] = group;
+                }
+            }
+
+            // Filter options by supported types
+            var airtableType = airtableField ? airtableField.type : '';
+            // Use result type for computed fields (formula, lookup)
+            if (airtableField && airtableField.options && airtableField.options.result && airtableField.options.result.type ) {
+                airtableType = airtableField.options.result.type;
+            }
+            for (var groupName in defaultMappingOptions) {
+                var group = defaultMappingOptions[groupName];
+                group.options = group.options.filter(function(option) {
+                    return option.supported_sources.indexOf(airtableType) > -1
+                });
+                if (group.options.length > 0) {
+                    mappingOptions[groupName] = group;
+                }
+            }
+
+            // Check if some options must be disabled
+            for (var groupName in mappingOptions) {
+                var group = mappingOptions[groupName];
+                group.options.forEach(function(option) {
+                    option.enabled = option.enabled && !self.isOptionDisabled(option);
+                });
+            }
+
+            return mappingOptions;
+        },
+        isOptionavailable(value) {
+            var available = false;
+            var featuresByPostType = window.airWpSync.featuresByPostType || {};
+
+            var postType = this.config.post_type || '';
+            if (postType === 'custom') {
+                var newpostType = this.config.post_type_slug || '';
+                if (newpostType && featuresByPostType.hasOwnProperty(newpostType)) {
+                    postType = newpostType;
+                }
+            }
+
+            var group = value.substring(0, value.indexOf('::'));
+            var feature = value.substring(value.indexOf('::') + 2);
+
+            // Check if feature is available for post type
+            if (featuresByPostType.hasOwnProperty(postType) && featuresByPostType[postType].hasOwnProperty(group) && Array.isArray(featuresByPostType[postType][group])) {
+                available = featuresByPostType[postType][group].indexOf(feature) > -1;
+            }
+
+            return available;
+        },
+        isOptionDisabled(option) {
+            if (option.allow_multiple) {
+                return false;
+            }
+            return this.config.mapping.reduce(function(result, current) {
+                return current.wordpress && current.wordpress === option.value ? true : result;
+            }, false);
+        },
+        getAirtableFirstOption() {
+            return this.fields().length > 0 ? this.fields()[0].id : '';
+        },
+        getWordpressFirstOption(airtableId) {
+            var optionGroups = this.getWordPressOptions(airtableId);
+            for (group in optionGroups) {
+                var option = optionGroups[group].options.reduce(function(result, option) {
+                    return !result && option.enabled ? option : result;
+                }, false);
+                if (option) {
+                    return option.value;
+                }
+            }
+            return false;
+        },
+        updateWordpressOption(field) {
+            field.wordpress = null;
+            field.wordpress = this.getWordpressFirstOption(field.airtable);
+        },
         getValidationCssClass(key) {
-            if (this.config.validation[key]) {
-                if (this.config.validation[key].status === 'success') {
+            if (key === 'post_type_slug') {
+                var reservedSlugs = window.airWpSync.reservedCptSlugs || Array();
+                if (this.config.hasOwnProperty('post_type_slug') && !this.config.post_type_slug.match(/^[a-z0-9-_]+$/)) {
+                    return 'form-invalid form-invalid-character';
+                }
+                if (this.config.hasOwnProperty('post_type_slug') && this.config.post_type_slug !== this.originalPostTypeSlug && reservedSlugs.indexOf(this.config.post_type_slug) > -1) {
+                    return 'form-invalid';
+                }
+            }
+            if (this.validation[key]) {
+                if (this.validation[key].valid === true) {
                     return 'dashicons-before dashicons-yes-alt';
                 }
-                if (this.config.validation[key].status === 'error') {
+                if (this.validation[key].valid === false) {
                     return 'dashicons-before dashicons-dismiss';
                 }
             }
             return '';
         },
         configHasChanged() {
-            var config = JSON.parse(JSON.stringify(this.config));
-            delete config.validation;
-            var originalConfig = JSON.parse(this.originalConfigJson);
-            delete originalConfig.validation;
-            return JSON.stringify(config) !== JSON.stringify(originalConfig);
+            return JSON.stringify(this.config) !== this.originalConfigJson;
         },
-        checkAirtableSettings(e) {
-            this.config.validation.apiKey = { status: null };
-            this.config.validation.appId = { status: null };
-            this.config.validation.table = { status: null };
+        loadAirtableBases() {
+            var self = this;
+            if (this.config.api_key) {
+                this.loadingBases = true;
+                this.loadingTables = true;
+                var data = {
+                    'action': 'air_wp_sync_get_airtable_bases',
+                    'nonce': this.nonce,
+                    'apiKey': this.config.api_key,
+                };
+                jQuery.post(window.ajaxurl, data, function(response) {
+                    if (response.success) {
+                        self.bases = response.data.bases;
+
+                        // Preselect first base and load tables
+                        if (!self.config.app_id && self.bases.length > 0) {
+                            self.config.app_id = self.bases[0].id;
+                        }
+                        // Mark api key as valid
+                        self.validation.apiKey = {
+                            valid: true,
+                            message: '',
+                        };
+                        // Now load tables from base
+                        self.loadAirtableTables();
+                    }
+                    else {
+                        // Mark api key as invalid
+                        self.validation.apiKey = {
+                            valid: false,
+                            message: response.data.error,
+                        };
+                        // Empty bases and tables
+                        self.bases = [];
+                        self.tables = [];
+                    }
+                    self.loadingBases = false;
+                    self.loadingTables = false;
+                });
+            }
+        },
+        loadAirtableTables() {
+            var self = this;
+            if (this.config.api_key && this.config.app_id) {
+                this.loadingTables = true;
+                var data = {
+                    'action': 'air_wp_sync_get_airtable_tables',
+                    'nonce': this.nonce,
+                    'apiKey': this.config.api_key,
+                    'appId': this.config.app_id,
+                };
+                jQuery.post(window.ajaxurl, data, function(response) {
+                    if (response.success) {
+                        self.tables = response.data.tables;
+                    }
+                    else {
+                        self.tables = [];
+                    }
+                    // check if config.table matches one of the tables
+                    var currentTable = null;
+                    if (self.config.table && self.tables.length > 0) {
+                        var currentTable = self.tables.find(function(table) {
+                            return table.id == self.config.table;
+                        });
+                    }
+                    // Preselect first table if no match
+                    if (!currentTable && self.tables.length > 0) {
+                        self.config.table = self.tables[0].id;
+                        self.config.view = null;
+                        self.config.mapping = [];
+                    }
+                    else {
+                        // Migrate from before meta API
+                        self.config.mapping.forEach(function(mapping, i) {
+                            if (self.fields().length > 0) {
+                                self.fields().forEach(function(f) {
+                                    if (f.name === mapping.airtable) {
+                                        self.config.mapping[i].airtable = f.id;
+                                    }
+                                });
+                            }
+                        });
+
+                    }
+                    self.loadingTables = false;
+                    self.checkFormulaFilter();
+                });
+            }
+        },
+        onTableChange() {
+            this.config.view = null;
+            this.config.mapping = [];
+            this.checkFormulaFilter();
+        },
+        checkFormulaFilter() {
+            this.validation.formulaFilter = {};
 
             self = this;
-            if (this.config.api_key && this.config.app_id && this.config.table) {
+            if (this.config.api_key && this.config.app_id && this.config.table && this.config.formula_filter) {
                 var data = {
-                    'action': 'air_wp_sync_check_airtable_settings',
-                    'nonce': document.getElementById('air-wp-sync-check-airtable-settings-nonce').value,
+                    'action': 'air_wp_sync_check_formula_filter',
+                    'nonce': this.nonce,
                     'apiKey': this.config.api_key,
                     'appId': this.config.app_id,
                     'table': this.config.table,
+                    'view': this.config.view,
+                    'formulaFilter': this.config.formula_filter,
                 };
                 jQuery.post(window.ajaxurl, data, function(response) {
-                    document.getElementById('air-wp-sync-check-airtable-settings-nonce').value = response.data.nonce;
                     if (response.success) {
-                        self.config.validation.apiKey = { status: 'success' };
-                        self.config.validation.appId = { status: 'success' };
-                        self.config.validation.table = { status: 'success' };
+                        // Mark formula filter as invalid
+                        self.validation.formulaFilter = {
+                            valid: true,
+                        };
                     }
                     else {
-                        jQuery.each(response.data.fields, function(i, field) {
-                            self.config.validation[field] = { status: 'error' };
-                        });
+                        // Mark formula filter as invalid
+                        self.validation.formulaFilter = {
+                            valid: false,
+                            message: response.data.error,
+                        };
                     }
                 });
             }
-        } 
+        },
     }
 }
 
@@ -95,9 +327,9 @@ function airWpSyncGetConfig() {
     function init() {
         $nonceField = $('#air-wp-sync-trigger-update-nonce');
   
-        var $button = $('#air-wp-sync-import-button');
-        var $feedback = $('#air-wp-sync-import-feedback');
-        var $infos = $('#air-wp-sync-import-stats');
+        var $button = $('#airwpsync-import-button');
+        var $feedback = $('#airwpsync-import-feedback');
+        var $infos = $('#airwpsync-import-stats');
 
         originalConfigJson = JSON.stringify(airWpSyncGetConfig());
 
@@ -110,7 +342,6 @@ function airWpSyncGetConfig() {
                 'importer': $(this).data('importer'),
             };
             $.post(window.ajaxurl, data, function(response) {
-                $nonceField.val(response.data.nonce);
                 $button.removeClass('loading').removeAttr('disabled');
                 $feedback.html(response.data.feedback);
                 $infos.html(response.data.infosHtml);
@@ -126,6 +357,16 @@ function airWpSyncGetConfig() {
 
         $('#delete-action').on('click', function() {
             $(window).off('beforeunload', beforeUnload);
+
+            var postType = airWpSyncGetConfig().post_type || '';
+            if (postType === 'custom') {
+                if (confirm(window.airWpSyncI18n.deleteActionConfirmation || 'You have a Custom Post Type declared using this connection. Are you sure to delete it?')) {
+                    return true;
+                }
+                else {
+                    return false;
+                }
+            }
         })
         $('#post').on('submit', function() {
             $(window).off('beforeunload', beforeUnload);
@@ -179,7 +420,7 @@ function airWpSyncGetConfig() {
             }
         });
 
-        $('#airwpsync-alpine-container').on('input', '.form-required', function() {
+        $('#airwpsync-alpine-container').on('focus', '.form-required input, .form-required select', function() {
             $(this).parents('.form-required').removeClass('form-invalid');
         });
 
@@ -189,7 +430,7 @@ function airWpSyncGetConfig() {
             var $fields = $('#airwpsync-alpine-container .form-required').find('input, select');
             $fields.parents('.form-required').removeClass('form-invalid');
             $fields.each(function() {
-                var inputvalid = $(this).val().trim() !== '';
+                var inputvalid = this.value !== null && this.value .trim() !== '';
                 if (!inputvalid) {
                     formValid = false;
                     $notice.show();

@@ -9,49 +9,70 @@ if ( ! defined( 'WPINC' ) ) {
 <table class="form-table">
     <thead>
         <tr>
-            <th><?php _e( 'Airtable Field', 'air-wp-sync' ); ?></th>
-            <th><?php _e( 'Import As', 'air-wp-sync' ); ?></th>
+            <th>
+                <span><?php esc_html_e( 'Airtable Field', 'air-wp-sync' ); ?></span>
+                <span class="airwpsync-required" aria-hidden="true">*</span>
+                <span class="screen-reader-text"><?php esc_html_e( '(required)', 'air-wp-sync' ); ?></span>
+            </th>
+            <th>
+            <span><?php esc_html_e( 'Import As', 'air-wp-sync' ); ?></span>
+                <span class="airwpsync-required" aria-hidden="true">*</span>
+                <span class="screen-reader-text"><?php esc_html_e( '(required)', 'air-wp-sync' ); ?></span>
+            </th>
             <th class="col-actions"></th>
         </tr>
     </thead>
-    <tbody>
+    <tbody x-init="Sortable.create($el, {handle: '.btn-sort'})">
         <template x-if="config.mapping.length == 0">
             <tr>
                 <td colspan="3">
-                    <div class="no-mapping"><?php _e( 'Click the <strong>+ Add Field</strong> button to create your first field.', 'air-wp-sync' ); ?></div>
+                    <div class="no-mapping"><?php echo wp_kses( __( 'Click the <strong>+ Add Field</strong> button to create your first field.', 'air-wp-sync' ), array( 'strong' => array() ) ); ?></div>
                 </td>
             </tr>
         </template>
         <template x-for="(field, index) in config.mapping" :key="index">
             <tr>
                 <td>
-                    <div class="air-wp-sync-field form-required">
-                        <label><?php _e( 'Airtable Field', 'air-wp-sync' ); ?></label>
-                        <input x-model="field.airtable" type="text" name="airtable[]" class="regular-text ltr">
+                    <div class="airwpsync-field form-required">
+                        <label>
+                            <span><?php esc_html_e( 'Airtable Field', 'air-wp-sync' ); ?></span>
+                            <span class="airwpsync-required" aria-hidden="true">*</span>
+                            <span class="screen-reader-text"><?php esc_html_e( '(required)', 'air-wp-sync' ); ?></span>
+                        </label>
+                        <select name="airtable[]" x-model="field.airtable" class="regular-text ltr" :disabled="fields().length === 0 || loadingTables" @change="updateWordpressOption(field)">
+                            <template x-show="!loadingTables" x-for="f in fields" :key="f.id">
+                                <option :value="f.id" :selected="f.id === field.airtable" x-html="loadingTables ? '' : f.name"></option>
+                            </template>
+                        </select>
                     </div>
-                    <div class="air-wp-sync-field">
-                        <label><input type="checkbox" x-model="field.markdown"> <?php _e( 'Convert Airtable rich text formatting', 'air-wp-sync' ); ?></label>
-                    </div>
+                    <?php do_action( 'airwpsync/metabox_mapping_airtable_after' ); ?>
                 </td>
                 <td>
-                    <div class="air-wp-sync-field">
-                        <label><?php _e( 'Import As', 'air-wp-sync' ); ?></label>
-                        <select x-model="field.wordpress" type="text" name="wordpress[]" class="regular-text ltr">
-                            <?php foreach( $wp_fields as $optgroup ) : ?>
-                                <optgroup label="<?php echo esc_attr( $optgroup['label'] ); ?>">
-                                    <?php foreach( $optgroup['options'] as $option ) : ?>
-                                        <option value="<?php echo esc_attr( $option['value'] ); ?>" <?php echo !$option['enabled'] ? 'disabled="disabled"' : '' ?>><?php echo esc_attr( $option['label'] ); ?></option>
-                                    <?php endforeach; ?>
+                    <div class="airwpsync-field form-required">
+                        <label>
+                            <span><?php esc_html_e( 'Import As', 'air-wp-sync' ); ?></span>
+                            <span class="airwpsync-required" aria-hidden="true">*</span>
+                            <span class="screen-reader-text"><?php esc_html_e( '(required)', 'air-wp-sync' ); ?></span>
+                        </label>
+                        <select name="wordpress[]" x-model="field.wordpress" class="regular-text ltr">
+                            <template x-for="group in getWordPressOptions(field.airtable)">
+                                <optgroup :label="group.label">
+                                    <template x-for="option in group.options">
+                                        <option :value="option.value" :selected="option.value === field.wordpress" :disabled="!option.enabled" x-text="option.label"></option>
+                                    </template>
                                 </optgroup>
-                            <?php endforeach; ?>
+                            </template>
                         </select>
                     </div>
                     <?php do_action( 'airwpsync/metabox_mapping_wordpress_after' ); ?>
                 </td>
                 <td class="col-actions">
-                    <button type="button" class="btn btn-remove" @click="removeField(index)">
+                    <button type="button" class="btn btn-sort dashicons-before dashicons-menu">
+                        <span class="screen-reader-text"><?php esc_html_e( 'Sort', 'air-wp-sync' ); ?></span>
+                    </button>
+                    <button type="button" class="btn btn-remove" @click="removeMappingRow(index)">
                         <span class="btn-remove-close-icon" aria-hidden="true">&times;</span>
-                        <span class="screen-reader-text"><?php _e( 'Remove', 'air-wp-sync' ); ?></span>
+                        <span class="screen-reader-text"><?php esc_html_e( 'Remove', 'air-wp-sync' ); ?></span>
                     </button>
                 </td>
             </tr>
@@ -63,8 +84,8 @@ if ( ! defined( 'WPINC' ) ) {
     <tfoot>
         <tr>
             <td colspan="3">
-                <button type="button" class="button button-primary button-large" @click="addNewField()">
-                    <span><?php _e( '+ Add Field', 'air-wp-sync' ); ?></span>
+                <button type="button" class="button button-primary button-large" @click="addMappingRow()">
+                    <span><?php esc_html_e( '+ Add Field', 'air-wp-sync' ); ?></span>
                 </button>
             </td>
         </tr>

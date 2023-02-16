@@ -1,5 +1,7 @@
 <?php
 
+namespace Air_WP_Sync_Free;
+
 #
 #
 # Parsedown
@@ -813,6 +815,9 @@ class Air_WP_Sync_Parsedown
 
     protected function blockSetextHeader($Line, array $Block = null)
     {
+        // EDIT: dont use alternative heading
+        return;
+
         if ( ! isset($Block) or $Block['type'] !== 'Paragraph' or isset($Block['interrupted']))
         {
             return;

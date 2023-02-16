@@ -1,108 +1,69 @@
 <?php
 
+namespace Air_WP_Sync_Free;
+
+use WP_Error;
+
 /**
- * Atachment Source
+ * Attachments Formatter
  */
-class Air_WP_Sync_Attachment_Source {
-	protected $importer = null;
-
-	protected $attachment_ids = array();
+class Air_WP_Sync_Attachments_Formatter {
+	/* @var Air_WP_Sync_Importer */
+	protected $importer;
 
 	/**
-	 * Constructor
+	 * Format source value
 	 */
-	public function __construct() {
-		add_filter( 'airwpsync/import_record_fields', array( $this, 'convert_fields' ), 20, 2 );
-		add_action( 'airwpsync/import_record_after', array( $this, 'set_attachments_parent' ), 10, 4 );
-	}
-
-	public function convert_fields( $fields, $importer ) {
+	public function format( $value, $importer, $post_id = null ) {
 		$this->importer = $importer;
-		foreach ( $fields as &$field ) {
-			if ( is_array( $field ) && count( $field ) > 0 && is_array( $field[0] ) && array_key_exists( 'filename', $field[0] ) ) {
-				// Attachment
-				$field                = $this->import_medias( $field );
-				$this->attachment_ids = $field;
-			}
-		}
-		return $fields;
-	}
 
-	public function set_attachments_parent( $settings, $fields, $record, $post_id ) {
-		foreach ( $this->attachment_ids as $attachment_id ) {
-			wp_update_post(
-				array(
-					'ID'          => $attachment_id,
-					'post_parent' => $post_id,
-				)
-			);
+		if ( empty( $value ) ) {
+			return array();
 		}
-		$this->attachment_ids = array();
-	}
 
-	/**
-	 * Import medias
-	 */
-	protected function import_medias( $medias, $date = null ) {
 		// Make sure we have an array of medias
-		$medias         = ! is_array( $medias ) ? array( $medias ) : $medias;
+		$medias         = ! is_array( $value ) ? array( $value ) : $value;
 		$attachment_ids = array();
 		foreach ( $medias as $media ) {
-			// Convert single url medias to object
-			if ( is_string( $media ) ) {
-				$media = (object) array(
-					'id'       => $media,
-					'url'      => $media,
-					'filename' => $media,
-				);
-			}
-			$attachment_id = $this->get_object_id_from_record_id( $media['id'], 'attachment' );
+			$attachment_id = $this->get_object_id_from_record_id( $media->id, 'attachment' );
 			if ( ! $attachment_id || $this->needs_update( $attachment_id, $media ) ) {
-				$attachment_id = $this->import_media( $media, $date );
+				$attachment_id = $this->import_media( $media, $post_id );
 			}
 
 			if ( false !== $attachment_id ) {
 				$attachment_ids[] = $attachment_id;
 			}
 		}
-		return $attachment_ids;
-	}
 
-	/**
-	 * Log
-	 */
-	protected function log( $message, $level = 'log' ) {
-		if ( $this->importer ) {
-			$this->importer->log( $message, $level );
-		}
+		return $attachment_ids;
 	}
 
 	/**
 	 * Import a media
 	 */
-	protected function import_media( $media, $date = null ) {
-		$this->log( sprintf( '- Import media %s', $media['id'] ) );
+	protected function import_media( $media, $post_id = null ) {
+		$this->log( sprintf( '- Import media %s', $media->id ) );
 		$media_metas = array(
-			'_air_wp_sync_record_id'  => $media['id'],
+			'_air_wp_sync_record_id'  => $media->id,
 			'_air_wp_sync_hash'       => $this->generate_hash( $media ),
 			'_air_wp_sync_updated_at' => gmdate( 'Y-m-d H:i:s' ),
 		);
 		// Check if media already exists
-		$attachment_id = $this->get_object_id_from_record_id( $media['id'], 'attachment' );
+		$attachment_id = $this->get_object_id_from_record_id( $media->id, 'attachment' );
 		// If not, create it
 		if ( ! $attachment_id ) {
-			$this->log( sprintf( '- Create media %s', $media['id'] ) );
+			$this->log( sprintf( '- Create media %s', $media->id ) );
 			$media_data = array(
-				'post_date'   => $date,
-				'post_title'  => $media['filename'],
+				'post_title'  => $media->filename,
 				'post_author' => 0,
+				'post_parent' => $post_id,
 			);
 
-			$filename = $media['filename'];
+			$filename = $media->filename;
 
 			// Force file extension from type field
-			if ( ! empty( $media['type'] ) ) {
-				$new_filename = pathinfo( sanitize_file_name( $media['filename'] ), PATHINFO_FILENAME );
+			if ( ! empty( $media->type ) ) {
+				$new_filename = pathinfo( sanitize_file_name( $media->filename ), PATHINFO_FILENAME );
 				$mime_to_ext  = apply_filters(
 					'getimagesize_mimes_to_exts',
 					array(
@@ -115,12 +76,12 @@ class Air_WP_Sync_Attachment_Source {
 					)
 				);
 				// Get file extension from type
-				if ( ! empty( $mime_to_ext[ $media['type'] ] ) ) {
-					$extension = $mime_to_ext[ $media['type'] ];
+				if ( ! empty( $mime_to_ext[ $media->type ] ) ) {
+					$extension = $mime_to_ext[ $media->type ];
 					$filename  = "$new_filename.$extension";
 				}
 			}
-			$result = $this->fetch_media( $media['url'], $filename, null, $media_data );
+			$result = $this->fetch_media( $media->url, $filename, null, $media_data );
 			if ( is_wp_error( $result ) ) {
 				$this->log( sprintf( '- ERROR: %s', $result->get_error_message() ) );
 			} else {
@@ -241,6 +202,13 @@ class Air_WP_Sync_Attachment_Source {
 	protected function generate_hash( $record ) {
 		return md5( wp_json_encode( $record ) );
 	}
-}
 
-new Air_WP_Sync_Attachment_Source();
+	/**
+	 * Log
+	 */
+	protected function log( $message, $level = 'log' ) {
+		if ( $this->importer ) {
+			$this->importer->log( $message, $level );
+		}
+	}
+}
