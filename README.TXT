@@ -101,6 +101,11 @@ If you need some assistance, open a ticket on our Support center at [https://sup
 
 == Changelog ==
 
+= 1.2.0 =
+- Feature: add Meta API support for better field mapping and field type autodetection
+- Feature: Refreshed UI
+- Fix: Markdown to HTML conversion
+
 = 1.1.1 =
 - Release of the pro version
 
