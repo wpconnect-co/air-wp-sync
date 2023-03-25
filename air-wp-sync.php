@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Air WP Sync Pro - Airtable to WordPress
+ * Plugin Name: Air WP Sync - Airtable to WordPress
  * Plugin URI: https://wpconnect.co/air-wp-sync-plugin/
  * Description: Swiftly sync Airtable to your WordPress website!
  * Version: 1.1.0
