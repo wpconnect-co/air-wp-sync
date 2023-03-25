@@ -322,36 +322,37 @@ function airWpSyncGetConfig() {
 
 (function($) {
     var $nonceField;
+    var $importButton;
+    var $cancelButton;
+    var $feedback;
+    var $infos;
     var originalConfigJson;
+    var timeout;
 
     function init() {
         $nonceField = $('#air-wp-sync-trigger-update-nonce');
-  
-        var $button = $('#airwpsync-import-button');
-        var $feedback = $('#airwpsync-import-feedback');
-        var $infos = $('#airwpsync-import-stats');
+        $importButton = $('#airwpsync-import-button');
+        $cancelButton = $('#airwpsync-cancel-button');
+        $feedback = $('#airwpsync-import-feedback');
+        $infos = $('#airwpsync-import-stats');
 
         originalConfigJson = JSON.stringify(airWpSyncGetConfig());
 
-        $button.on('click', function() {
-            $button.addClass('loading').attr('disabled', 'disabled');
-            $feedback.html('');
-            var data = {
-                'action': 'air_wp_sync_trigger_update',
-                'nonce': $nonceField.val(),
-                'importer': $(this).data('importer'),
-            };
-            $.post(window.ajaxurl, data, function(response) {
-                $button.removeClass('loading').removeAttr('disabled');
-                $feedback.html(response.data.feedback);
-                $infos.html(response.data.infosHtml);
-                setTimeout(function() {
-                    $feedback.fadeOut();
-                }, 6000);
-            }).fail(function() {
-                $button.removeClass('loading').removeAttr('disabled');
-            });
+        $importButton.on('click', function() {
+            var importerId = $(this).data('importer');
+            triggerUpdate(importerId);
         });
+
+        $cancelButton.on('click', function() {
+            var importerId = $importButton.data('importer');
+            cancelImport(importerId);
+        });
+
+        if ($importButton.hasClass('loading')) {
+            $importButton.attr('disabled', 'disabled');
+            var importerId = $importButton.data('importer');
+            getProgress(importerId);
+        }
 
         $(window).on('beforeunload', beforeUnload);
 
@@ -373,6 +374,84 @@ function airWpSyncGetConfig() {
         })
     }
 
+    function triggerUpdate(importerId) {
+        clearTimeout(timeout);
+        $importButton.addClass('loading').attr('disabled', 'disabled');
+        $feedback.html(window.airWpSyncI18n.startingUpdate || 'In progress...').show();
+        var data = {
+            'action': 'air_wp_sync_trigger_update',
+            'nonce': $nonceField.val(),
+            'importer': importerId,
+        };
+        $.post(window.ajaxurl, data, function(response) {
+            $feedback.html(response.data.feedback);
+            if (response.success) {
+                getProgress(importerId);
+            }
+            else {
+                $importButton.removeClass('loading').removeAttr('disabled');
+                $infos.html(response.data.infosHtml);
+                timeout = setTimeout(function() {
+                    $feedback.fadeOut();
+                }, 6000);
+            }
+        }).fail(function() {
+            $importButton.removeClass('loading').removeAttr('disabled');
+        });
+    }
+
+    function cancelImport(importerId) {
+        clearTimeout(timeout);
+        $importButton.removeClass('loading').removeAttr('disabled');
+        $cancelButton.addClass('loading').attr('disabled', 'disabled');
+        $feedback.html(window.airWpSyncI18n.canceling || 'Canceling...').show();
+        var data = {
+            'action': 'air_wp_sync_cancel_import',
+            'nonce': $nonceField.val(),
+            'importer': importerId,
+        };
+        $.post(window.ajaxurl, data, function(response) {
+            $feedback.html(response.data.feedback);
+            $cancelButton.removeClass('loading').removeAttr('disabled').hide();
+            $infos.html(response.data.infosHtml);
+            timeout = setTimeout(function() {
+                $feedback.fadeOut();
+            }, 6000);
+        }).fail(function() {
+            $cancelButton.removeClass('loading').removeAttr('disabled');
+        });
+    }
+
+    function getProgress(importerId) {
+        if (!$importButton.hasClass('loading')) {
+            return;
+        }
+        $cancelButton.show();
+        var data = {
+            'action': 'air_wp_sync_get_progress',
+            'nonce': $nonceField.val(),
+            'importer': importerId,
+        };
+        $.post(window.ajaxurl, data, function(response) {
+            $feedback.html(response.data.feedback);
+            if (response.data.infosHtml || !response.success) {
+                $importButton.removeClass('loading').removeAttr('disabled');
+                $cancelButton.removeClass('loading').removeAttr('disabled').hide();
+                $infos.html(response.data.infosHtml);
+                timeout = setTimeout(function() {
+                    $feedback.fadeOut();
+                }, 6000);
+            }
+            else {
+                setTimeout(function() {
+                    getProgress(importerId);
+                }, 3000);
+            }
+
+        }).fail(function() {
+            $importButton.removeClass('loading').removeAttr('disabled');
+        });
+    }
 
     function beforeUnload() {
         if ( originalConfigJson !== $('[name="content"]').val() ) {

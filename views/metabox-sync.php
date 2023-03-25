@@ -68,11 +68,20 @@ if ( ! defined( 'WPINC' ) ) {
                     </div>
                 </div>
 
-                <label style="color: #aaa;">
-                    <input name="airwpsync::scheduled_sync::type" type="radio" disabled="disabled" />
-                    <span><?php _e( 'Instant via Webhook (Pro version)', 'air-wp-sync' ); ?></span>
+                <label>
+                    <input name="airwpsync::scheduled_sync::type" type="radio" value="instant" x-model="config.scheduled_sync.type" />
+                    <span><?php esc_html_e( 'Instant via Webhook', 'air-wp-sync' ); ?></span>
                     <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__( 'Enables instant synchronization of your content. Using an Airtable automation, you can choose your own trigger and the connection will be updated as soon as the webhook url below is called.', 'air-wp-sync') ?>">?</span>
                 </label>
+                <div class="airwpsync-field" x-show="config.scheduled_sync.type === 'instant'">
+                    <?php if ( $webhook_url ) : ?>
+                        <label for="webhook_url"><?php esc_html_e( 'Webhook URL', 'air-wp-sync' ); ?></label>
+                        <input class="regular-text code" type="url" name="webhook_url" value="<?php echo esc_attr( $webhook_url ); ?>"/>
+                        <p class="description"><?php echo wp_kses( __( 'To create an automation and call a webhook, <a href="https://wpconnect.co/blog/create-airtable-automation" target="_blank">click here</a>', 'air-wp-sync' ), array( 'a' => array( 'href' => true, 'target' => true ) ) ); ?></p>
+                    <?php else : ?>
+                        <p><?php esc_html_e( 'Webhook URL will be available once you have saved this connection.', 'air-wp-sync' ); ?></p>
+                    <?php endif; ?>
+                </div>
             </fieldset>
         </td>
     </tr>

@@ -1,6 +1,6 @@
 <?php
 
-namespace Air_WP_Sync_Free;
+namespace Air_WP_Sync_Pro;
 
 /**
  * Helper functions
@@ -61,8 +61,6 @@ class Air_WP_Sync_Helpers {
 			'nf_sub',
 		);
 
-		$enabled = array( 'page', 'post' );
-
 		$post_types = array();
 
 		$wp_post_types = get_post_types( null, 'objects' );
@@ -79,15 +77,15 @@ class Air_WP_Sync_Helpers {
 
 			$post_types[] = array(
 				'value'   => $wp_post_type->name,
-				'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled, true ) ? ' ' . __( '(Pro version)', 'air-wp-sync' ) : '' ),
-				'enabled' => in_array( $wp_post_type->name, $enabled, true ),
+				'label'   => $wp_post_type->labels->singular_name,
+				'enabled' => true,
 			);
 		}
 
 		$post_types[] = array(
 			'value'   => 'custom',
-			'label'   => __( 'Create new post type... (Pro version)', 'air-wp-sync' ),
-			'enabled' => false,
+			'label'   => __( 'Create new post type...', 'air-wp-sync' ),
+			'enabled' => true,
 		);
 
 		return apply_filters( 'airwpsync/get_post_types', $post_types );
@@ -97,7 +95,6 @@ class Air_WP_Sync_Helpers {
 	 * Get post stati
 	 */
 	public static function get_post_stati() {
-		$whitelist     = array( 'publish', 'future', 'draft', 'pending', 'trash', 'private' );
 		$post_stati    = array();
 		$wp_post_stati = get_post_stati(
 			array( 'internal' => false ),
@@ -105,11 +102,10 @@ class Air_WP_Sync_Helpers {
 		);
 
 		foreach ( $wp_post_stati as $wp_post_status ) {
-			$enabled      = in_array( $wp_post_status->name, $whitelist, true );
 			$post_stati[] = array(
 				'value'   => $wp_post_status->name,
-				'label'   => $wp_post_status->label . ( ! $enabled ? ' ' . __( '(Pro version)', 'air-wp-sync' ) : '' ),
-				'enabled' => $enabled,
+				'label'   => $wp_post_status->label,
+				'enabled' => true,
 			);
 		}
 		return apply_filters( 'airwpsync/get_post_stati', $post_stati );

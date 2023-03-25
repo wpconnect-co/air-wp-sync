@@ -1,6 +1,6 @@
 <?php
 
-namespace Air_WP_Sync_Free;
+namespace Air_WP_Sync_Pro;
 
 /**
  * Admin Connection
@@ -8,9 +8,6 @@ namespace Air_WP_Sync_Free;
 class Air_WP_Sync_Admin_Connection {
 	/** @var array List of available importers */
 	protected $importers = array();
-
-	/** @var bool Wether we should display max connection notice */
-	protected $display_max_connection = false;
 
 	/**
 	 * Constructor
@@ -28,8 +25,6 @@ class Air_WP_Sync_Admin_Connection {
 		add_action( 'wp_insert_post_data', array( $this, 'wp_insert_post_data' ), 10, 2 );
 		add_filter( 'post_updated_messages', array( $this, 'post_updated_messages' ) );
 		add_filter( 'bulk_post_updated_messages', array( $this, 'bulk_post_updated_messages' ), 10, 2 );
-		add_filter( 'redirect_post_location', array( $this, 'redirect_post_location' ), 10, 2 );
-		add_action( 'admin_notices', array( $this, 'admin_notices' ), 10 );
 	}
 
 	/**
@@ -62,15 +57,17 @@ class Air_WP_Sync_Admin_Connection {
 	public function register_styles_scripts() {
 		$screen = get_current_screen();
 		if ( is_object( $screen ) && 'airwpsync-connection' === $screen->id ) {
-			wp_enqueue_script( 'air-wp-sync-alpine', plugins_url( 'assets/js/alpinejs@3.10.2.min.js', AIR_WP_SYNC_PLUGIN_FILE ), false, AIR_WP_SYNC_VERSION, false );
-			wp_enqueue_script( 'air-wp-sync-sortable', plugins_url( 'assets/js/Sortable.min.js', AIR_WP_SYNC_PLUGIN_FILE ), false, AIR_WP_SYNC_VERSION, false );
-			wp_enqueue_script( 'air-wp-sync-admin', plugins_url( 'assets/js/admin-page.js', AIR_WP_SYNC_PLUGIN_FILE ), array( 'air-wp-sync-alpine', 'air-wp-sync-sortable', 'jquery-ui-tooltip' ), AIR_WP_SYNC_VERSION, false );
+			wp_enqueue_script( 'air-wp-sync-alpine', plugins_url( 'assets/js/alpinejs@3.10.2.min.js', AIR_WP_SYNC_PRO_PLUGIN_FILE ), false, AIR_WP_SYNC_PRO_VERSION, false );
+			wp_enqueue_script( 'air-wp-sync-sortable', plugins_url( 'assets/js/Sortable.min.js', AIR_WP_SYNC_PRO_PLUGIN_FILE ), false, AIR_WP_SYNC_PRO_VERSION, false );
+			wp_enqueue_script( 'air-wp-sync-admin', plugins_url( 'assets/js/admin-page.js', AIR_WP_SYNC_PRO_PLUGIN_FILE ), array( 'air-wp-sync-alpine', 'air-wp-sync-sortable', 'jquery-ui-tooltip' ), AIR_WP_SYNC_PRO_VERSION, false );
 			wp_add_inline_script( 'air-wp-sync-admin', 'var airWpSync = ' . $this->get_json_config(), 'before' );
 			wp_localize_script(
 				'air-wp-sync-admin',
 				'airWpSyncI18n',
 				array(
 					'deleteActionConfirmation' => __( 'You have a Custom Post Type declared using this connection. Are you sure to delete it?', 'air-wp-sync' ),
+					'startingUpdate'           => __( 'In progress...', 'air-wp-sync' ),
+					'canceling'                => __( 'Canceling...', 'air-wp-sync' ),
 				)
 			);
 		}
@@ -118,24 +115,6 @@ class Air_WP_Sync_Admin_Connection {
 	public function wp_insert_post_data( $data, $postarr ) {
 		if ( 'airwpsync-connection' !== $postarr['post_type'] ) {
 			return $data;
-		}
-
-		// Limit active importers
-		$post_id = $postarr['ID'] ?? 0;
-
-		if ( ! isset( $data['post_status'] ) || $data['post_status'] === 'publish' ) {
-			$importers = get_posts(
-				array(
-					'post_type'      => 'airwpsync-connection',
-					'post_status'    => 'publish',
-					'posts_per_page' => -1,
-					'post__not_in'   => array( $post_id ),
-				)
-			);
-			if ( count( $importers ) > 0 ) {
-				$data['post_status']          = 'draft';
-				$this->display_max_connection = true;
-			}
 		}
 
 		// Update slug
@@ -193,39 +172,6 @@ class Air_WP_Sync_Admin_Connection {
 		);
 
 		return $messages;
-	}
-
-	/**
-	 * Add display max connection parameter to location url
-	 */
-	public function redirect_post_location( $location, $post_id ) {
-		if ( $this->display_max_connection ) {
-			$location = add_query_arg( 'display_max_connection', 1, $location );
-			$location = remove_query_arg( 'message', $location );
-		}
-		return $location;
-	}
-
-	/**
-	 * Display max connection mesage if parameter was added
-	 */
-	public function admin_notices() {
-		// phpcs:ignore
-		if ( ! empty( $_GET['display_max_connection'] ) && '1' === $_GET['display_max_connection'] ) {
-			printf(
-				'<div class="%1$s"><p>%2$s</p></div>',
-				esc_attr( 'notice notice-error' ),
-				wp_kses(
-					__( 'Thank you for using the Free Version of our plugin! You already have an active connection. To be able to create as many active connections as you want, <a href="https://wpconnect.co/air-wp-sync-plugin/#pricing-plan" target="_blank">Upgrade to Pro Version</a>.', 'air-wp-sync' ),
-					array(
-						'a' => array(
-							'href'   => array(),
-							'target' => array(),
-						),
-					)
-				)
-			);
-		}
 	}
 
 	/**

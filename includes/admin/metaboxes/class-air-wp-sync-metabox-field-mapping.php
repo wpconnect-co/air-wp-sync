@@ -1,6 +1,6 @@
 <?php
 
-namespace Air_WP_Sync_Free;
+namespace Air_WP_Sync_Pro;
 
 /**
  * Air_WP_Sync_Metabox_Field_Mapping
@@ -32,6 +32,6 @@ class Air_WP_Sync_Metabox_Field_Mapping {
 	 * Output metabox HTML
 	 */
 	public function display() {
-		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-mapping.php';
+		include_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'views/metabox-mapping.php';
 	}
 }

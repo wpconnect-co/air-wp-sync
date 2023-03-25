@@ -17,6 +17,35 @@ if ( ! defined( 'WPINC' ) ) {
                     <option value="<?php echo esc_attr( $post_type['value'] ); ?>" <?php echo !$post_type['enabled'] ? 'disabled="disabled"' : '' ?>><?php echo esc_html( $post_type['label'] ); ?></option>
                 <?php endforeach; ?>
             </select>
+
+            <template x-if="config.post_type === 'custom'">
+                <div class="airwpsync-field-subgroup">
+                    <div class="airwpsync-field form-required">
+                        <label for="post_type_name">
+                            <span><?php esc_html_e( 'Name', 'air-wp-sync' ); ?></span>
+                            <span class="airwpsync-required" aria-hidden="true">*</span>
+                            <span class="screen-reader-text"><?php esc_html_e( '(required)', 'air-wp-sync' ); ?></span>
+                        </label>
+                        <input x-model="config.post_type_name" type="text" name="post_type_name" class="regular-text ltr">
+                        <p class="description"><?php esc_html_e( 'The name of your Custom Post Type.', 'air-wp-sync' ); ?></p>
+                    </div>
+                    <div :class="'airwpsync-field form-required ' + getValidationCssClass('post_type_slug')">
+                        <label for="post_type_slug">
+                            <span><?php esc_html_e( 'Url Prefix', 'air-wp-sync' ); ?></span>
+                            <span class="airwpsync-required" aria-hidden="true">*</span>
+                            <span class="screen-reader-text"><?php esc_html_e( '(required)', 'air-wp-sync' ); ?></span>
+                        </label>
+                        <input x-model="config.post_type_slug" type="text" name="post_type_slug" class="regular-text ltr">
+                        <template x-if="getValidationCssClass('post_type_slug') === 'form-invalid'">
+                            <p class="airwpsync-validation-message"><?php esc_html_e( 'This slug is already in use, please choose another.', 'air-wp-sync' ); ?></p>
+                        </template>
+                        <template x-if="getValidationCssClass('post_type_slug') === 'form-invalid form-invalid-character'">
+                            <p class="airwpsync-validation-message"><?php esc_html_e( 'Only lowercase alphanumeric characters, dashes, and underscores are allowed.', 'air-wp-sync' ); ?></p>
+                        </template>
+                        <p class="description"><?php printf(__( 'The prefix used in the URL structure as in <code>%s/<b>prefix/</b>post-name/</code>.', 'air-wp-sync' ), home_url()); ?></p>
+                    </div>
+                </div>
+            </template>
         </td>
     </tr>
     <tr valign="top">

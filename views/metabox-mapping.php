@@ -67,9 +67,9 @@ if ( ! defined( 'WPINC' ) ) {
                     <?php do_action( 'airwpsync/metabox_mapping_wordpress_after' ); ?>
                 </td>
                 <td class="col-actions">
-                    <button type="button" class="btn btn-sort dashicons-before dashicons-menu">
+                    <div class="btn btn-sort dashicons-before dashicons-menu">
                         <span class="screen-reader-text"><?php esc_html_e( 'Sort', 'air-wp-sync' ); ?></span>
-                    </button>
+                    </div>
                     <button type="button" class="btn btn-remove" @click="removeMappingRow(index)">
                         <span class="btn-remove-close-icon" aria-hidden="true">&times;</span>
                         <span class="screen-reader-text"><?php esc_html_e( 'Remove', 'air-wp-sync' ); ?></span>

@@ -1,6 +1,6 @@
 <?php
 
-namespace Air_WP_Sync_Free;
+namespace Air_WP_Sync_Pro;
 
 use DateTime, DateTimeZone, DateInterval;
 use Exception, TypeError;
@@ -18,11 +18,6 @@ class Air_WP_Sync_Importer {
 
 	/** @var Air_WP_Sync_Airtable_Api_Client Api Client */
 	protected $api_client;
-
-	protected $lock_file;
-
-	/** @var array List of table fields */
-	protected $fields;
 
 	/**
 	 * Constructor
@@ -94,80 +89,56 @@ class Air_WP_Sync_Importer {
 	 * Fields getter
 	 */
 	public function get_airtable_fields() {
-		return $this->fields;
+		return get_post_meta( $this->infos()->get( 'id' ), 'table_fields', true );
 	}
 
 	/**
-	 * Lock process to avoid concurrent runs
+	 * Run ID getter
 	 */
-	public function lock_process() {
-		$this->lock_file = fopen( trailingslashit( wp_upload_dir()['basedir'] ) . $this->get_schedule_slug() . '.pid', 'c' );
-		$got_lock        = flock( $this->lock_file, LOCK_EX | LOCK_NB );
-
-		if ( $got_lock ) {
-			ftruncate( $this->lock_file, 0 );
-			fwrite( $this->lock_file, getmypid() . "\n" );
-		}
-		return $got_lock;
-	}
-
-	/**
-	 * Unlock process
-	 */
-	public function unlock_process() {
-		ftruncate( $this->lock_file, 0 );
-		flock( $this->lock_file, LOCK_UN );
+	public function get_run_id() {
+		return get_post_meta( $this->infos()->get( 'id' ), 'run', true );
 	}
 
 	/**
 	 * Cron action
 	 */
 	public function cron() {
-		$this->run();
+		return $this->run();
 	}
 
 	/**
 	 * Run importer
 	 */
 	public function run() {
-		$this->log( sprintf( 'Starting importer...' ) );
-
-		$offset   = null;
-		$post_ids = array();
+		if ( $this->get_run_id() ) {
+			return new WP_Error( 'air-wp-sync-run-error', __( 'A sync is already running.', 'air-wpsync' ) );
+		}
 
 		try {
-			if ( ! $this->lock_process() ) {
-				throw new Exception( 'Another instance is already running; terminating.' );
-			}
+			// Define a unique id for this run
+			$run_id = uniqid();
+			// Save run
+			update_post_meta( $this->infos()->get( 'id' ), 'run', $run_id );
 
-			// Get table schema
-			$this->fields = $this->get_table_fields();
+			$this->log( sprintf( 'Starting importer...' ) );
 
+			// Save table schema
+			update_post_meta( $this->infos()->get( 'id' ), 'table_fields', $this->get_table_fields() );
 			// Loop through all pages
+			$offset = null;
 			do {
-				$return   = $this->get_records( $offset );
-				$offset   = $return['offset'];
-				$post_ids = array_unique( array_merge( $post_ids, $return['post_ids'] ) );
-			} while ( ! empty( $offset ) );
+				wp_cache_delete( $this->infos()->get( 'id' ), 'post_meta' );
+				$offset = $this->get_records( $run_id, $offset );
+			} while ( ! empty( $offset ) && $this->get_run_id() );
 
-			// Delete removed posts
-			if ( 'add_update_delete' === $this->config()->get( 'sync_strategy' ) ) {
-				$this->delete_removed_posts( $post_ids );
-			}
-
-			// Save successful update data
-			update_post_meta( $this->infos()->get( 'id' ), 'last_updated', gmdate( 'Y-m-d H:i:s' ) );
-			update_post_meta( $this->infos()->get( 'id' ), 'status', 'success' );
 			return true;
 		} catch ( Exception $e ) {
-			update_post_meta( $this->infos()->get( 'id' ), 'last_error', $e->getMessage() );
-			update_post_meta( $this->infos()->get( 'id' ), 'status', 'error' );
 			$this->log( $e->getMessage() );
+			$this->end_run( 'error', $e->getMessage() );
 			return new WP_Error( 'air-wp-sync-run-error', $e->getMessage() );
 		} catch ( TypeError $e ) {
-			update_post_meta( $this->infos()->get( 'id' ), 'last_error', $e->getMessage() );
-			update_post_meta( $this->infos()->get( 'id' ), 'status', 'error' );
 			$this->log( $e->getMessage() );
+			$this->end_run( 'error', $e->getMessage() );
 			return new WP_Error( 'air-wp-sync-run-error', $e->getMessage() );
 		}
 	}
@@ -176,10 +147,10 @@ class Air_WP_Sync_Importer {
 	 * Log message to file and WPCLI output
 	 */
 	public function log( $message, $level = 'log' ) {
-		if ( ! is_dir( AIR_WP_SYNC_LOGDIR ) ) {
-			wp_mkdir_p( AIR_WP_SYNC_LOGDIR );
+		if ( ! is_dir( AIR_WP_SYNC_PRO_LOGDIR ) ) {
+			wp_mkdir_p( AIR_WP_SYNC_PRO_LOGDIR );
 		}
-		$file = fopen( AIR_WP_SYNC_LOGDIR . '/' . $this->infos()->get( 'slug' ) . '-' . gmdate( 'Y-m-d' ) . '-' . md5( getmypid() ) . '.log', 'a' );
+		$file = fopen( AIR_WP_SYNC_PRO_LOGDIR . '/' . $this->infos()->get( 'slug' ) . '-' . gmdate( 'Y-m-d' ) . '-' . $this->get_run_id() . '.log', 'a' );
 		if ( ! is_string( $message ) ) {
 			$message = var_export( $message, true );
 		}
@@ -193,79 +164,48 @@ class Air_WP_Sync_Importer {
 	}
 
 	/**
-	 * Get table fields from API
+	 * Process an airtable record import
 	 */
-	protected function get_table_fields() {
-		$app_id = $this->config()->get( 'app_id' );
-		$data   = $this->get_api_client()->get_tables( $app_id );
-		$table  = null;
+	public function process_airtable_record( $record ) {
+		$this->log( sprintf( 'Record ID %s', $record->id ) );
 
-		if ( $data->tables ) {
-			foreach ( $data->tables as $t ) {
-				if ( $t->id === $this->config()->get( 'table' ) ) {
-					$table = $t;
-					break;
-				}
-			}
-		}
-
-		$fields = $table && $table->fields ? $table->fields : array();
-
-		return apply_filters( 'airwpsync/get_table_fields', $fields );
-	}
-
-	/**
-	 * Get AT records from API
-	 */
-	protected function get_records( $offset = null ) {
-		$api_list_options = array(
-			'offset'                => $offset,
-			'view'                  => $this->config()->get( 'view' ),
-			'filterByFormula'       => $this->config()->get( 'formula_filter' ),
-			'returnFieldsByFieldId' => true,
-		);
-		// Remove empty values
-		$api_list_options = array_filter( $api_list_options );
-		// Get records
-		$app_id   = $this->config()->get( 'app_id' );
-		$table_id = $this->config()->get( 'table' );
-		$data     = $this->get_api_client()->list_records( $app_id, $table_id, $api_list_options );
-		// Loop through all records
-		$post_ids         = array();
-		$updated_post_ids = array();
-
-		foreach ( $data->records as $record ) {
-			$this->log( sprintf( 'Record ID %s', $record->id ) );
+		try {
 			// Check if we have existing post for this record
 			$post_id = $this->get_object_id_from_record_id( $record->id, $this->get_post_type() );
 			if ( $post_id ) {
 				$this->log( sprintf( '- Found matching post, ID %s', $post_id ) );
-				$post_ids[] = $post_id;
 				// Check if we must update it
 				if ( 'add' !== $this->config()->get( 'sync_strategy' ) && $this->needs_update( $post_id, $record ) ) {
 					$post_id = $this->import_record( $record, $post_id );
-					if ( ! empty( $post_id ) && ! is_wp_error( $post_id ) ) {
-						$updated_post_ids[] = $post_id;
-					}
 				} else {
 					$this->log( sprintf( '- No update needed' ) );
 				}
 			} else {
-				$post_id            = $this->import_record( $record );
-				$post_ids[]         = $post_id;
-				$updated_post_ids[] = $post_id;
+				$post_id = $this->import_record( $record );
 			}
+			return $post_id;
+		} catch ( Exception $e ) {
+			$this->log( $e->getMessage() );
+			return new WP_Error( 'air-wp-sync-run-error', $e->getMessage() );
+		} catch ( TypeError $e ) {
+			$this->log( $e->getMessage() );
+			return new WP_Error( 'air-wp-sync-run-error', $e->getMessage() );
 		}
-		do_action( 'airwpsync/import_records_after', $post_ids, $updated_post_ids, $this->config()->get( 'table' ), $data );
-
-		$offset = ! empty( $data->offset ) ? $data->offset : false;
-		return compact( 'offset', 'post_ids', 'updated_post_ids' );
 	}
 
 	/**
 	 * Delete other posts existing in WP but deleted in AT
 	 */
-	protected function delete_removed_posts( $post_ids ) {
+	public function delete_removed_posts() {
+		if ( 'add_update_delete' !== $this->config()->get( 'sync_strategy' ) ) {
+			return;
+		}
+
+		$post_ids = get_post_meta( $this->infos()->get( 'id' ), 'post_ids', true ) ?: array();
+		if ( ! is_array( $post_ids ) ) {
+			$post_ids = array();
+		}
+
 		$posts = get_posts(
 			array(
 				'post_type'      => $this->get_post_type(),
@@ -295,6 +235,107 @@ class Air_WP_Sync_Importer {
 		foreach ( $posts as $post_id ) {
 			wp_delete_post( $post_id, true );
 		}
+	}
+
+	/**
+	 * End run
+	 */
+	public function end_run( $status = 'success', $error = null ) {
+		global $wpdb;
+		$importer_id = $this->infos()->get( 'id' );
+		$run_id      = $this->get_run_id();
+		// Delete any remaining AS actions
+		$action_ids = \ActionScheduler::store()->query_actions(
+			array(
+				'hook'                  => 'airwpsync_process_records',
+				'status'                => \ActionScheduler_Store::STATUS_PENDING,
+				'partial_args_matching' => 'like',
+				'args'                  => array(
+					'importer_id' => $importer_id,
+					'run_id'      => $run_id,
+				),
+				'per_page'              => -1,
+			)
+		);
+		foreach ( $action_ids as $action_id ) {
+			\ActionScheduler::store()->cancel_action( $action_id );
+		}
+		// Delete temporary options
+		$wpdb->query(
+			$wpdb->prepare(
+				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
+				$wpdb->esc_like( sprintf( 'airwpsync-%s-run-%s-', $importer_id, $run_id ) ) . '%'
+			)
+		);
+		// Remove temporary metas
+		update_post_meta( $importer_id, 'post_ids', null );
+		update_post_meta( $importer_id, 'run', null );
+		update_post_meta( $importer_id, 'table_fields', null );
+		// Update status and error
+		update_post_meta( $importer_id, 'status', $status );
+		update_post_meta( $importer_id, 'last_error', $error );
+		// Save date if success
+		if ( 'success' === $status ) {
+			update_post_meta( $importer_id, 'last_updated', gmdate( 'Y-m-d H:i:s' ) );
+		}
+	}
+
+	/**
+	 * Get table fields from API
+	 */
+	protected function get_table_fields() {
+		$app_id = $this->config()->get( 'app_id' );
+		$data   = $this->get_api_client()->get_tables( $app_id );
+		$table  = null;
+
+		if ( $data->tables ) {
+			foreach ( $data->tables as $t ) {
+				if ( $t->id === $this->config()->get( 'table' ) ) {
+					$table = $t;
+					break;
+				}
+			}
+		}
+
+		$fields = $table && $table->fields ? $table->fields : array();
+
+		return apply_filters( 'airwpsync/get_table_fields', $fields );
+	}
+
+	/**
+	 * Get AT records from API
+	 */
+	protected function get_records( $run_id, $offset = null ) {
+		$api_list_options = array(
+			'offset'                => $offset,
+			'view'                  => $this->config()->get( 'view' ),
+			'filterByFormula'       => $this->config()->get( 'formula_filter' ),
+			'returnFieldsByFieldId' => true,
+		);
+		// Remove empty values
+		$api_list_options = array_filter( $api_list_options );
+		// Get records
+		$app_id   = $this->config()->get( 'app_id' );
+		$table_id = $this->config()->get( 'table' );
+		$data     = $this->get_api_client()->list_records( $app_id, $table_id, $api_list_options );
+		// Loop through all records
+		$chunks = array_chunk( $data->records, 10 );
+		foreach ( $chunks as $chunk ) {
+			// Save Airtable record as a temporary option
+			$item_id = uniqid( 'airwpsync-' . $this->infos()->get( 'id' ) . '-run-' . $this->get_run_id() . '-item-' );
+			update_option( $item_id, $chunk );
+			// Add it to queue
+			as_enqueue_async_action(
+				'airwpsync_process_records',
+				array(
+					'importer_id' => $this->infos()->get( 'id' ),
+					'run_id'      => $run_id,
+					'item_id'     => $item_id,
+				)
+			);
+		}
+
+		return ! empty( $data->offset ) ? $data->offset : false;
 	}
 
 	/**
