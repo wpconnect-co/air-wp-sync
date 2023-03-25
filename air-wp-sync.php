@@ -40,9 +40,6 @@ require_once AIR_WP_SYNC_PLUGIN_DIR . 'vendor/woocommerce/action-scheduler/actio
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-parsedown.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-settings.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-options.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-licensing.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-updater.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-importer.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-action-consumer.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-importer-settings.php';
