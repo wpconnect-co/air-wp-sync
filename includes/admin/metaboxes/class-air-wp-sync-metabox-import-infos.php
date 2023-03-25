@@ -43,7 +43,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		$importer            = Air_WP_Sync_Helpers::get_importer_by_id( $this->importers, $post->ID );
 		$importer_id         = $importer ? $importer->infos()->get( 'id' ) : 0;
 		$importer_is_running = $importer && $importer->get_run_id();
-		include_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'views/metabox-import-infos.php';
+		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-import-infos.php';
 	}
 
 	/**
@@ -205,7 +205,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		} elseif ( 'cancel' === $status ) {
 			$status_class = 'dashicons-before dashicons-warning';
 		}
-		include AIR_WP_SYNC_PRO_PLUGIN_DIR . 'views/metabox-side/infos.php';
+		include AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-side/infos.php';
 		return ob_get_clean();
 	}
 }

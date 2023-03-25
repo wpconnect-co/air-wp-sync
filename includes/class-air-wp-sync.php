@@ -38,7 +38,7 @@ class Air_WP_Sync {
 		$this->load_importers();
 
 		$this->options   = new Air_WP_Sync_Options();
-		$this->licensing = new Air_WP_Sync_Licensing( AIR_WP_SYNC_PRO_WPC_URL, AIR_WP_SYNC_PRO_WPC_PRODUCT_ID );
+		$this->licensing = new Air_WP_Sync_Licensing( AIR_WP_SYNC_WPC_URL, AIR_WP_SYNC_WPC_PRODUCT_ID );
 
 		// Admin
 		if ( is_admin() ) {
@@ -132,7 +132,7 @@ class Air_WP_Sync {
 	 * Load translations
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain( 'air-wp-sync', false, dirname( AIR_WP_SYNC_PRO_BASENAME ) . '/languages' );
+		load_plugin_textdomain( 'air-wp-sync', false, dirname( AIR_WP_SYNC_BASENAME ) . '/languages' );
 	}
 
 	/**
@@ -226,12 +226,12 @@ class Air_WP_Sync {
 		if ( current_user_can( 'manage_options' ) || $doing_cron ) {
 			// Instantiate self-contained classes.
 			$plugin_updater = new Air_WP_Sync_Updater(
-				AIR_WP_SYNC_PRO_WPC_URL,
-				AIR_WP_SYNC_PRO_PLUGIN_FILE,
+				AIR_WP_SYNC_WPC_URL,
+				AIR_WP_SYNC_PLUGIN_FILE,
 				array(
-					'version' => AIR_WP_SYNC_PRO_VERSION,
+					'version' => AIR_WP_SYNC_VERSION,
 					'license' => $this->options->get( 'license_key' ),
-					'item_id' => AIR_WP_SYNC_PRO_WPC_PRODUCT_ID,
+					'item_id' => AIR_WP_SYNC_WPC_PRODUCT_ID,
 					'author'  => 'WP connect',
 				)
 			);
