@@ -64,7 +64,7 @@ class Air_WP_Sync_Metabox_Sync_Settings {
 				$enabled                            = $schedule['interval'] >= DAY_IN_SECONDS;
 				$schedules[ $schedule['interval'] ] = array(
 					'value'   => $key,
-					'label'   => $schedule['display'] . ( ! $enabled ? ' ' . __( '(Pro Version)', 'airwpsync' ) : '' ),
+					'label'   => $schedule['display'] . ( ! $enabled ? ' ' . __( '(Pro Version)', 'air-wp-sync' ) : '' ),
 					'enabled' => $enabled,
 				);
 			}
