@@ -47,8 +47,6 @@ require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-helpers.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/class-air-wp-sync-admin.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-airtable-api-client.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-cli.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-api-abstract-route.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-api-import-route.php';
 
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-attachments-formatter.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-markdown-formatter.php';
