@@ -21,19 +21,19 @@ Upgrade to Pro Version ([here](https://wpconnect.co/air-wp-sync-plugin/)) to unl
 
 = Create connections to your Airtable tables =
 * Set up as many connections as you want
-* Publish an unlimited number of connections (Pro version)
+* Publish an unlimited number of connections (Pro Version)
 
 = Choose the content format you want to import =
 * Import your contents in your preferred format: articles, pages, etc.
 * Link Airtable columns to WordPress fields
 
 = Sync your personalized data =
-* Create new custom fields (Pro version)
-* Use specific content formats "Custom Post Types" (Pro version)
+* Create new custom fields (Pro Version)
+* Use specific content formats "Custom Post Types" (Pro Version)
 
 = Define synchronization setups =
 * Sync your data manually or automatically
-* Select update frequency (Pro version)
+* Select update frequency (Pro Version)
 * Set up synchronization method (add, update, delete)
 
 
