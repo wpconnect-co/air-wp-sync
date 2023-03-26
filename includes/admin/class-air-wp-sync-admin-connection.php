@@ -203,6 +203,7 @@ class Air_WP_Sync_Admin_Connection {
 	public function redirect_post_location( $location, $post_id ) {
 		if ( $this->display_max_connection ) {
 			$location = add_query_arg( 'display_max_connection', 1, $location );
+			$location = remove_query_arg( 'message', $location );
 		}
 		return $location;
 	}
