@@ -86,7 +86,7 @@ class Air_WP_Sync_Admin {
 		return array_merge(
 			$links,
 			array(
-				'upgrade' => '<a href="https://wpconnect.co/air-wp-sync-plugin/" target="_blank"><b>' . esc_html__( 'Upgrade to pro version', 'air-wp-sync' ) . '</b></a>',
+				'upgrade' => '<a href="https://wpconnect.co/air-wp-sync-plugin/#pricing-plan" target="_blank"><b>' . esc_html__( 'Upgrade to Pro Version', 'air-wp-sync' ) . '</b></a>',
 			)
 		);
 	}
