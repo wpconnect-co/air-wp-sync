@@ -4,9 +4,9 @@ Author URI: https://wpconnect.co/
 Contributors: wpconnectco, thomascharbit
 Tags: wpconnect, airtable, wordpress, api
 Requires at least: 5.7
-Tested up to: 6.1.1
+Tested up to: 6.2
 Requires PHP: 7.0
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,19 +21,19 @@ Upgrade to Pro Version ([here](https://wpconnect.co/air-wp-sync-plugin/)) to unl
 
 = Create connections to your Airtable tables =
 * Set up as many connections as you want
-* Publish an unlimited number of connections (Pro version)
+* Publish an unlimited number of connections (Pro Version)
 
 = Choose the content format you want to import =
 * Import your contents in your preferred format: articles, pages, etc.
 * Link Airtable columns to WordPress fields
 
 = Sync your personalized data =
-* Create new custom fields (Pro version)
-* Use specific content formats "Custom Post Types" (Pro version)
+* Create new custom fields (Pro Version)
+* Use specific content formats "Custom Post Types" (Pro Version)
 
 = Define synchronization setups =
 * Sync your data manually or automatically
-* Select update frequency (Pro version)
+* Select update frequency (Pro Version)
 * Set up synchronization method (add, update, delete)
 
 
@@ -100,6 +100,13 @@ If you need some assistance, open a ticket on our Support center at [https://sup
 
 
 == Changelog ==
+
+= 1.3.0 =
+- Feature: Add Action Scheduler to handle large imports
+- Improvement: show sync progress and keep state when reloading
+- Improvement: add cancel sync button
+- Improvement: remove use of getmypid() function
+- Fix: mapping fields sorting fixed in Firefox
 
 = 1.2.0 =
 - Feature: add Meta API support for better field mapping and field type autodetection

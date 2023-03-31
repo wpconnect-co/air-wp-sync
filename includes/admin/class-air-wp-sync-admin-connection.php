@@ -71,6 +71,8 @@ class Air_WP_Sync_Admin_Connection {
 				'airWpSyncI18n',
 				array(
 					'deleteActionConfirmation' => __( 'You have a Custom Post Type declared using this connection. Are you sure to delete it?', 'air-wp-sync' ),
+					'startingUpdate'           => __( 'In progress...', 'air-wp-sync' ),
+					'canceling'                => __( 'Canceling...', 'air-wp-sync' ),
 				)
 			);
 		}

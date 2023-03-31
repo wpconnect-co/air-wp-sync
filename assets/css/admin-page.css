@@ -264,8 +264,7 @@ p.description.airwpsync-valid { color: #46b450; }
 }
 
 #airwpsync-mapping .btn-sort {
-  background: transparent;
-  border: none;
+  display: inline-block;
   width: 24px;
   height: 24px;
   cursor: move;
@@ -407,6 +406,17 @@ p.description.airwpsync-valid { color: #46b450; }
 
 #airwpsync-import-button .label {
   margin-left: 5px;
+}
+
+#airwpsync-cancel-button {
+  display: none;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  color: #b32d2e;
+  text-decoration: underline;
+  margin-top: 0.25rem;
+  cursor: pointer;
 }
 
 #airwpsync-import-stats .dashicons-yes-alt {

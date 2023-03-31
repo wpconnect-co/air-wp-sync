@@ -40,6 +40,8 @@ class Air_WP_Sync {
 			WP_CLI::add_command( 'air-wp-sync', new Air_WP_Sync_CLI( $this->importers ) );
 		}
 
+		new Air_WP_Sync_Action_Consumer( $this->importers );
+
 		// Init Sources
 		new Air_WP_Sync_Barcode_Source();
 		new Air_WP_Sync_Collaborator_Source();

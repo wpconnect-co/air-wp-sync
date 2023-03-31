@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Air WP Sync plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Air WP Sync 1.2.0\n"
+"Project-Id-Version: Air WP Sync 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/air-wp-sync\n"
-"POT-Creation-Date: 2023-02-09T14:35:26+01:00\n"
-"PO-Revision-Date: 2023-02-09 14:36+0100\n"
+"POT-Creation-Date: 2023-03-31T13:37:33+00:00\n"
+"PO-Revision-Date: 2023-03-31 15:37+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -53,69 +53,78 @@ msgstr ""
 "Vous avez un type de publication personnalisé déclaré via cette connexion. "
 "Êtes-vous sûr de le supprimer?"
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:156
+#: includes/admin/class-air-wp-sync-admin-connection.php:74
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:74
+msgid "In progress..."
+msgstr "En cours..."
+
+#: includes/admin/class-air-wp-sync-admin-connection.php:75
+msgid "Canceling..."
+msgstr "Annulation..."
+
+#: includes/admin/class-air-wp-sync-admin-connection.php:158
 msgid "Back to list"
 msgstr "Retour à la liste"
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:163
-#: includes/admin/class-air-wp-sync-admin-connection.php:164
+#: includes/admin/class-air-wp-sync-admin-connection.php:165
+#: includes/admin/class-air-wp-sync-admin-connection.php:166
 msgid "Connection updated."
 msgstr "Connexion mise à jour."
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:165
+#: includes/admin/class-air-wp-sync-admin-connection.php:167
 msgid "Connection published."
 msgstr "Connexion mise en ligne."
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:166
+#: includes/admin/class-air-wp-sync-admin-connection.php:168
 msgid "Connection saved."
 msgstr "Connexion enregistrée."
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:167
+#: includes/admin/class-air-wp-sync-admin-connection.php:169
 msgid "Connection draft updated."
 msgstr "Le brouillon de la connexion a été mis à jour."
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:182
+#: includes/admin/class-air-wp-sync-admin-connection.php:184
 msgid "%s connection updated."
 msgid_plural "%s connections updated."
 msgstr[0] "%s connexion mise à jour."
 msgstr[1] "%s connexions mises à jour."
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:183
+#: includes/admin/class-air-wp-sync-admin-connection.php:185
 msgid "1 connection not updated, somebody is editing it."
 msgstr ""
 "1 connexion n’a pas été mise à jour, car quelqu’un est en train de la "
 "modifier."
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:185
+#: includes/admin/class-air-wp-sync-admin-connection.php:187
 msgid "%s connection not updated, somebody is editing it."
 msgid_plural "%s connections not updated, somebody is editing them."
 msgstr[0] "%s connexion non actualisée, quelqu’un le modifie."
 msgstr[1] "%s connexions non actualisées, quelqu’un le modifie."
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:187
+#: includes/admin/class-air-wp-sync-admin-connection.php:189
 msgid "%s connection permanently deleted."
 msgid_plural "%s connections permanently deleted."
 msgstr[0] "%s connexion définitivement supprimée."
 msgstr[1] "%s connexions définitivement supprimées."
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:189
+#: includes/admin/class-air-wp-sync-admin-connection.php:191
 msgid "%s connection moved to the Trash."
 msgid_plural "%s connections moved to the Trash."
 msgstr[0] "%s connexion déplacée dans la corbeille."
 msgstr[1] "%s connexions déplacées dans la corbeille."
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:191
+#: includes/admin/class-air-wp-sync-admin-connection.php:193
 msgid "%s connection restored from the Trash."
 msgid_plural "%s connections restored from the Trash."
 msgstr[0] "%s connexion restaurée depuis la corbeille."
 msgstr[1] "%s connexions restaurées depuis la corbeille."
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:218
+#: includes/admin/class-air-wp-sync-admin-connection.php:221
 msgid ""
 "Thank you for using the Free Version of our plugin! You already have an "
 "active connection. To be able to create as many active connections as you "
@@ -171,13 +180,15 @@ msgstr "Toutes les connexions"
 
 #: includes/admin/class-air-wp-sync-admin.php:58
 #: includes/admin/class-air-wp-sync-admin.php:59
-#: includes/class-air-wp-sync.php:153
+#: includes/class-air-wp-sync.php:155
 msgid "Add New"
 msgstr "Ajouter"
 
 #: includes/admin/class-air-wp-sync-admin.php:89
+#, fuzzy
+#| msgid "Upgrade to pro version"
 msgid "Upgrade to Pro Version"
-msgstr "Passer à la version Pro"
+msgstr "Passer à la Version Pro"
 
 #: includes/admin/class-air-wp-sync-admin.php:114
 msgid ""
@@ -185,7 +196,7 @@ msgid ""
 "will be deprecated. To benefit from all the features of our plugin in a more "
 "secure way, please use a personal access token instead: %s"
 msgstr ""
-"<strong>Air WP Sync:</strong> Les connexions suivantes utilisent des clés "
+"<strong>Air WP Sync :</strong> Les connexions suivantes utilisent des clés "
 "API qui seront bientôt obsolètes. Pour bénéficier de toutes les "
 "fonctionnalités de notre plugin et de manière plus sécurisée, veuillez "
 "utiliser un jeton d’accès personnel à la place: %s"
@@ -220,17 +231,30 @@ msgstr ""
 msgid "No formula to check"
 msgstr "Pas de formule à vérifier"
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:30
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:32
 msgid "Actions"
 msgstr "Actions"
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:67
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:81
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:151
+msgid "Finished with errors."
+msgstr "Terminé avec des erreurs."
+
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:134
 msgid "Finished!"
 msgstr "Terminé !"
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:74
-msgid "Finished with errors."
-msgstr "Terminé avec des erreurs."
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:143
+msgid "In progress... %s"
+msgstr "En cours... %s"
+
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:177
+msgid "Canceled."
+msgstr "Annulé."
+
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:184
+msgid "Could not cancel import."
+msgstr "Impossible d’annuler l’importation."
 
 #: includes/admin/metaboxes/class-air-wp-sync-metabox-post-settings.php:27
 msgid "Import As..."
@@ -256,14 +280,14 @@ msgstr "Ajouter"
 #: includes/class-air-wp-sync-helpers.php:82
 #: includes/class-air-wp-sync-helpers.php:111
 #: includes/destinations/class-air-wp-sync-taxonomy-destination.php:83
-msgid "(Pro version)"
+msgid "(Pro Version)"
 msgstr "(Version Pro)"
 
 #: includes/class-air-wp-sync-helpers.php:89
-msgid "Create new post type... (Pro version)"
-msgstr "Créer un nouveau type de publication... (version Pro)"
+msgid "Create new post type... (Pro Version)"
+msgstr "Créer un nouveau type de publication... (Version Pro)"
 
-#: includes/class-air-wp-sync.php:99
+#: includes/class-air-wp-sync.php:101
 msgid ""
 "Air WP Sync and Air WP Sync Pro should not be active at the same time. We've "
 "automatically deactivated Air WP Sync."
@@ -271,7 +295,7 @@ msgstr ""
 "Air WP Sync et Air WP Sync Pro ne doivent pas être actifs en même temps. "
 "Nous avons automatiquement désactivé Air WP Sync."
 
-#: includes/class-air-wp-sync.php:101
+#: includes/class-air-wp-sync.php:103
 msgid ""
 "Air WP Sync and Air WP Sync Pro should not be active at the same time. We've "
 "automatically deactivated Air WP Sync Pro."
@@ -279,61 +303,61 @@ msgstr ""
 "Air WP Sync et Air WP Sync Pro ne doivent pas être actifs en même temps. "
 "Nous avons automatiquement désactivé Air WP Sync Pro."
 
-#: includes/class-air-wp-sync.php:129
+#: includes/class-air-wp-sync.php:131
 msgid "Every 5 minutes"
 msgstr "Toutes les 5 minutes"
 
-#: includes/class-air-wp-sync.php:133
+#: includes/class-air-wp-sync.php:135
 msgid "Every 10 minutes"
 msgstr "Toutes les 10 minutes"
 
-#: includes/class-air-wp-sync.php:137
+#: includes/class-air-wp-sync.php:139
 msgid "Every 30 minutes"
 msgstr "Toutes les 30 minutes"
 
-#: includes/class-air-wp-sync.php:151
+#: includes/class-air-wp-sync.php:153
 msgid "Connections"
 msgstr "Connexions"
 
-#: includes/class-air-wp-sync.php:152
+#: includes/class-air-wp-sync.php:154
 msgid "Connection"
 msgstr "Connexion"
 
-#: includes/class-air-wp-sync.php:154
+#: includes/class-air-wp-sync.php:156
 msgid "Add New Connection"
 msgstr "Ajouter une nouvelle connexion"
 
-#: includes/class-air-wp-sync.php:155
+#: includes/class-air-wp-sync.php:157
 msgid "Edit Connection"
 msgstr "Modifier la connexion"
 
-#: includes/class-air-wp-sync.php:156
+#: includes/class-air-wp-sync.php:158
 msgid "New Connection"
 msgstr "Nouvelle connexion"
 
-#: includes/class-air-wp-sync.php:157
+#: includes/class-air-wp-sync.php:159
 msgid "View Connection"
 msgstr "Afficher la connexion"
 
-#: includes/class-air-wp-sync.php:158
+#: includes/class-air-wp-sync.php:160
 msgid "Search Connections"
 msgstr "Rechercher des connexions"
 
-#: includes/class-air-wp-sync.php:159
+#: includes/class-air-wp-sync.php:161
 msgid "No Connections found"
 msgstr "Aucune connexion trouvée"
 
-#: includes/class-air-wp-sync.php:160
+#: includes/class-air-wp-sync.php:162
 msgid "No Connections found in Trash"
 msgstr "Aucune connexion trouvée dans la corbeille"
 
-#: includes/destinations/class-air-wp-sync-meta-destination.php:83
+#: includes/destinations/class-air-wp-sync-meta-destination.php:84
 msgid "Featured Image"
 msgstr "Image mise en avant"
 
-#: includes/destinations/class-air-wp-sync-meta-destination.php:91
-msgid "Custom Field... (Pro version)"
-msgstr "Champ personnalisé (version Pro)"
+#: includes/destinations/class-air-wp-sync-meta-destination.php:92
+msgid "Custom Field... (Pro Version)"
+msgstr "Champ personnalisé (Version Pro)"
 
 #: includes/destinations/class-air-wp-sync-post-destination.php:111
 msgid "Post"
@@ -383,8 +407,8 @@ msgstr "E-mail"
 msgid "Name"
 msgstr "Nom"
 
-#: views/header.php:17
-msgid "👋 Want more features? <strong>Upgrade to Pro Version</strong>! 🚀"
+#: views/header.php:18
+msgid "👋 Want more features? <strong>Upgrade to Pro version</strong>! 🚀"
 msgstr ""
 "👋 Vous voulez plus de fonctionnalités ? <strong>Passez à la version Pro</"
 "strong> ! 🚀"
@@ -438,11 +462,15 @@ msgstr ""
 "#Error! L’enregistrement sera importé. Nous vous recommandons de tester "
 "votre formule dans un champs Formula avant de l’utiliser."
 
-#: views/metabox-import-infos.php:13
+#: views/metabox-import-infos.php:17
 msgid "Sync now"
 msgstr "Synchroniser"
 
-#: views/metabox-import-infos.php:18
+#: views/metabox-import-infos.php:21
+msgid "Cancel"
+msgstr "Annuler"
+
+#: views/metabox-import-infos.php:23
 msgid ""
 "You will be able to sync your Airtable content once you have saved this "
 "connection."
@@ -497,11 +525,15 @@ msgstr "Réussi !"
 msgid "Error"
 msgstr "Erreur"
 
-#: views/metabox-side/infos.php:17
+#: views/metabox-side/infos.php:9
+msgid "Canceled"
+msgstr "Annulé"
+
+#: views/metabox-side/infos.php:19
 msgid "Last Sync"
 msgstr "Dernière synchronisation"
 
-#: views/metabox-side/infos.php:27
+#: views/metabox-side/infos.php:29
 msgid "Scheduled Next Sync"
 msgstr "Prochaine synchronisation"
 
@@ -594,8 +626,8 @@ msgid "Time"
 msgstr "Heure"
 
 #: views/metabox-sync.php:73
-msgid "Instant via Webhook (Pro version)"
-msgstr "Instantané via Webhook (version Pro)"
+msgid "Instant via Webhook (Pro Version)"
+msgstr "Instantané via Webhook (Version Pro)"
 
 #: views/metabox-sync.php:74
 msgid ""
@@ -609,9 +641,6 @@ msgstr ""
 
 #~ msgid "Settings"
 #~ msgstr "Paramètres"
-
-#~ msgid "Instant"
-#~ msgstr "Instantané"
 
 #~ msgid "License successfully activated!"
 #~ msgstr "Licence activée avec succès!"
@@ -732,6 +761,9 @@ msgstr ""
 #~ msgid "Update settings"
 #~ msgstr "Mettre à jour la configuration"
 
+#~ msgid "Instant"
+#~ msgstr "Instantané"
+
 #~ msgid ""
 #~ "Please <a href=\"https://wpconnect.co/blog/configure-webhook-airtable\" "
 #~ "target=\"_blank\">configure Airtable</a> to trigger a script that will "
@@ -801,13 +833,16 @@ msgstr ""
 #~ msgid "Convert Airtable rich text formatting"
 #~ msgstr "Convertir le texte riche de Airtable"
 
-#~ msgid "Custom Post Type (Pro version, coming soon)"
+#~ msgid "Custom Post Type (Pro Version, coming soon)"
 #~ msgstr "Type de publication personnalisé (version Pro, à venir)"
+
+#~ msgid "Instant (Pro Version, coming soon)"
+#~ msgstr "Instantané (version Pro, à venir)"
 
 #~ msgid ""
 #~ "You are currently using the free version of our plugin.\n"
 #~ "\t\t\t\t\t\t<br>To be able to activate more than two simultaneous "
-#~ "connections, you can upgrade to the Pro version (thanks for your "
+#~ "connections, you can upgrade to the Pro Version (thanks for your "
 #~ "support!).\n"
 #~ "\t\t\t\t\t\t<br>Otherwise, you just have to deactivate at least one of "
 #~ "the two active connections you already have and then try come back to "

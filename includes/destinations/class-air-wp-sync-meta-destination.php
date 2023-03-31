@@ -40,8 +40,9 @@ class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 			$key = '';
 			if ( '_thumbnail_id' === $mapped_field['wordpress'] ) {
 				$key = $mapped_field['wordpress'];
+			} elseif ( ! empty( $mapped_field['options']['name'] ) ) {
+				$key = $mapped_field['options']['name'];
 			}
-
 			// Save meta
 			if ( ! empty( $key ) ) {
 				update_post_meta( $post_id, $key, $value );
@@ -88,7 +89,7 @@ class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 			),
 			array(
 				'value'             => 'custom_field',
-				'label'             => __( 'Custom Field... (Pro version)', 'air-wp-sync' ),
+				'label'             => __( 'Custom Field... (Pro Version)', 'air-wp-sync' ),
 				'enabled'           => false,
 				'allow_multiple'    => true,
 				'supported_sources' => array(

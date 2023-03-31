@@ -1,10 +1,12 @@
 <h4><?php esc_html_e( 'Last Sync Status', 'air-wp-sync' ); ?></h4>
 
-<p class="<?php echo !empty( $status ) ? ( $status === 'success' ? 'dashicons-before dashicons-yes-alt' : 'dashicons-before dashicons-dismiss' ) : ''; ?>">
+<p class="<?php echo esc_attr( $status_class ); ?>">
     <?php if ( $status === 'success' ) : ?>
         <?php esc_html_e( 'Successful!', 'air-wp-sync' ); ?>
     <?php elseif ( $status === 'error' ) : ?>
         <?php esc_html_e( 'Error', 'air-wp-sync' ); ?>
+    <?php elseif ( $status === 'cancel' ) : ?>
+        <?php esc_html_e( 'Canceled', 'air-wp-sync' ); ?>
     <?php else: ?>
         --
     <?php endif; ?>
