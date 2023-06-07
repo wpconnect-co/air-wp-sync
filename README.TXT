@@ -101,6 +101,9 @@ If you need some assistance, open a ticket on our Support center at [https://sup
 
 == Changelog ==
 
+= 1.4.0
+- Improve: mapping fields sorting
+
 = 1.3.0 =
 - Feature: Add Action Scheduler to handle large imports
 - Improvement: show sync progress and keep state when reloading
