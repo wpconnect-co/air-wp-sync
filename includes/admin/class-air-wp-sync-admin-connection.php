@@ -63,8 +63,8 @@ class Air_WP_Sync_Admin_Connection {
 		$screen = get_current_screen();
 		if ( is_object( $screen ) && 'airwpsync-connection' === $screen->id ) {
 			wp_enqueue_script( 'air-wp-sync-alpine', plugins_url( 'assets/js/alpinejs@3.10.2.min.js', AIR_WP_SYNC_PLUGIN_FILE ), false, AIR_WP_SYNC_VERSION, false );
-			wp_enqueue_script( 'air-wp-sync-sortable', plugins_url( 'assets/js/Sortable.min.js', AIR_WP_SYNC_PLUGIN_FILE ), false, AIR_WP_SYNC_VERSION, false );
-			wp_enqueue_script( 'air-wp-sync-admin', plugins_url( 'assets/js/admin-page.js', AIR_WP_SYNC_PLUGIN_FILE ), array( 'air-wp-sync-alpine', 'air-wp-sync-sortable', 'jquery-ui-tooltip' ), AIR_WP_SYNC_VERSION, false );
+			wp_enqueue_script( 'air-wp-sync-admin', plugins_url( 'assets/js/admin-page.js', AIR_WP_SYNC_PLUGIN_FILE ), array( 'air-wp-sync-alpine', 'jquery-ui-tooltip' ), AIR_WP_SYNC_VERSION, false );
+			wp_enqueue_script( 'air-wp-sync-admin-metabox-mapping', plugins_url( 'assets/js/metabox-mapping/main.js', AIR_WP_SYNC_PLUGIN_FILE ), array( 'air-wp-sync-admin' ), AIR_WP_SYNC_VERSION, false );
 			wp_add_inline_script( 'air-wp-sync-admin', 'var airWpSync = ' . $this->get_json_config(), 'before' );
 			wp_localize_script(
 				'air-wp-sync-admin',

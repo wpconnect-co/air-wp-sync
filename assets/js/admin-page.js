@@ -1,4 +1,5 @@
 function airWpSyncSettingsHandler() {
+    const $ = jQuery;
     return {
         config: airWpSyncGetConfig(),
         bases: [],
@@ -35,113 +36,9 @@ function airWpSyncSettingsHandler() {
         loadingTables: false,
         validation: {},
         nonce: document.getElementById('air-wp-sync-ajax-nonce').value,
+        mappingOptions: {},
         init() {
             this.loadAirtableBases();
-        },
-        addMappingRow() {
-            this.config.mapping.push({
-                airtable: this.getAirtableFirstOption(),
-                wordpress: this.getWordpressFirstOption(this.getAirtableFirstOption()),
-                options: {},
-            });
-        },
-        removeMappingRow(index) {
-            this.config.mapping.splice(index, 1);
-        },
-        getWordPressOptions(airtableId) {
-            var airtableField = this.fields().find(function(field) {
-                return field.id === airtableId;
-            });
-
-            var self = this;
-            var mappingOptions = {};
-            var defaultMappingOptions = JSON.parse(JSON.stringify(window.airWpSync.mappingOptions));
-
-            // Filter options by post type
-            for (var groupName in defaultMappingOptions) {
-                var group = defaultMappingOptions[groupName];
-                group.options = group.options.filter(function(option) {
-                    return self.isOptionavailable(option.value);
-                });
-                if (group.options.length > 0) {
-                    mappingOptions[groupName] = group;
-                }
-            }
-
-            // Filter options by supported types
-            var airtableType = airtableField ? airtableField.type : '';
-            // Use result type for computed fields (formula, lookup)
-            if (airtableField && airtableField.options && airtableField.options.result && airtableField.options.result.type ) {
-                airtableType = airtableField.options.result.type;
-            }
-            for (var groupName in defaultMappingOptions) {
-                var group = defaultMappingOptions[groupName];
-                group.options = group.options.filter(function(option) {
-                    return option.supported_sources.indexOf(airtableType) > -1
-                });
-                if (group.options.length > 0) {
-                    mappingOptions[groupName] = group;
-                }
-            }
-
-            // Check if some options must be disabled
-            for (var groupName in mappingOptions) {
-                var group = mappingOptions[groupName];
-                group.options.forEach(function(option) {
-                    option.enabled = option.enabled && !self.isOptionDisabled(option);
-                });
-            }
-
-            return mappingOptions;
-        },
-        isOptionavailable(value) {
-            var available = false;
-            var featuresByPostType = window.airWpSync.featuresByPostType || {};
-
-            var postType = this.config.post_type || '';
-            if (postType === 'custom') {
-                var newpostType = this.config.post_type_slug || '';
-                if (newpostType && featuresByPostType.hasOwnProperty(newpostType)) {
-                    postType = newpostType;
-                }
-            }
-
-            var group = value.substring(0, value.indexOf('::'));
-            var feature = value.substring(value.indexOf('::') + 2);
-
-            // Check if feature is available for post type
-            if (featuresByPostType.hasOwnProperty(postType) && featuresByPostType[postType].hasOwnProperty(group) && Array.isArray(featuresByPostType[postType][group])) {
-                available = featuresByPostType[postType][group].indexOf(feature) > -1;
-            }
-
-            return available;
-        },
-        isOptionDisabled(option) {
-            if (option.allow_multiple) {
-                return false;
-            }
-            return this.config.mapping.reduce(function(result, current) {
-                return current.wordpress && current.wordpress === option.value ? true : result;
-            }, false);
-        },
-        getAirtableFirstOption() {
-            return this.fields().length > 0 ? this.fields()[0].id : '';
-        },
-        getWordpressFirstOption(airtableId) {
-            var optionGroups = this.getWordPressOptions(airtableId);
-            for (group in optionGroups) {
-                var option = optionGroups[group].options.reduce(function(result, option) {
-                    return !result && option.enabled ? option : result;
-                }, false);
-                if (option) {
-                    return option.value;
-                }
-            }
-            return false;
-        },
-        updateWordpressOption(field) {
-            field.wordpress = null;
-            field.wordpress = this.getWordpressFirstOption(field.airtable);
         },
         getValidationCssClass(key) {
             if (key === 'post_type_slug') {
@@ -252,6 +149,7 @@ function airWpSyncSettingsHandler() {
                     }
                     self.loadingTables = false;
                     self.checkFormulaFilter();
+                    self.updateWordPressOptions();
                 });
             }
         },
@@ -259,6 +157,7 @@ function airWpSyncSettingsHandler() {
             this.config.view = null;
             this.config.mapping = [];
             this.checkFormulaFilter();
+            self.updateWordPressOptions();
         },
         checkFormulaFilter() {
             this.validation.formulaFilter = {};
@@ -290,6 +189,28 @@ function airWpSyncSettingsHandler() {
                     }
                 });
             }
+        },
+        updateWordPressOptions() {
+            this.refreshMetaboxMapping();
+        },
+        refreshMetaboxMapping() {
+            const self = this;
+            if (!self.config.table) {
+                $('#airwpsync-metabox-mapping').empty();
+                return;
+            }
+            window.airWPSyncRenderMetaboxMapping({
+                id: 'airwpsync-metabox-mapping',
+                i18n: wp.i18n,
+                mappingInit: [...self.config.mapping],
+                defaultMappingOptions: window.airWpSync.mappingOptions,
+                featuresByPostType: window.airWpSync.featuresByPostType,
+                fields: self.fields(),
+                config: {
+                    post_type: self.config.post_type,
+                    post_type_slug: self.config.post_type_slug,
+                }
+            });
         },
     }
 }

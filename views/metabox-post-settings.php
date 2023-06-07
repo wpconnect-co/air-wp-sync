@@ -12,7 +12,7 @@ if ( ! defined( 'WPINC' ) ) {
             <label for="post_type"><?php esc_html_e( 'Post Type', 'air-wp-sync' ); ?></label>
         </th>
         <td>
-            <select class="regular-text ltr" name="airwpsync::post_type" x-model="config.post_type" x-init="config.post_type = config.post_type || $el.value;">
+            <select class="regular-text ltr" name="airwpsync::post_type" x-model="config.post_type" x-init="config.post_type = config.post_type || $el.value;" @change="updateWordPressOptions();">
                 <?php foreach ( $post_types as $post_type ) : ?>
                     <option value="<?php echo esc_attr( $post_type['value'] ); ?>" <?php echo !$post_type['enabled'] ? 'disabled="disabled"' : '' ?>><?php echo esc_html( $post_type['label'] ); ?></option>
                 <?php endforeach; ?>
