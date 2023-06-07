@@ -39,6 +39,14 @@ function airWpSyncSettingsHandler() {
         mappingOptions: {},
         init() {
             this.loadAirtableBases();
+
+            // Update mapping from React
+            $(document).on('airwpsync/mapping-updated', function (e) {
+                self.config = {
+                    ...self.config,
+                    mapping: e.detail
+                };
+            });
         },
         getValidationCssClass(key) {
             if (key === 'post_type_slug') {
