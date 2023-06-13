@@ -2,16 +2,16 @@
 # This file is distributed under the GPLv2 or later License.
 msgid ""
 msgstr ""
-"Project-Id-Version: Air WP Sync - Airtable to WordPress 1.3.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/air-wp-sync\n"
+"Project-Id-Version: Air WP Sync - Airtable to WordPress 1.4.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/air-wp-sync/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-03-31T13:37:33+00:00\n"
+"POT-Creation-Date: 2023-06-07T14:30:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.7.1\n"
+"X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: air-wp-sync\n"
 
 #. Plugin Name of the plugin
@@ -376,10 +376,6 @@ msgstr ""
 #: views/metabox-airtable-settings.php:16
 #: views/metabox-airtable-settings.php:32
 #: views/metabox-airtable-settings.php:51
-#: views/metabox-mapping.php:15
-#: views/metabox-mapping.php:20
-#: views/metabox-mapping.php:40
-#: views/metabox-mapping.php:55
 msgid "(required)"
 msgstr ""
 
@@ -417,32 +413,6 @@ msgstr ""
 
 #: views/metabox-import-infos.php:23
 msgid "You will be able to sync your Airtable content once you have saved this connection."
-msgstr ""
-
-#: views/metabox-mapping.php:13
-#: views/metabox-mapping.php:38
-msgid "Airtable Field"
-msgstr ""
-
-#: views/metabox-mapping.php:18
-#: views/metabox-mapping.php:53
-msgid "Import As"
-msgstr ""
-
-#: views/metabox-mapping.php:29
-msgid "Click the <strong>+ Add Field</strong> button to create your first field."
-msgstr ""
-
-#: views/metabox-mapping.php:71
-msgid "Sort"
-msgstr ""
-
-#: views/metabox-mapping.php:75
-msgid "Remove"
-msgstr ""
-
-#: views/metabox-mapping.php:88
-msgid "+ Add Field"
 msgstr ""
 
 #: views/metabox-post-settings.php:24
@@ -543,4 +513,46 @@ msgstr ""
 
 #: views/metabox-sync.php:74
 msgid "Enables instant synchronization of your content. Using an Airtable automation, you can choose your own trigger and the connection will be updated as soon as the webhook url below is called."
+msgstr ""
+
+#: assets/js/metabox-mapping/main.js:3630
+msgid "Custom Field"
+msgstr ""
+
+#: assets/js/metabox-mapping/main.js:3632
+#: assets/js/metabox-mapping/main.js:3644
+#: assets/js/metabox-mapping/main.js:3672
+#: assets/js/metabox-mapping/main.js:7529
+#: assets/js/metabox-mapping/main.js:7534
+msgid " (required)"
+msgstr ""
+
+#: assets/js/metabox-mapping/main.js:3642
+#: assets/js/metabox-mapping/main.js:7527
+msgid "Airtable Field"
+msgstr ""
+
+#: assets/js/metabox-mapping/main.js:3652
+msgid "Fields"
+msgstr ""
+
+#: assets/js/metabox-mapping/main.js:3670
+#: assets/js/metabox-mapping/main.js:7532
+msgid "Import As"
+msgstr ""
+
+#: assets/js/metabox-mapping/main.js:3694
+msgid "Sort"
+msgstr ""
+
+#: assets/js/metabox-mapping/main.js:3698
+msgid "Remove"
+msgstr ""
+
+#: assets/js/metabox-mapping/main.js:7547
+msgid "Click the <strong>+ Add Field</strong> button to create your first field."
+msgstr ""
+
+#: assets/js/metabox-mapping/main.js:7558
+msgid "+ Add Field"
 msgstr ""
