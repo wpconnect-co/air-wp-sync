@@ -93,8 +93,8 @@ class Air_WP_Sync_Post_Meta_Destination extends Air_WP_Sync_Abstract_Destination
 			),
 			array(
 				'value'             => 'custom_field',
-				'label'             => __( 'Custom Field...', 'air-wp-sync' ),
-				'enabled'           => true,
+				'label'             => __( 'Custom Field... (Pro version)', 'air-wp-sync' ),
+				'enabled'           => false,
 				'allow_multiple'    => true,
 				'supported_sources' => array(
 					'autoNumber',
@@ -159,20 +159,6 @@ class Air_WP_Sync_Post_Meta_Destination extends Air_WP_Sync_Abstract_Destination
 			}
 			if ( ! empty( $value ) && ! is_int( $value ) ) {
 				$value = null;
-			}
-		} else {
-			// Markdown
-			if ( 'richText' === $source_type ) {
-				$value = $this->markdown_formatter->format( $value );
-			}
-			// Attachments
-			elseif ( 'multipleAttachments' === $source_type ) {
-				$value = $this->attachment_formatter->format( $value, $importer, $post_id );
-			}
-			// Checkbox
-			elseif ( 'checkbox' === $source_type ) {
-				// Convert boolean to 0|1
-				$value = (int) filter_var( $value, FILTER_VALIDATE_BOOLEAN );
 			}
 		}
 
