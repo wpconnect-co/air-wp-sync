@@ -48,9 +48,6 @@ class Air_WP_Sync {
 
 		new Air_WP_Sync_Action_Consumer( );
 
-		// Init API
-		new Air_WP_Sync_Api_Import_Route( );
-
 		// Init Sources
 		new Air_WP_Sync_Barcode_Source();
 		new Air_WP_Sync_Collaborator_Source();
