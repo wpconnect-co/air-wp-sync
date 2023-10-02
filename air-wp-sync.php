@@ -44,70 +44,70 @@ if (file_exists(WP_PLUGIN_DIR . '/air-wp-sync-pro/air-wp-sync.php')) {
 	}
 }
 
-define( 'AIR_WP_SYNC_PRO_VERSION', '2.0.3' );
-define( 'AIR_WP_SYNC_PRO_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
-define( 'AIR_WP_SYNC_PRO_PLUGIN_FILE', __FILE__ );
-define( 'AIR_WP_SYNC_PRO_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'AIR_WP_SYNC_PRO_BASENAME', plugin_basename( __FILE__ ) );
-define( 'AIR_WP_SYNC_PRO_LOGDIR', wp_upload_dir( null, false )['basedir'] . '/airwpsync-logs/' );
+define( 'AIR_WP_SYNC_VERSION', '2.0.3' );
+define( 'AIR_WP_SYNC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'AIR_WP_SYNC_PLUGIN_FILE', __FILE__ );
+define( 'AIR_WP_SYNC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'AIR_WP_SYNC_BASENAME', plugin_basename( __FILE__ ) );
+define( 'AIR_WP_SYNC_LOGDIR', wp_upload_dir( null, false )['basedir'] . '/airwpsync-logs/' );
 
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'vendor/woocommerce/action-scheduler/action-scheduler.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'vendor/woocommerce/action-scheduler/action-scheduler.php';
 
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-settings.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-module.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-importer.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-destination.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-api-abstract-route.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-settings.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-module.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-importer.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-destination.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-api-abstract-route.php';
 
 
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-parsedown.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-options.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-licensing.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-updater.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-parsedown.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-options.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-licensing.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-updater.php';
 
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-action-consumer.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-importer-settings.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-helper.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/admin/class-air-wp-sync-admin.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-airtable-api-client.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-cli.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-api-import-route.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-action-consumer.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-importer-settings.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-helper.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/class-air-wp-sync-admin.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-airtable-api-client.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-cli.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-api-import-route.php';
 
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'modules/post/class-air-wp-sync-post-module.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'modules/user/class-air-wp-sync-user-module.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'modules/post/class-air-wp-sync-post-module.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'modules/user/class-air-wp-sync-user-module.php';
 
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-attachments-formatter.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-markdown-formatter.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-terms-formatter.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-interval-formatter.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-barcode-source.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-collaborator-source.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-link-to-another-record-source.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-formula-source.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-unsupported-source.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-attachments-formatter.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-markdown-formatter.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-terms-formatter.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-interval-formatter.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-barcode-source.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-collaborator-source.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-link-to-another-record-source.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-formula-source.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-unsupported-source.php';
 
-if ( file_exists( AIR_WP_SYNC_PRO_PLUGIN_DIR . 'pro-plus/class-air-wp-sync-pro-plus.php' ) ) {
-	require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'pro-plus/class-air-wp-sync-pro-plus.php';
+if ( file_exists( AIR_WP_SYNC_PLUGIN_DIR . 'pro-plus/class-air-wp-sync-pro-plus.php' ) ) {
+	require_once AIR_WP_SYNC_PLUGIN_DIR . 'pro-plus/class-air-wp-sync-pro-plus.php';
 	new Air_WP_Sync_Pro_Plus();
 }
 
-if ( ! defined( 'AIR_WP_SYNC_PRO_WPC_PRODUCT_ID' ) ) {
-	define( 'AIR_WP_SYNC_PRO_WPC_PRODUCT_ID', 5437 );
+if ( ! defined( 'AIR_WP_SYNC_WPC_PRODUCT_ID' ) ) {
+	define( 'AIR_WP_SYNC_WPC_PRODUCT_ID', 5437 );
 }
 
-if ( ! defined( 'AIR_WP_SYNC_PRO_WPC_URL' ) ) {
-	define( 'AIR_WP_SYNC_PRO_WPC_URL', 'https://wpconnect.co' );
+if ( ! defined( 'AIR_WP_SYNC_WPC_URL' ) ) {
+	define( 'AIR_WP_SYNC_WPC_URL', 'https://wpconnect.co' );
 }
 
-register_deactivation_hook( __FILE__, __NAMESPACE__ . '\air_wp_sync_pro_deactivate' );
+register_deactivation_hook( __FILE__, __NAMESPACE__ . '\air_wp_sync_deactivate' );
 
 
-if (!function_exists(__NAMESPACE__ . '\air_wp_sync_pro_deactivate')) {
+if (!function_exists(__NAMESPACE__ . '\air_wp_sync_deactivate')) {
 	/**
 	 * The code that runs during plugin deactivation.
 	 */
-	function air_wp_sync_pro_deactivate() {
+	function air_wp_sync_deactivate() {
 		// flush rewrite rules
 		flush_rewrite_rules();
 		// Clear hooks

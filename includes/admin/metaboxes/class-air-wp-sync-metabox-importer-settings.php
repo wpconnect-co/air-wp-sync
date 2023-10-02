@@ -32,6 +32,6 @@ class Air_WP_Sync_Metabox_Importer_Settings {
 	 */
 	public function display( $post ) {
 		$modules = Air_WP_Sync_Helper::get_modules();
-		include_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'views/metabox-importer-settings.php';
+		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-importer-settings.php';
 	}
 }

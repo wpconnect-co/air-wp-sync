@@ -133,10 +133,10 @@ abstract class Air_WP_Sync_Abstract_Importer {
 	 * Log message to file and WPCLI output
 	 */
 	public function log( $message, $level = 'log' ) {
-		if ( ! is_dir( AIR_WP_SYNC_PRO_LOGDIR ) ) {
-			wp_mkdir_p( AIR_WP_SYNC_PRO_LOGDIR );
+		if ( ! is_dir( AIR_WP_SYNC_LOGDIR ) ) {
+			wp_mkdir_p( AIR_WP_SYNC_LOGDIR );
 		}
-		$file = fopen( AIR_WP_SYNC_PRO_LOGDIR . '/' . $this->infos()->get( 'slug' ) . '-' . gmdate( 'Y-m-d' ) . '-' . $this->get_run_id() . '.log', 'a' );
+		$file = fopen( AIR_WP_SYNC_LOGDIR . '/' . $this->infos()->get( 'slug' ) . '-' . gmdate( 'Y-m-d' ) . '-' . $this->get_run_id() . '.log', 'a' );
 		if ( ! is_string( $message ) ) {
 			$message = var_export( $message, true );
 		}
@@ -383,7 +383,7 @@ abstract class Air_WP_Sync_Abstract_Importer {
 	 * Compare hashes to check if WP object needs update
 	 */
 	protected function needs_update( $content_id, $record ) {
-		if ( defined( 'AIR_WP_SYNC_PRO_FORCE_UPDATES' ) && AIR_WP_SYNC_PRO_FORCE_UPDATES ) {
+		if ( defined( 'AIR_WP_SYNC_FORCE_UPDATES' ) && AIR_WP_SYNC_FORCE_UPDATES ) {
 			return true;
 		}
 		return $this->generate_hash( $record ) !== $this->get_existing_content_hash( $content_id );

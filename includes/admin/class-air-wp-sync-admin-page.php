@@ -47,7 +47,7 @@ class Air_WP_Sync_Admin_Page {
 	public function register_styles_scripts() {
 		$screen = get_current_screen();
 		if ( is_object( $screen ) && 'air-wp-sync_page_air-wp-sync-settings' === $screen->id ) {
-			wp_enqueue_script( 'air-wp-sync-settings', plugins_url( 'assets/js/settings-page.js', AIR_WP_SYNC_PRO_PLUGIN_FILE ), array( 'jquery-ui-tooltip' ), AIR_WP_SYNC_PRO_VERSION, false );
+			wp_enqueue_script( 'air-wp-sync-settings', plugins_url( 'assets/js/settings-page.js', AIR_WP_SYNC_PLUGIN_FILE ), array( 'jquery-ui-tooltip' ), AIR_WP_SYNC_VERSION, false );
 		}
 	}
 
@@ -68,7 +68,7 @@ class Air_WP_Sync_Admin_Page {
 
 		$license_key    = $this->options->get( 'license_key' );
 		$license_status = $this->options->get( 'license_status' );
-		include_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'views/settings-page.php';
+		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/settings-page.php';
 	}
 
 	/**

@@ -2,11 +2,11 @@
 
 namespace Air_WP_Sync_Free;
 
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'modules/post/class-air-wp-sync-post-helpers.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'modules/post/class-air-wp-sync-post-importer.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'modules/post/destinations/class-air-wp-sync-post-destination.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'modules/post/destinations/class-air-wp-sync-post-meta-destination.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'modules/post/destinations/class-air-wp-sync-taxonomy-destination.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'modules/post/class-air-wp-sync-post-helpers.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'modules/post/class-air-wp-sync-post-importer.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'modules/post/destinations/class-air-wp-sync-post-destination.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'modules/post/destinations/class-air-wp-sync-post-meta-destination.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'modules/post/destinations/class-air-wp-sync-taxonomy-destination.php';
 
 /**
  * Post Module
@@ -50,7 +50,7 @@ class Air_WP_Sync_Post_Module extends Air_WP_Sync_Abstract_Module {
 	public function register_styles_scripts() {
 		$screen = get_current_screen();
 		if ( is_object( $screen ) && 'airwpsync-connection' === $screen->id ) {
-			wp_enqueue_script( 'air-wp-sync-post-hooks', plugins_url( 'modules/post/assets/js/hooks.js', AIR_WP_SYNC_PRO_PLUGIN_FILE ), array( 'air-wp-sync-admin' ), AIR_WP_SYNC_PRO_VERSION, false );
+			wp_enqueue_script( 'air-wp-sync-post-hooks', plugins_url( 'modules/post/assets/js/hooks.js', AIR_WP_SYNC_PLUGIN_FILE ), array( 'air-wp-sync-admin' ), AIR_WP_SYNC_VERSION, false );
 		}
 	}
 

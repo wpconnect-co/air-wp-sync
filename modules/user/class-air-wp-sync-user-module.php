@@ -2,9 +2,9 @@
 
 namespace Air_WP_Sync_Free;
 
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'modules/user/class-air-wp-sync-user-importer.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'modules/user/destinations/class-air-wp-sync-user-destination.php';
-require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'modules/user/destinations/class-air-wp-sync-user-meta-destination.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'modules/user/class-air-wp-sync-user-importer.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'modules/user/destinations/class-air-wp-sync-user-destination.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'modules/user/destinations/class-air-wp-sync-user-meta-destination.php';
 
 /**
  * User Module
@@ -36,7 +36,7 @@ class Air_WP_Sync_User_Module extends Air_WP_Sync_Abstract_Module {
 	public function register_styles_scripts() {
 		$screen = get_current_screen();
 		if ( is_object( $screen ) && 'airwpsync-connection' === $screen->id ) {
-			wp_enqueue_script( 'air-wp-sync-user-hooks', plugins_url( 'modules/user/assets/js/hooks.js', AIR_WP_SYNC_PRO_PLUGIN_FILE ), array( 'air-wp-sync-admin' ), AIR_WP_SYNC_PRO_VERSION, false );
+			wp_enqueue_script( 'air-wp-sync-user-hooks', plugins_url( 'modules/user/assets/js/hooks.js', AIR_WP_SYNC_PLUGIN_FILE ), array( 'air-wp-sync-admin' ), AIR_WP_SYNC_VERSION, false );
 		}
 	}
 

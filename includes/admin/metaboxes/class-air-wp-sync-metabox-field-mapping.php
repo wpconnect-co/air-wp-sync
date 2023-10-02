@@ -34,7 +34,7 @@ class Air_WP_Sync_Metabox_Field_Mapping {
 	 */
 	public function display() {
 		$mapping_validation_rules = apply_filters( 'airwpsync/mapping_validation_rules', array( 'required' ) );
-		include_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'views/metabox-mapping.php';
+		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-mapping.php';
 	}
 
 	/**
