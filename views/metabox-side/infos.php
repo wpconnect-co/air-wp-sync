@@ -19,7 +19,7 @@
 <h4><?php esc_html_e( 'Last Sync', 'air-wp-sync' ); ?></h4>
 <p>
     <?php if ( $last_updated ) : ?>
-        <?php echo \Air_WP_Sync_Pro\Air_WP_Sync_Helper::get_formatted_date_time( $last_updated ); ?>
+        <?php echo \Air_WP_Sync_Free\Air_WP_Sync_Helper::get_formatted_date_time( $last_updated ); ?>
     <?php else : ?>
         --
     <?php endif; ?>
@@ -29,7 +29,7 @@
         <h4><?php esc_html_e( 'Scheduled Next Sync', 'air-wp-sync' ); ?></h4>
         <p>
             <?php if ( $next_sync ) : ?>
-                <?php echo \Air_WP_Sync_Pro\Air_WP_Sync_Helper::get_formatted_date_time( $next_sync ); ?>
+                <?php echo \Air_WP_Sync_Free\Air_WP_Sync_Helper::get_formatted_date_time( $next_sync ); ?>
             <?php else : ?>
                 --
             <?php endif; ?>

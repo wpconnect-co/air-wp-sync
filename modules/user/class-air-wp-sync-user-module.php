@@ -1,6 +1,6 @@
 <?php
 
-namespace Air_WP_Sync_Pro;
+namespace Air_WP_Sync_Free;
 
 require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'modules/user/class-air-wp-sync-user-importer.php';
 require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'modules/user/destinations/class-air-wp-sync-user-destination.php';

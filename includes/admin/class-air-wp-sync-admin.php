@@ -1,6 +1,6 @@
 <?php
 
-namespace Air_WP_Sync_Pro;
+namespace Air_WP_Sync_Free;
 
 require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/admin/class-air-wp-sync-admin-connections-list.php';
 require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/admin/class-air-wp-sync-admin-connection.php';

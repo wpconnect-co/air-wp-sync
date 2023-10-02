@@ -14,7 +14,7 @@
  * Domain Path: /languages/
  */
 
-namespace Air_WP_Sync_Pro;
+namespace Air_WP_Sync_Free;
 
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
