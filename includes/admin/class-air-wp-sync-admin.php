@@ -4,7 +4,6 @@ namespace Air_WP_Sync_Free;
 
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/class-air-wp-sync-admin-connections-list.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/class-air-wp-sync-admin-connection.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/class-air-wp-sync-admin-page.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/metaboxes/class-air-wp-sync-metabox-field-mapping.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/metaboxes/class-air-wp-sync-metabox-global-settings.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/metaboxes/class-air-wp-sync-metabox-importer-settings.php';
@@ -18,7 +17,7 @@ class Air_WP_Sync_Admin {
 	/**
 	 * Constructor
 	 */
-	public function __construct( $options, $licensing ) {
+	public function __construct( ) {
 
 		add_action( 'admin_menu', array( $this, 'add_menu' ), 100 );
 		add_action( 'in_admin_header', array( $this, 'in_admin_header' ) );
@@ -29,7 +28,6 @@ class Air_WP_Sync_Admin {
 
 		new Air_WP_Sync_Admin_Connections_List( );
 		new Air_WP_Sync_Admin_Connection( );
-		new Air_WP_Sync_Admin_Page( $options, $licensing );
 	}
 
 	/**
@@ -84,7 +82,7 @@ class Air_WP_Sync_Admin {
 		return array_merge(
 			$links,
 			array(
-				'settings' => '<a href="' . admin_url( 'edit.php?post_type=airwpsync-connection&page=air-wp-sync-settings' ) . '">' . esc_html__( 'Settings', 'air-wp-sync' ) . '</a>',
+				'upgrade'  => '<a href="https://wpconnect.co/air-wp-sync-plugin/" target="_blank"><b>' . esc_html__( 'Upgrade to pro version', 'air-wp-sync' ) . '</b></a>',
 			)
 		);
 	}

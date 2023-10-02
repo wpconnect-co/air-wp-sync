@@ -62,9 +62,6 @@ require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-api-abstract-r
 
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-parsedown.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-options.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-licensing.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-updater.php';
 
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-action-consumer.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-importer-settings.php';
@@ -86,19 +83,6 @@ require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-collab
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-link-to-another-record-source.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-formula-source.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-unsupported-source.php';
-
-if ( file_exists( AIR_WP_SYNC_PLUGIN_DIR . 'pro-plus/class-air-wp-sync-pro-plus.php' ) ) {
-	require_once AIR_WP_SYNC_PLUGIN_DIR . 'pro-plus/class-air-wp-sync-pro-plus.php';
-	new Air_WP_Sync_Pro_Plus();
-}
-
-if ( ! defined( 'AIR_WP_SYNC_WPC_PRODUCT_ID' ) ) {
-	define( 'AIR_WP_SYNC_WPC_PRODUCT_ID', 5437 );
-}
-
-if ( ! defined( 'AIR_WP_SYNC_WPC_URL' ) ) {
-	define( 'AIR_WP_SYNC_WPC_URL', 'https://wpconnect.co' );
-}
 
 register_deactivation_hook( __FILE__, __NAMESPACE__ . '\air_wp_sync_deactivate' );
 

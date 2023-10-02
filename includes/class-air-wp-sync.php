@@ -12,12 +12,6 @@ class Air_WP_Sync {
 	/** @var array Available importers */
 	protected $importers = array();
 
-	/** @var Air_WP_Sync_Options Plugin settings */
-	protected $options;
-
-	/** @var Air_WP_Sync_Licensing Licensing API */
-	protected $licensing;
-
 	/**
 	 * Constructor
 	 */
@@ -43,12 +37,9 @@ class Air_WP_Sync {
 
 		$this->load_importers();
 
-		$this->options   = new Air_WP_Sync_Options();
-		$this->licensing = new Air_WP_Sync_Licensing( AIR_WP_SYNC_WPC_URL, AIR_WP_SYNC_WPC_PRODUCT_ID );
-
 		// Admin
 		if ( is_admin() ) {
-			new Air_WP_Sync_Admin( $this->options, $this->licensing );
+			new Air_WP_Sync_Admin( );
 		}
 
 		// Initalize WP_CLI only in cli mode
@@ -70,9 +61,6 @@ class Air_WP_Sync {
 
 		// Init Destinations with Formatters
 		do_action( 'airwpsync/register_destination' );
-
-		// init updater
-		$this->load_updater();
 	}
 
 	/**
@@ -235,24 +223,4 @@ class Air_WP_Sync {
 		}
 	}
 
-	/**
-	 * Enable plugin updates
-	 */
-	protected function load_updater() {
-		// To support auto-updates, this needs to run during the wp_version_check cron job for privileged users.
-		$doing_cron = defined( 'DOING_CRON' ) && DOING_CRON;
-		if ( current_user_can( 'manage_options' ) || $doing_cron ) {
-			// Instantiate self-contained classes.
-			$plugin_updater = new Air_WP_Sync_Updater(
-				AIR_WP_SYNC_WPC_URL,
-				AIR_WP_SYNC_PLUGIN_FILE,
-				array(
-					'version' => AIR_WP_SYNC_VERSION,
-					'license' => $this->options->get( 'license_key' ),
-					'item_id' => AIR_WP_SYNC_WPC_PRODUCT_ID,
-					'author'  => 'WP connect',
-				)
-			);
-		}
-	}
 }
