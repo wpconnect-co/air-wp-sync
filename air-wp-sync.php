@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Air WP Sync Pro+ - Airtable to WordPress
+ * Plugin Name: Air WP Sync - Airtable to WordPress
  * Plugin URI: https://wpconnect.co/air-wp-sync-plugin/
  * Description: Swiftly sync Airtable to your WordPress website!
  * Version: 2.0.3
@@ -19,29 +19,6 @@ namespace Air_WP_Sync_Free;
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
 	die;
-}
-
-// Check if Air WP Sync pro is activated.
-if (file_exists(WP_PLUGIN_DIR . '/air-wp-sync-pro/air-wp-sync.php')) {
-	if ( is_multisite() && is_network_admin() ) {
-		$active_plugins = (array) get_site_option( 'active_sitewide_plugins', array() );
-		$active_plugins = array_keys( $active_plugins );
-	} else {
-		$active_plugins = (array) get_option( 'active_plugins', array() );
-	}
-	if (in_array('air-wp-sync-pro/air-wp-sync.php', $active_plugins, true)) {
-		set_transient( 'airwpsync_pro_deactivated_notice_id', 1, 1 * HOUR_IN_SECONDS );
-		deactivate_plugins( 'air-wp-sync-pro/air-wp-sync.php' );
-	}
-
-	if ((int) get_transient('airwpsync_pro_deactivated_notice_id') === 1) {
-		add_action( 'admin_notices', function () {
-			?><div class="notice notice-warning"><?php
-			?><p><?php esc_html_e( "Air WP Sync Pro+ and Air WP Sync Pro should not be active at the same time. We've automatically deactivated Air WP Sync Pro.", 'air-wp-sync' ); ?></p><?php
-			?></div><?php
-			delete_transient('airwpsync_pro_deactivated_notice_id');
-		});
-	}
 }
 
 define( 'AIR_WP_SYNC_VERSION', '2.0.3' );
