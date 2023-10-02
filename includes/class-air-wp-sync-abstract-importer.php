@@ -1,15 +1,15 @@
 <?php
 
-namespace Air_WP_Sync_Free;
+namespace Air_WP_Sync_Pro;
 
 use DateTime, DateTimeZone, DateInterval;
 use Exception, TypeError;
 use WP_Error, WP_CLI;
 
 /**
- * Importer
+ * Abstract Importer
  */
-class Air_WP_Sync_Importer {
+abstract class Air_WP_Sync_Abstract_Importer {
 	/** @var Air_WP_Sync_Importer_Settings Infos */
 	public $infos;
 
@@ -19,42 +19,27 @@ class Air_WP_Sync_Importer {
 	/** @var Air_WP_Sync_Airtable_Api_Client Api Client */
 	protected $api_client;
 
+	/** @var Air_WP_Sync_Abstract_Module module */
+	protected $module;
+
 	/**
 	 * Constructor
 	 */
-	public function __construct( $post ) {
-		$this->load_settings( $post );
-		$this->schedule_cron_event();
+	public function __construct( $importer_post_object, $module ) {
+		$this->module = $module;
+		$this->load_settings( $importer_post_object );
 
-		if ( $this->config()->get( 'post_type' ) === 'custom' ) {
-			$this->register_post_type();
-		}
+		add_filter( 'airwpsync/get_importers', array( $this, 'register' ) );
+		$this->init();
+		$this->schedule_cron_event();
 	}
 
 	/**
-	 * Register associated post type
+	 * Register importer
 	 */
-	public function register_post_type() {
-		$cpt_slug = sanitize_key( $this->config()->get( 'post_type_slug' ) );
-		$cpt_name = $this->config()->get( 'post_type_name' );
-
-		if ( $cpt_slug && $cpt_name ) {
-			register_post_type(
-				$cpt_slug,
-				array(
-					'labels'   => array(
-						'name'          => $cpt_name,
-						'singular_name' => $cpt_name,
-					),
-					'public'   => true,
-					'supports' => array( 'title', 'editor', 'author', 'excerpt', 'thumbnail', 'custom-fields' ),
-					'rewrite'  => array(
-						'slug'       => $cpt_slug,
-						'with_front' => false,
-					),
-				)
-			);
-		}
+	public function register( $importers ) {
+		$importers[] = $this;
+		return $importers;
 	}
 
 	/**
@@ -68,6 +53,14 @@ class Air_WP_Sync_Importer {
 	 * Config getter
 	 */
 	public function config() {
+		if (!$this->config->get( 'enable_link_to_another_record' ) && $this->config->get( 'mapping' )) {
+			foreach ($this->config->get( 'mapping' ) as $mapping) {
+				if ($mapping['airtable'] && strpos($mapping['airtable'], '__rel__') === 0) {
+					$this->config->set( 'enable_link_to_another_record', 'yes' );
+					break;
+				}
+			}
+		}
 		return $this->config;
 	}
 
@@ -76,13 +69,6 @@ class Air_WP_Sync_Importer {
 	 */
 	public function get_next_scheduled_sync() {
 		return wp_next_scheduled( $this->get_schedule_slug() );
-	}
-
-	/**
-	 * Post Type getter
-	 */
-	public function get_post_type() {
-		return $this->config()->get( 'post_type' ) === 'custom' ? $this->config()->get( 'post_type_slug' ) : $this->config()->get( 'post_type' );
 	}
 
 	/**
@@ -147,10 +133,10 @@ class Air_WP_Sync_Importer {
 	 * Log message to file and WPCLI output
 	 */
 	public function log( $message, $level = 'log' ) {
-		if ( ! is_dir( AIR_WP_SYNC_LOGDIR ) ) {
-			wp_mkdir_p( AIR_WP_SYNC_LOGDIR );
+		if ( ! is_dir( AIR_WP_SYNC_PRO_LOGDIR ) ) {
+			wp_mkdir_p( AIR_WP_SYNC_PRO_LOGDIR );
 		}
-		$file = fopen( AIR_WP_SYNC_LOGDIR . '/' . $this->infos()->get( 'slug' ) . '-' . gmdate( 'Y-m-d' ) . '-' . $this->get_run_id() . '.log', 'a' );
+		$file = fopen( AIR_WP_SYNC_PRO_LOGDIR . '/' . $this->infos()->get( 'slug' ) . '-' . gmdate( 'Y-m-d' ) . '-' . $this->get_run_id() . '.log', 'a' );
 		if ( ! is_string( $message ) ) {
 			$message = var_export( $message, true );
 		}
@@ -168,22 +154,21 @@ class Air_WP_Sync_Importer {
 	 */
 	public function process_airtable_record( $record ) {
 		$this->log( sprintf( 'Record ID %s', $record->id ) );
-
 		try {
-			// Check if we have existing post for this record
-			$post_id = $this->get_object_id_from_record_id( $record->id, $this->get_post_type() );
-			if ( $post_id ) {
-				$this->log( sprintf( '- Found matching post, ID %s', $post_id ) );
+			// Check if we have existing content for this record
+			$content_id = $this->get_existing_content_id( $record );
+			if ( $content_id ) {
+				$this->log( sprintf( '- Found matching content, ID %s', $content_id ) );
 				// Check if we must update it
-				if ( 'add' !== $this->config()->get( 'sync_strategy' ) && $this->needs_update( $post_id, $record ) ) {
-					$post_id = $this->import_record( $record, $post_id );
+				if ( 'add' !== $this->config()->get( 'sync_strategy' ) && $this->needs_update( $content_id, $record ) ) {
+					$content_id = $this->import_record( $record, $content_id );
 				} else {
 					$this->log( sprintf( '- No update needed' ) );
 				}
 			} else {
-				$post_id = $this->import_record( $record );
+				$content_id = $this->import_record( $record );
 			}
-			return $post_id;
+			return $content_id;
 		} catch ( Exception $e ) {
 			$this->log( $e->getMessage() );
 			return new WP_Error( 'air-wp-sync-run-error', $e->getMessage() );
@@ -193,49 +178,15 @@ class Air_WP_Sync_Importer {
 		}
 	}
 
-	/**
-	 * Delete other posts existing in WP but deleted in AT
-	 */
-	public function delete_removed_posts() {
-		if ( 'add_update_delete' !== $this->config()->get( 'sync_strategy' ) ) {
-			return;
-		}
 
-		$post_ids = get_post_meta( $this->infos()->get( 'id' ), 'post_ids', true ) ?: array();
-		if ( ! is_array( $post_ids ) ) {
-			$post_ids = array();
-		}
-
-		$posts = get_posts(
-			array(
-				'post_type'      => $this->get_post_type(),
-				'post_status'    => 'any',
-				'post__not_in'   => $post_ids,
-				'fields'         => 'ids',
-				'posts_per_page' => -1,
-				'meta_query'     => array(
-					array(
-						'relation' => 'OR',
-						array(
-							'key'   => '_air_wp_sync_importer_id',
-							'value' => $this->infos()->get( 'id' ),
-						),
-						array(
-							'key'     => '_air_wp_sync_importer_id',
-							'compare' => 'NOT EXISTS',
-						),
-					),
-					array(
-						'key'     => '_air_wp_sync_record_id',
-						'compare' => 'EXISTS',
-					),
-				),
-			)
-		);
-		foreach ( $posts as $post_id ) {
-			wp_delete_post( $post_id, true );
-		}
+	public function get_module() {
+		return $this->module;
 	}
+
+	/**
+	 * Delete other content existing in WP but deleted in AT
+	 */
+	abstract public function delete_removed_contents();
 
 	/**
 	 * End run
@@ -268,7 +219,7 @@ class Air_WP_Sync_Importer {
 			)
 		);
 		// Remove temporary metas
-		update_post_meta( $importer_id, 'post_ids', null );
+		update_post_meta( $importer_id, 'content_ids', null );
 		update_post_meta( $importer_id, 'run', null );
 		update_post_meta( $importer_id, 'table_fields', null );
 		// Update status and error
@@ -283,23 +234,14 @@ class Air_WP_Sync_Importer {
 	/**
 	 * Get table fields from API
 	 */
-	protected function get_table_fields() {
+	public function get_table_fields() {
 		$app_id = $this->config()->get( 'app_id' );
 		$data   = $this->get_api_client()->get_tables( $app_id );
-		$table  = null;
-
-		if ( $data->tables ) {
-			foreach ( $data->tables as $t ) {
-				if ( $t->id === $this->config()->get( 'table' ) ) {
-					$table = $t;
-					break;
-				}
-			}
-		}
+		$table  = Air_WP_Sync_Helper::get_table_by_id($data->tables, $this->config()->get( 'table' ));
 
 		$fields = $table && $table->fields ? $table->fields : array();
 
-		return apply_filters( 'airwpsync/get_table_fields', $fields );
+		return apply_filters( 'airwpsync/get_table_fields', $fields, $app_id, $this->get_api_client(), $this->get_import_fields_options() );
 	}
 
 	/**
@@ -339,20 +281,46 @@ class Air_WP_Sync_Importer {
 	}
 
 	/**
+	 * Get mapped fields
+	 */
+	protected function get_mapped_fields( $record ) {
+		// Airtable omit keys for empty fields, lets add them with an empty string
+		$mapping       = ! empty( $this->config()->get( 'mapping' ) ) ? $this->config()->get( 'mapping' ) : array();
+		$airtable_keys = array_map(
+			function( $mapping_pair ) {
+				if ( preg_match( '/(.+)\.(.+)/', $mapping_pair['airtable'], $matches ) ) {
+					$airtable_id = $matches[1];
+				} else {
+					$airtable_id = $mapping_pair['airtable'];
+				}
+				return $airtable_id;
+			},
+			$mapping
+		);
+
+		$fields = array();
+		foreach ( $airtable_keys as $airtable_key ) {
+			$fields[ $airtable_key ] = isset( $record->fields->$airtable_key ) ? $record->fields->$airtable_key : '';
+		}
+
+		return apply_filters( 'airwpsync/import_record_fields', $fields, $this );
+	}
+
+	/**
 	 * Load importer settings from post object
 	 */
-	protected function load_settings( $post ) {
+	protected function load_settings( $importer_post_object ) {
 		$infos = array(
-			'id'       => $post->ID,
-			'slug'     => $post->post_name,
-			'title'    => $post->post_title,
-			'modified' => $post->post_modified_gmt,
-			'hash'     => wp_hash( $post->ID ),
+			'id'       => $importer_post_object->ID,
+			'slug'     => $importer_post_object->post_name,
+			'title'    => $importer_post_object->post_title,
+			'modified' => $importer_post_object->post_modified_gmt,
+			'hash'     => wp_hash( $importer_post_object->ID ),
 		);
 
 		$this->infos = new Air_WP_Sync_Importer_Settings( $infos );
 
-		$config       = json_decode( $post->post_content, true );
+		$config       = json_decode( $importer_post_object->post_content, true );
 		$this->config = new Air_WP_Sync_Importer_Settings( $config );
 	}
 
@@ -372,10 +340,8 @@ class Air_WP_Sync_Importer {
 			if ( false === $this->get_next_scheduled_sync() ) {
 				wp_schedule_event( $this->get_schedule_timestamp(), $this->config()->get( 'scheduled_sync.recurrence' ), $this->get_schedule_slug() );
 			}
-		} else {
-			if ( $this->get_next_scheduled_sync() ) {
-				wp_clear_scheduled_hook( $this->get_schedule_slug() );
-			}
+		} elseif ( $this->get_next_scheduled_sync() ) {
+			wp_clear_scheduled_hook( $this->get_schedule_slug() );
 		}
 	}
 
@@ -406,7 +372,7 @@ class Air_WP_Sync_Importer {
 	/**
 	 * Get or instanciate Airtable API client
 	 */
-	protected function get_api_client() {
+	public function get_api_client() {
 		if ( null === $this->api_client ) {
 			$this->api_client = new Air_WP_Sync_Airtable_Api_Client( $this->config()->get( 'api_key' ) );
 		}
@@ -414,126 +380,72 @@ class Air_WP_Sync_Importer {
 	}
 
 	/**
-	 * Import AT record
-	 */
-	protected function import_record( $record, $post_id = null ) {
-		$this->log( sprintf( $post_id ? '- Update record %s' : '- Create record %s', $record->id ) );
-
-		$record = apply_filters( 'airwpsync/import_record_data', $record, $this );
-
-		// Airtable omit keys for empty fields, lets add them with an empty string
-		$mapping       = ! empty( $this->config()->get( 'mapping' ) ) ? $this->config()->get( 'mapping' ) : array();
-		$airtable_keys = array_map(
-			function( $mapping_pair ) {
-				if ( preg_match( '/(.+)\.(.+)/', $mapping_pair['airtable'], $matches ) ) {
-					$airtable_id = $matches[1];
-				} else {
-					$airtable_id = $mapping_pair['airtable'];
-				}
-				return $airtable_id;
-			},
-			$mapping
-		);
-
-		$fields = array();
-		foreach ( $airtable_keys as $airtable_key ) {
-			$fields[ $airtable_key ] = isset( $record->fields->$airtable_key ) ? $record->fields->$airtable_key : '';
-		}
-
-		$fields = apply_filters( 'airwpsync/import_record_fields', $fields, $this );
-
-		$post_data = array(
-			'post_type'   => $this->get_post_type(),
-			'post_author' => $this->config()->get( 'post_author' ),
-			'post_status' => $this->config()->get( 'post_status' ),
-			'post_title'  => 'Airtable Imported Content',
-		);
-
-		$post_metas = array(
-			'_air_wp_sync_record_id'   => $record->id,
-			'_air_wp_sync_hash'        => $this->generate_hash( $record ),
-			'_air_wp_sync_importer_id' => $this->infos()->get( 'id' ),
-			'_air_wp_sync_updated_at'  => gmdate( 'Y-m-d H:i:s' ),
-		);
-
-		$post_data = apply_filters( 'airwpsync/import_post_data', $post_data, $this, $fields, $record, $post_id );
-
-		// Insert or update post
-		if ( $post_id ) {
-			$post_id = wp_update_post( array_merge( array( 'ID' => $post_id ), $post_data ), true );
-		} else {
-			$post_id = wp_insert_post( $post_data, true );
-		}
-
-		if ( is_wp_error( $post_id ) ) {
-			throw new Exception( $post_id->get_error_message() );
-		}
-
-		// Handle metas
-		foreach ( $post_metas as $meta_key => $meta_value ) {
-			update_post_meta( $post_id, $meta_key, $meta_value );
-		}
-
-		do_action( 'airwpsync/import_record_after', $this, $fields, $record, $post_id );
-
-		// Force wp_insert_post retrigger after metas
-		do_action( 'wp_insert_post', $post_id, get_post( $post_id ), true );
-
-		return $post_id;
-	}
-
-	/**
-	 * Get WP object id from AT record id
-	 */
-	protected function get_object_id_from_record_id( $record_id, $post_type ) {
-		$objects = get_posts(
-			array(
-				'fields'      => 'ids',
-				'post_type'   => $post_type,
-				'post_status' => 'any',
-				'meta_query'  => array(
-					array(
-						'relation' => 'OR',
-						array(
-							'key'   => '_air_wp_sync_importer_id',
-							'value' => $this->infos()->get( 'id' ),
-						),
-						array(
-							'key'     => '_air_wp_sync_importer_id',
-							'compare' => 'NOT EXISTS',
-						),
-					),
-					array(
-						'key'   => '_air_wp_sync_record_id',
-						'value' => $record_id,
-					),
-				),
-			)
-		);
-		return array_shift( $objects );
-	}
-
-	/**
 	 * Compare hashes to check if WP object needs update
 	 */
-	protected function needs_update( $post_id, $record ) {
-		return $this->generate_hash( $record ) !== $this->get_post_hash( $post_id );
-	}
-
-	/**
-	 * Get stored post hash
-	 */
-	protected function get_post_hash( $post_id ) {
-		return get_post_meta( $post_id, '_air_wp_sync_hash', true );
+	protected function needs_update( $content_id, $record ) {
+		if ( defined( 'AIR_WP_SYNC_PRO_FORCE_UPDATES' ) && AIR_WP_SYNC_PRO_FORCE_UPDATES ) {
+			return true;
+		}
+		return $this->generate_hash( $record ) !== $this->get_existing_content_hash( $content_id );
 	}
 
 	/**
 	 * Generate hash for given Airtable record
 	 */
 	protected function generate_hash( $record ) {
+		// $record_array = json_decode( json_encode( $record ), true );
+		// $filtered = $this->filter_attachments_urls( $record_array );
 		// Remove cs & ts query strings from urls in AT record
 		$record_json = preg_replace( '/cs=[^"]+/i', '', wp_json_encode( $record ) );
 		$record_json = preg_replace( '/ts=[^"]+/i', '', $record_json );
 		return md5( $record_json . wp_json_encode( $this->config()->to_array() ) );
 	}
+
+	/**
+	 * Filters the record attachment fields to exclude urls prior to hashing
+	 * Airtable URLs change every two hours, causing update problems
+	 */
+	protected function filter_attachments_urls( $record ){
+		foreach ( $record as $key => &$value ) {
+			if ( is_array( $value ) ) $value = filter_attachments_urls( $value );
+		}
+		
+		return array_filter( $record, function( $value, $key ){
+			return $key != 'url';
+		}, ARRAY_FILTER_USE_BOTH);
+	}
+
+	/**
+	 * Returns the import fields options.
+	 *
+	 * @return array Import field's options
+	 */
+	public function get_import_fields_options() {
+		$options = [
+			'enable_link_to_another_record' => 'yes' === $this->config()->get( 'enable_link_to_another_record' ),
+		];
+
+		return $options;
+	}
+
+	/**
+	 * Init
+	 */
+	protected function init() {
+	}
+
+	/**
+	 * Import AT record
+	 */
+	abstract protected function import_record( $record, $existing_object_id = null );
+
+	/**
+	 * Get existing content id
+	 */
+	abstract protected function get_existing_content_id( $record );
+
+	/**
+	 * Get existing content hash
+	 */
+	abstract protected function get_existing_content_hash( $content_id );
 }

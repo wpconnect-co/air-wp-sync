@@ -1,6 +1,6 @@
 <?php
 
-namespace Air_WP_Sync_Free;
+namespace Air_WP_Sync_Pro;
 
 use Exception;
 
@@ -8,14 +8,10 @@ use Exception;
  * Air_WP_Sync_Metabox_Import_Infos
  */
 class Air_WP_Sync_Metabox_Import_Infos {
-	/** @var array List of available importers */
-	protected $importers = array();
-
 	/**
 	 * Constructor
 	 */
-	public function __construct( $importers ) {
-		$this->importers = $importers;
+	public function __construct( ) {
 
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
 		add_action( 'wp_ajax_air_wp_sync_trigger_update', array( $this, 'trigger_update' ) );
@@ -40,10 +36,10 @@ class Air_WP_Sync_Metabox_Import_Infos {
 	 * Output metabox HTML
 	 */
 	public function display( $post ) {
-		$importer            = Air_WP_Sync_Helpers::get_importer_by_id( $this->importers, $post->ID );
+		$importer            = Air_WP_Sync_Helper::get_importer_by_id( $post->ID );
 		$importer_id         = $importer ? $importer->infos()->get( 'id' ) : 0;
 		$importer_is_running = $importer && $importer->get_run_id();
-		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-import-infos.php';
+		include_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'views/metabox-import-infos.php';
 	}
 
 	/**
@@ -56,7 +52,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		$importer_id = (int) $_POST['importer'] ?? 0;
 
 		try {
-			$importer = Air_WP_Sync_Helpers::get_importer_by_id( $this->importers, $importer_id );
+			$importer = Air_WP_Sync_Helper::get_importer_by_id( $importer_id );
 			if ( ! $importer ) {
 				throw new Exception( 'No connection found.' );
 			}
@@ -94,17 +90,17 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		$importer_id = (int) $_POST['importer'] ?? 0;
 
 		try {
-			$importer = Air_WP_Sync_Helpers::get_importer_by_id( $this->importers, $importer_id );
+			$importer = Air_WP_Sync_Helper::get_importer_by_id( $importer_id );
 			if ( ! $importer ) {
 				throw new Exception( 'No connection found.' );
 			}
 
 			if ( $importer->get_run_id() ) {
-				// Get actions in current run
-				$actions = as_get_scheduled_actions(
+				$actions_remaining = as_get_scheduled_actions(
 					array(
 						'hook'                  => 'airwpsync_process_records',
 						'partial_args_matching' => 'like',
+						'status'    => [\ActionScheduler_Store::STATUS_RUNNING, \ActionScheduler_Store::STATUS_PENDING],
 						'args'                  => array(
 							'importer_id' => $importer_id,
 							'run_id'      => $importer->get_run_id(),
@@ -113,16 +109,21 @@ class Air_WP_Sync_Metabox_Import_Infos {
 					)
 				);
 
-				$finished_actions = array_filter(
-					$actions,
-					function( $action ) {
-						return $action->is_finished();
-					}
+				$all_actions = as_get_scheduled_actions(
+					array(
+						'hook'                  => 'airwpsync_process_records',
+						'partial_args_matching' => 'like',
+						'status'    => [\ActionScheduler_Store::STATUS_RUNNING, \ActionScheduler_Store::STATUS_PENDING, \ActionScheduler_Store::STATUS_COMPLETE, \ActionScheduler_Store::STATUS_CANCELED, \ActionScheduler_Store::STATUS_FAILED],
+						'args'                  => array(
+							'importer_id' => $importer_id,
+							'run_id'      => $importer->get_run_id(),
+						),
+						'per_page'              => -1,
+					)
 				);
 
-				// Shouldnt happen but make sure we went through end_run() if no actions left
-				if ( count( $finished_actions ) === count( $actions ) ) {
-					$importer->delete_removed_posts();
+				if ( count( $actions_remaining ) === 0 ) {
+					$importer->delete_removed_contents();
 					$importer->end_run( 'success' );
 				}
 			}
@@ -135,11 +136,13 @@ class Air_WP_Sync_Metabox_Import_Infos {
 					)
 				);
 			} else {
-				$progress_percent = count( $finished_actions ) / count( $actions );
+				$finished_actions = count( $all_actions ) - count( $actions_remaining );
+				$progress_percent = $finished_actions / count( $all_actions );
 				$progress         = number_format( $progress_percent * 100 ) . '%';
 
 				wp_send_json_success(
 					array(
+						/* translators: %s = progress percentage */
 						'feedback' => sprintf( __( 'In progress... %s', 'air-wp-sync' ), $progress ),
 					)
 				);
@@ -164,7 +167,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		$importer_id = (int) $_POST['importer'] ?? 0;
 
 		try {
-			$importer = Air_WP_Sync_Helpers::get_importer_by_id( $this->importers, $importer_id );
+			$importer = Air_WP_Sync_Helper::get_importer_by_id( $importer_id );
 			if ( ! $importer ) {
 				throw new Exception( 'No connection found.' );
 			}
@@ -205,7 +208,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		} elseif ( 'cancel' === $status ) {
 			$status_class = 'dashicons-before dashicons-warning';
 		}
-		include AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-side/infos.php';
+		include AIR_WP_SYNC_PRO_PLUGIN_DIR . 'views/metabox-side/infos.php';
 		return ob_get_clean();
 	}
 }

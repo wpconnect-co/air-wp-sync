@@ -1,6 +1,6 @@
 <?php
 
-namespace Air_WP_Sync_Free;
+namespace Air_WP_Sync_Pro;
 
 use WP_CLI;
 
@@ -12,6 +12,12 @@ class Air_WP_Sync {
 	/** @var array Available importers */
 	protected $importers = array();
 
+	/** @var Air_WP_Sync_Options Plugin settings */
+	protected $options;
+
+	/** @var Air_WP_Sync_Licensing Licensing API */
+	protected $licensing;
+
 	/**
 	 * Constructor
 	 */
@@ -20,6 +26,8 @@ class Air_WP_Sync {
 		add_filter( 'cron_schedules', array( $this, 'add_cron_schedules' ), 100 );
 		add_action( 'activated_plugin', array( $this, 'deactivate_other_instances' ) );
 		add_action( 'pre_current_active_plugins', array( $this, 'plugin_deactivated_notice' ) );
+		add_filter( 'load_textdomain_mofile', array( $this, 'load_textdomain_mofile' ), 10, 2 );
+		add_filter( 'airwpsync/get_importers', array( $this, 'get_importers' ) );
 	}
 
 	/**
@@ -28,29 +36,43 @@ class Air_WP_Sync {
 	public function init() {
 		$this->load_textdomain();
 		$this->setup();
+
+		// Init Modules
+		new Air_WP_Sync_Post_Module();
+		new Air_WP_Sync_User_Module();
+
 		$this->load_importers();
+
+		$this->options   = new Air_WP_Sync_Options();
+		$this->licensing = new Air_WP_Sync_Licensing( AIR_WP_SYNC_PRO_WPC_URL, AIR_WP_SYNC_PRO_WPC_PRODUCT_ID );
 
 		// Admin
 		if ( is_admin() ) {
-			new Air_WP_Sync_Admin( $this->importers );
+			new Air_WP_Sync_Admin( $this->options, $this->licensing );
 		}
 
 		// Initalize WP_CLI only in cli mode
 		if ( class_exists( 'WP_CLI' ) ) {
-			WP_CLI::add_command( 'air-wp-sync', new Air_WP_Sync_CLI( $this->importers ) );
+			WP_CLI::add_command( 'air-wp-sync', new Air_WP_Sync_CLI( ) );
 		}
 
-		new Air_WP_Sync_Action_Consumer( $this->importers );
+		new Air_WP_Sync_Action_Consumer( );
+
+		// Init API
+		new Air_WP_Sync_Api_Import_Route( );
 
 		// Init Sources
 		new Air_WP_Sync_Barcode_Source();
 		new Air_WP_Sync_Collaborator_Source();
+		new Air_WP_Sync_Link_To_Another_Record_Source();
+		new Air_WP_Sync_Formula_Source();
 		new Air_WP_Sync_Unsupported_Source();
 
 		// Init Destinations with Formatters
-		new Air_WP_Sync_Post_Destination( new Air_WP_Sync_Markdown_Formatter( new Air_WP_Sync_Parsedown() ), new Air_WP_Sync_Interval_Formatter() );
-		new Air_WP_Sync_Meta_Destination( new Air_WP_Sync_Markdown_Formatter( new Air_WP_Sync_Parsedown() ), new Air_WP_Sync_Attachments_Formatter() );
-		new Air_WP_Sync_Taxonomy_Destination( new Air_WP_Sync_Markdown_Formatter( new Air_WP_Sync_Parsedown() ), new Air_WP_Sync_Terms_Formatter(), new Air_WP_Sync_Interval_Formatter() );
+		do_action( 'airwpsync/register_destination' );
+
+		// init updater
+		$this->load_updater();
 	}
 
 	/**
@@ -60,16 +82,16 @@ class Air_WP_Sync {
 	 * @param string $plugin The plugin being activated.
 	 */
 	public function deactivate_other_instances( $plugin ) {
-		if ( ! in_array( $plugin, array( 'air-wp-sync/air-wp-sync.php', 'air-wp-sync-pro/air-wp-sync.php' ), true ) ) {
+		if ( ! in_array( $plugin, array( 'air-wp-sync/air-wp-sync.php', 'air-wp-sync-pro/air-wp-sync.php', 'air-wp-sync-pro-plus/air-wp-sync.php' ), true ) ) {
 			return;
 		}
 
-		$plugin_to_deactivate  = 'air-wp-sync/air-wp-sync.php';
+		$plugin_to_deactivate  = ['air-wp-sync/air-wp-sync.php'];
 		$deactivated_notice_id = '1';
 
 		// If we just activated the free version, deactivate the pro version.
-		if ( $plugin === $plugin_to_deactivate ) {
-			$plugin_to_deactivate  = 'air-wp-sync-pro/air-wp-sync.php';
+		if ( in_array($plugin, $plugin_to_deactivate, true ) ) {
+			$plugin_to_deactivate  = ['air-wp-sync-pro/air-wp-sync.php', 'air-wp-sync-pro-plus/air-wp-sync.php'];
 			$deactivated_notice_id = '2';
 		}
 
@@ -81,7 +103,7 @@ class Air_WP_Sync {
 		}
 
 		foreach ( $active_plugins as $plugin_basename ) {
-			if ( $plugin_to_deactivate === $plugin_basename ) {
+			if ( in_array($plugin_basename, $plugin_to_deactivate, true ) ) {
 				set_transient( 'airwpsync_deactivated_notice_id', $deactivated_notice_id, 1 * HOUR_IN_SECONDS );
 				deactivate_plugins( $plugin_basename );
 				return;
@@ -116,7 +138,18 @@ class Air_WP_Sync {
 	 * Load translations
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain( 'air-wp-sync', false, dirname( AIR_WP_SYNC_BASENAME ) . '/languages' );
+		load_plugin_textdomain( 'air-wp-sync', false, dirname( AIR_WP_SYNC_PRO_BASENAME ) . '/languages' );
+	}
+
+	/**
+	 * Use our own translation files for pro version
+	 */
+	public function load_textdomain_mofile( $mofile, $domain ) {
+		if ( 'air-wp-sync' === $domain && false !== strpos( $mofile, WP_LANG_DIR . '/plugins/' ) ) {
+			$locale = apply_filters( 'plugin_locale', determine_locale(), $domain );
+			$mofile = WP_PLUGIN_DIR . '/' . dirname( plugin_basename( __FILE__ ) ) . '/languages/' . $domain . '-' . $locale . '.mo';
+		}
+		return $mofile;
 	}
 
 	/**
@@ -140,6 +173,13 @@ class Air_WP_Sync {
 				),
 			)
 		);
+	}
+
+	/**
+	 * Importers getter
+	 */
+	public function get_importers() {
+		return $this->importers;
 	}
 
 	/**
@@ -174,19 +214,45 @@ class Air_WP_Sync {
 	}
 
 	/**
-	 * Load availale importers
+	 * Load available importers
 	 */
 	protected function load_importers() {
+        $post_statuses = is_admin() ? array( 'publish', 'draft' ) : array( 'publish' );
 		$importer_posts = get_posts(
 			array(
 				'post_type'      => 'airwpsync-connection',
-				'post_status'    => array( 'publish' ),
+				'post_status'    => $post_statuses,
 				'posts_per_page' => -1,
 			)
 		);
 
 		foreach ( $importer_posts as $importer_post ) {
-			$this->importers[] = new Air_WP_Sync_Importer( $importer_post );
+			$module_slug = Air_WP_Sync_Helper::get_importer_module( $importer_post );
+			$module      = Air_WP_Sync_Helper::get_module_by_slug( $module_slug );
+			if ( $module ) {
+				$this->importers[] = $module->get_importer_instance( $importer_post );
+			}
+		}
+	}
+
+	/**
+	 * Enable plugin updates
+	 */
+	protected function load_updater() {
+		// To support auto-updates, this needs to run during the wp_version_check cron job for privileged users.
+		$doing_cron = defined( 'DOING_CRON' ) && DOING_CRON;
+		if ( current_user_can( 'manage_options' ) || $doing_cron ) {
+			// Instantiate self-contained classes.
+			$plugin_updater = new Air_WP_Sync_Updater(
+				AIR_WP_SYNC_PRO_WPC_URL,
+				AIR_WP_SYNC_PRO_PLUGIN_FILE,
+				array(
+					'version' => AIR_WP_SYNC_PRO_VERSION,
+					'license' => $this->options->get( 'license_key' ),
+					'item_id' => AIR_WP_SYNC_PRO_WPC_PRODUCT_ID,
+					'author'  => 'WP connect',
+				)
+			);
 		}
 	}
 }

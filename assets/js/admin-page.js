@@ -4,6 +4,7 @@ function airWpSyncSettingsHandler() {
         config: airWpSyncGetConfig(),
         bases: [],
         tables: [],
+        current_object: undefined,
         views: function() {
             var views = [];
             var tableId = this.config.table;
@@ -31,14 +32,29 @@ function airWpSyncSettingsHandler() {
             return fields;
         },
         originalConfigJson: JSON.stringify(airWpSyncGetConfig()),
-        originalPostTypeSlug: airWpSyncGetConfig().post_type_slug || '',
         loadingBases: false,
         loadingTables: false,
-        validation: {},
+        serverValidation: {},
+        localValidation: {},
+        inputElements: [],
+        validationNotice: null,
         nonce: document.getElementById('air-wp-sync-ajax-nonce').value,
         mappingOptions: {},
         init() {
             this.loadAirtableBases();
+
+            this.$nextTick(() => this.updateErrorMessages());
+
+            this.validationNotice = document.getElementById('airwpsync-validation-notice');
+
+            // Validate form when publish button clicked
+            var alpineContainer = document.getElementById('airwpsync-alpine-container');
+            document.getElementById('publish').addEventListener('click', function(e) {
+                var event = new CustomEvent('validate', { detail: {
+                        originalEvent: e,
+                    }});
+                alpineContainer.dispatchEvent(event);
+            });
 
             // Update mapping from React
             $(document).on('airwpsync/mapping-updated', function (e) {
@@ -48,25 +64,75 @@ function airWpSyncSettingsHandler() {
                 };
             });
         },
+        updateErrorMessages: function () {
+            this.localValidation = {};
+            this.inputElements = [...this.$el.querySelectorAll('[data-rules]')];
+            this.inputElements.map((input) => {
+                var name = input.dataset.name || input.name;
+                var value = input.dataset.value;
+                if (value === 'config.mapping') {
+                    value = this.config.mapping;
+                } else if (value) {
+                    value = input.dataset.value.split('.').reduce((a, b) => a[b], this);
+                } else {
+                    value = input._x_model.get() || '';
+                }
+                var rules = input.dataset.rules;
+
+                if (!this.localValidation[name]) {
+                    this.localValidation[name] = {
+                        errorMessages: [],
+                        blurred: false,
+                    }
+                }
+
+                this.localValidation[name].errorMessages = wp.hooks.applyFilters('airwpsync.getErrorMessages', [], value, rules, this);
+            });
+        },
+        getErrorMessages: function(name) {
+            return this.localValidation[name] && this.localValidation[name].blurred ? this.localValidation[name].errorMessages : [];
+        },
+        hasErrors: function(name) {
+            return this.getErrorMessages(name).length > 0;
+        },
+        change: function (event) {
+            this.updateErrorMessages();
+            if (!this.localValidation[event.target.name]) {
+                return false;
+            }
+            if (event.type === "focusout") {
+                this.localValidation[event.target.name].blurred = true;
+            }
+        },
+        submit: function(event) {
+            var isValid = true;
+            this.updateErrorMessages();
+            this.refreshMetaboxMapping();
+            this.inputElements.map((input) => {
+                var name = input.dataset.name || input.name;
+                this.localValidation[name].blurred = true;
+            });
+            for (var name in this.localValidation) {
+                if (this.localValidation[name].errorMessages.length > 0) {
+                    isValid = false;
+                }
+            }
+            if (!isValid) {
+                event.detail.originalEvent.preventDefault();
+                this.validationNotice.style.display = 'block';
+            }
+        },
         getValidationCssClass(key) {
-            if (key === 'post_type_slug') {
-                var reservedSlugs = window.airWpSync.reservedCptSlugs || Array();
-                if (this.config.hasOwnProperty('post_type_slug') && !this.config.post_type_slug.match(/^[a-z0-9-_]+$/)) {
-                    return 'form-invalid form-invalid-character';
+            var cssClass = '';
+            if (this.serverValidation[key]) {
+                if (this.serverValidation[key].valid === true) {
+                    cssClass = 'dashicons-before dashicons-yes-alt';
                 }
-                if (this.config.hasOwnProperty('post_type_slug') && this.config.post_type_slug !== this.originalPostTypeSlug && reservedSlugs.indexOf(this.config.post_type_slug) > -1) {
-                    return 'form-invalid';
-                }
-            }
-            if (this.validation[key]) {
-                if (this.validation[key].valid === true) {
-                    return 'dashicons-before dashicons-yes-alt';
-                }
-                if (this.validation[key].valid === false) {
-                    return 'dashicons-before dashicons-dismiss';
+                if (this.serverValidation[key].valid === false) {
+                    cssClass = 'dashicons-before dashicons-dismiss';
                 }
             }
-            return '';
+            return cssClass;
         },
         configHasChanged() {
             return JSON.stringify(this.config) !== this.originalConfigJson;
@@ -90,7 +156,7 @@ function airWpSyncSettingsHandler() {
                             self.config.app_id = self.bases[0].id;
                         }
                         // Mark api key as valid
-                        self.validation.apiKey = {
+                        self.serverValidation.apiKey = {
                             valid: true,
                             message: '',
                         };
@@ -99,7 +165,7 @@ function airWpSyncSettingsHandler() {
                     }
                     else {
                         // Mark api key as invalid
-                        self.validation.apiKey = {
+                        self.serverValidation.apiKey = {
                             valid: false,
                             message: response.data.error,
                         };
@@ -121,6 +187,9 @@ function airWpSyncSettingsHandler() {
                     'nonce': this.nonce,
                     'apiKey': this.config.api_key,
                     'appId': this.config.app_id,
+                    'options': JSON.stringify({
+                        'enable_link_to_another_record': 'yes' === this.config.enable_link_to_another_record,
+                    })
                 };
                 jQuery.post(window.ajaxurl, data, function(response) {
                     if (response.success) {
@@ -165,10 +234,11 @@ function airWpSyncSettingsHandler() {
             this.config.view = null;
             this.config.mapping = [];
             this.checkFormulaFilter();
+
             self.updateWordPressOptions();
         },
         checkFormulaFilter() {
-            this.validation.formulaFilter = {};
+            this.serverValidation.formulaFilter = {};
 
             self = this;
             if (this.config.api_key && this.config.app_id && this.config.table && this.config.formula_filter) {
@@ -184,13 +254,13 @@ function airWpSyncSettingsHandler() {
                 jQuery.post(window.ajaxurl, data, function(response) {
                     if (response.success) {
                         // Mark formula filter as invalid
-                        self.validation.formulaFilter = {
+                        self.serverValidation.formulaFilter = {
                             valid: true,
                         };
                     }
                     else {
                         // Mark formula filter as invalid
-                        self.validation.formulaFilter = {
+                        self.serverValidation.formulaFilter = {
                             valid: false,
                             message: response.data.error,
                         };
@@ -199,6 +269,7 @@ function airWpSyncSettingsHandler() {
             }
         },
         updateWordPressOptions() {
+            this.updateErrorMessages();
             this.refreshMetaboxMapping();
         },
         refreshMetaboxMapping() {
@@ -207,18 +278,37 @@ function airWpSyncSettingsHandler() {
                 $('#airwpsync-metabox-mapping').empty();
                 return;
             }
+
             window.airWPSyncRenderMetaboxMapping({
                 id: 'airwpsync-metabox-mapping',
                 i18n: wp.i18n,
-                mappingInit: [...self.config.mapping],
-                defaultMappingOptions: window.airWpSync.mappingOptions,
-                featuresByPostType: window.airWpSync.featuresByPostType,
+                mappingInit: [ ...self.config.mapping ],
+                defaultMappingOptions: window.airWpSync[self.config.module].mappingOptions,
+                isOptionAvailable(value) {
+                    return wp.hooks.applyFilters('airwpsync.isOptionAvailable', true, value, self);
+                },
                 fields: self.fields(),
                 config: {
                     post_type: self.config.post_type,
                     post_type_slug: self.config.post_type_slug,
+                },
+                localValidation: self.localValidation && self.localValidation['mapping'] ? self.localValidation['mapping'] : {
+                    errorMessages: [],
+                    blurred: false,
                 }
             });
+        },
+        showNoticeHandler(noticeKey) {
+            const self = this;
+            return function () {
+                self.config.notices[noticeKey] = true;
+            }
+        },
+        hideNoticeHandler(noticeKey) {
+            const self = this;
+            return function () {
+                self.config.notices[noticeKey] = false;
+            }
         },
     }
 }
@@ -230,10 +320,6 @@ function airWpSyncGetConfig() {
         config.mapping = [];
     }
 
-    if (!config.hasOwnProperty('validation')) {
-        config.validation = {};
-    }
-
     if (!config.hasOwnProperty('scheduled_sync')) {
         config.scheduled_sync = {
             type: 'manual',
@@ -241,11 +327,24 @@ function airWpSyncGetConfig() {
         };
     }
 
-    for (var i=0;i<config.mapping.length;i++) {
+    for (let i=0;i<config.mapping.length;i++) {
         if (!config.mapping[i].hasOwnProperty('options')) {
             config.mapping[i].options = {};
         }
     }
+
+    if (!config.hasOwnProperty('notices')) {
+        config.notices = {};
+    }
+
+    // Set default "enable_link_to_another_record" option value.
+    if (!config.hasOwnProperty('enable_link_to_another_record')) {
+        config.enable_link_to_another_record = 'no';
+    } else if ('yes' === config.enable_link_to_another_record && !config.notices.hasOwnProperty('link-to-another-record-warning')) {
+        // Show warning if it has not been shown yet.
+        config.notices['link-to-another-record-warning'] = true;
+    }
+
     return config;
 }
 
@@ -287,26 +386,18 @@ function airWpSyncGetConfig() {
 
         $('#delete-action').on('click', function() {
             $(window).off('beforeunload', beforeUnload);
+            return wp.hooks.applyFilters('airwpsync.deleteConnection', true, this);
+        });
 
-            var postType = airWpSyncGetConfig().post_type || '';
-            if (postType === 'custom') {
-                if (confirm(window.airWpSyncI18n.deleteActionConfirmation || 'You have a Custom Post Type declared using this connection. Are you sure to delete it?')) {
-                    return true;
-                }
-                else {
-                    return false;
-                }
-            }
-        })
         $('#post').on('submit', function() {
             $(window).off('beforeunload', beforeUnload);
-        })
+        });
     }
 
     function triggerUpdate(importerId) {
         clearTimeout(timeout);
         $importButton.addClass('loading').attr('disabled', 'disabled');
-        $feedback.html(window.airWpSyncI18n.startingUpdate || 'In progress...').show();
+        $feedback.html(window.airWpSyncL10n.startingUpdate || 'In progress...').show();
         var data = {
             'action': 'air_wp_sync_trigger_update',
             'nonce': $nonceField.val(),
@@ -333,7 +424,7 @@ function airWpSyncGetConfig() {
         clearTimeout(timeout);
         $importButton.removeClass('loading').removeAttr('disabled');
         $cancelButton.addClass('loading').attr('disabled', 'disabled');
-        $feedback.html(window.airWpSyncI18n.canceling || 'Canceling...').show();
+        $feedback.html(window.airWpSyncL10n.canceling || 'Canceling...').show();
         var data = {
             'action': 'air_wp_sync_cancel_import',
             'nonce': $nonceField.val(),
@@ -393,10 +484,6 @@ function airWpSyncGetConfig() {
 
 (function($) {
     function init() {
-        $('#titlewrap').addClass('form-required');
-
-        var $notice = $('#airwpsync-validation-notice');
-
         $(document).tooltip({
             items: '.airwpsync-tooltip',
             tooltipClass: 'arrow-bottom',
@@ -427,29 +514,46 @@ function airWpSyncGetConfig() {
                 });
             }
         });
-
-        $('#airwpsync-alpine-container').on('focus', '.form-required input, .form-required select', function() {
-            $(this).parents('.form-required').removeClass('form-invalid');
-        });
-
-        $('#publish').on('click', function(e) {
-            var formValid = true;
-            $notice.hide();
-            var $fields = $('#airwpsync-alpine-container .form-required').find('input, select');
-            $fields.parents('.form-required').removeClass('form-invalid');
-            $fields.each(function() {
-                var inputvalid = this.value !== null && this.value .trim() !== '';
-                if (!inputvalid) {
-                    formValid = false;
-                    $notice.show();
-                    $(this).parents('.form-required').addClass('form-invalid');
-                }
-            });
-            if (!formValid) {
-                e.preventDefault();
-            }
-        });
     }
   
     $(init);
 })(jQuery);
+
+
+/**
+ * Validation: required field rule
+ */
+wp.hooks.addFilter('airwpsync.getErrorMessages', 'wpconnect/airwpsync/errors/required', function(messages, value, rules) {
+    if (rules.indexOf('required') > -1 && value.length === 0) {
+        messages.push('This fields is required');
+    }
+    return messages;
+});
+
+/**
+ * Validation: mappingRequired field rule
+ */
+wp.hooks.addFilter('airwpsync.getErrorMessages', 'wpconnect/airwpsync/errors/mappingRequired', function(messages, value, rules) {
+    if (rules.indexOf('mappingRequired') > -1 && value.length > 0) {
+        const oneFieldIsEmpty = value.reduce(function (result, mapping) {
+            if ('' === mapping.wordpress) {
+                result = true;
+            }
+            return result;
+        }, false);
+        if (oneFieldIsEmpty) {
+            messages.push('Please select an option in the "Import As" column for all mappings');
+        }
+
+        const oneCustomFieldEmpty = value.reduce(function (result, mapping) {
+            if (mapping.wordpress && mapping.wordpress.split('::')[1] === 'custom_field' && mapping.options && (!mapping.options.name || mapping.options.name === '')) {
+                result = true;
+            }
+            return result;
+        }, false);
+        if (oneCustomFieldEmpty) {
+            messages.push('"Custom Field" fields can\'t be empty.');
+        }
+    }
+    return messages;
+});

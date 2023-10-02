@@ -1,6 +1,6 @@
 <?php
 
-namespace Air_WP_Sync_Free;
+namespace Air_WP_Sync_Pro;
 
 /**
  * Taxonomy Destination
@@ -8,6 +8,9 @@ namespace Air_WP_Sync_Free;
 class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination {
 	/** @var string Destination slug */
 	protected $slug = 'taxonomy';
+
+	/** @var string Module slug */
+	protected $module = 'post';
 
 	/** @var Air_WP_Sync_Markdown_Formatter Markdown formatter */
 	protected $markdown_formatter;
@@ -29,6 +32,7 @@ class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination 
 		$this->interval_formatter = $interval_formatter;
 
 		add_action( 'airwpsync/import_record_after', array( $this, 'import' ), 10, 4 );
+		add_filter( 'airwpsync/features_by_post_type', array( $this, 'add_features_by_post_type' ), 10, 2 );
 	}
 
 	/**
@@ -47,8 +51,9 @@ class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination 
 	/**
 	 * Add field features for each post types
 	 */
-	protected function get_features_by_post_type( $post_type ) {
-		return get_object_taxonomies( $post_type );
+	public function add_features_by_post_type( $features, $post_type ) {
+		$features[ $this->slug ] = get_object_taxonomies( $post_type );
+		return $features;
 	}
 
 	/**
@@ -65,7 +70,6 @@ class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination 
 	 * Get mapping fields
 	 */
 	protected function get_mapping_fields() {
-		$whitelist        = array( 'category', 'post_tag' );
 		$excluded         = array( 'link_category' );
 		$taxonomies       = get_taxonomies(
 			array(
@@ -77,11 +81,10 @@ class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination 
 
 		foreach ( $taxonomies as $taxonomy ) {
 			if ( ! in_array( $taxonomy->name, $excluded, true ) ) {
-				$enabled            = in_array( $taxonomy->name, $whitelist, true );
 				$taxonomy_options[] = array(
 					'value'             => $taxonomy->name,
-					'label'             => sprintf( '%s (%s)', $taxonomy->labels->singular_name, $taxonomy->name ) . ( ! $enabled ? ' ' . __( '(Pro Version)', 'air-wp-sync' ) : '' ),
-					'enabled'           => $enabled,
+					'label'             => sprintf( '%s (%s)', $taxonomy->labels->singular_name, $taxonomy->name ),
+					'enabled'           => true,
 					'supported_sources' => array(
 						'autoNumber',
 						'barcode.type',
@@ -145,10 +148,8 @@ class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination 
 			$value = $this->interval_formatter->format( $value, $field );
 		}
 		// Default string
-		else {
-			if ( ! is_array( $value ) ) {
+		elseif ( ! is_array( $value ) ) {
 				$value = strval( $value );
-			}
 		}
 
 		return $this->term_formatter->format( $value, $importer, $taxonomy );

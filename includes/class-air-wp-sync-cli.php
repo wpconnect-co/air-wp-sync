@@ -1,20 +1,10 @@
 <?php
 
-namespace Air_WP_Sync_Free;
+namespace Air_WP_Sync_Pro;
 
 use WP_CLI;
 
 class Air_WP_Sync_CLI {
-	/** @var array List of available importers */
-	protected $importers = array();
-
-	/**
-	 * Constructor
-	 */
-	public function __construct( $importers ) {
-		$this->importers = $importers;
-	}
-
 	/**
 	 * List importers
 	 */
@@ -26,7 +16,7 @@ class Air_WP_Sync_CLI {
 					'title' => $importer->infos()->get( 'title' ),
 				);
 			},
-			$this->importers
+			Air_WP_Sync_Helper::get_importers()
 		);
 
 		$formatter = new WP_CLI\Formatter(
@@ -43,7 +33,7 @@ class Air_WP_Sync_CLI {
 	/**
 	 * Run importer by slug
 	 */
-	public function import( $args, $assoc_args ) {
+	public function import( $args ) {
 		if ( empty( $args[0] ) ) {
 			WP_CLI::error( sprintf( 'Missing slug argument.' ) );
 			return;
@@ -72,7 +62,7 @@ class Air_WP_Sync_CLI {
 	 */
 	protected function get_importer_by_slug( $slug ) {
 		return array_reduce(
-			$this->importers,
+			Air_WP_Sync_Helper::get_importers(),
 			function( $result, $importer ) use ( $slug ) {
 				return $importer->infos()->get( 'slug' ) === $slug ? $importer : $result;
 			},

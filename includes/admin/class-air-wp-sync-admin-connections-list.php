@@ -1,20 +1,15 @@
 <?php
 
-namespace Air_WP_Sync_Free;
+namespace Air_WP_Sync_Pro;
 
 /**
  * Admin Connections List
  */
 class Air_WP_Sync_Admin_Connections_List {
-	/** @var array List of available importers */
-	protected $importers = array();
-
 	/**
 	 * Constructor
 	 */
-	public function __construct( $importers ) {
-		$this->importers = $importers;
-
+	public function __construct() {
 		add_filter( 'manage_airwpsync-connection_posts_columns', array( $this, 'admin_table_columns' ), 10, 1 );
 		add_action( 'manage_airwpsync-connection_posts_custom_column', array( $this, 'admin_table_columns_html' ), 10, 2 );
 		add_filter( 'post_row_actions', array( $this, 'connection_row_actions' ), 10, 2 );
@@ -28,7 +23,7 @@ class Air_WP_Sync_Admin_Connections_List {
 			'cb'            => $_columns['cb'],
 			'title'         => $_columns['title'],
 			'modified-date' => __( 'Last Modified On', 'air-wp-sync' ),
-			'post-type'     => __( 'Post Type', 'air-wp-sync' ),
+			'type'          => __( 'Importer Type', 'air-wp-sync' ),
 			'sync-date'     => __( 'Last Synced On', 'air-wp-sync' ),
 			'sync-trigger'  => __( 'Trigger', 'air-wp-sync' ),
 		);
@@ -43,19 +38,16 @@ class Air_WP_Sync_Admin_Connections_List {
 	 * @return void
 	 */
 	public function admin_table_columns_html( $column_name, $post_id ) {
-		$importer = Air_WP_Sync_Helpers::get_importer_by_id( $this->importers, $post_id );
+		$importer = Air_WP_Sync_Helper::get_importer_by_id( $post_id );
 		if ( ! $importer ) {
 			return;
 		}
 		switch ( $column_name ) {
-			case 'post-type':
-				$post_type        = $importer->get_post_type();
-				$post_type_object = get_post_type_object( $post_type );
-				if ( $post_type_object ) {
-					$menu_icon = $post_type_object->menu_icon ? $post_type_object->menu_icon : 'dashicons-admin-post';
-					echo '<span class="dashicons ' . esc_attr( $menu_icon ) . '"></span> ';
-					echo esc_html( $post_type_object->labels->name );
-				}
+			case 'type':
+				$module_slug = $importer->get_module()->get_slug();
+				/* Translators: %s Importer's module name (like "Post", "User") */
+				echo esc_html( sprintf( __( '%s Importer', 'air-wp-sync' ), $importer->get_module()->get_name() ) );
+				do_action( 'airwpsync/connections_list_type_column', $importer );
 				break;
 			case 'sync-trigger':
 				if ( 'manual' === $importer->config()->get( 'scheduled_sync.type' ) ) {
@@ -78,11 +70,11 @@ class Air_WP_Sync_Admin_Connections_List {
 				break;
 			case 'sync-date':
 				$last_updated = get_post_meta( $post_id, 'last_updated', true );
-				echo esc_html( $last_updated ? Air_WP_Sync_Helpers::get_formatted_date_time( $last_updated ) : '--' );
+				echo esc_html( $last_updated ? Air_WP_Sync_Helper::get_formatted_date_time( $last_updated ) : '--' );
 				break;
 			case 'modified-date':
 				$last_modified = $importer->infos()->get( 'modified' );
-				echo esc_html( $last_modified ? Air_WP_Sync_Helpers::get_formatted_date_time( $last_modified ) : '--' );
+				echo esc_html( $last_modified ? Air_WP_Sync_Helper::get_formatted_date_time( $last_modified ) : '--' );
 				break;
 		}
 	}
@@ -99,7 +91,7 @@ class Air_WP_Sync_Admin_Connections_List {
 			unset( $actions['inline hide-if-no-js'] );
 
 			if ( isset( $actions['trash'] ) ) {
-				$importer = Air_WP_Sync_Helpers::get_importer_by_id( $this->importers, $post->ID );
+				$importer = Air_WP_Sync_Helper::get_importer_by_id( $post->ID );
 				if ( $importer && $importer->config()->get( 'post_type' ) === 'custom' ) {
 					$title            = _draft_or_post_title();
 					$actions['trash'] = sprintf(

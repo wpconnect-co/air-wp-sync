@@ -1,6 +1,6 @@
 <?php
 
-namespace Air_WP_Sync_Free;
+namespace Air_WP_Sync_Pro;
 
 use Exception;
 
@@ -36,7 +36,7 @@ class Air_WP_Sync_Metabox_Global_Settings {
 	 * Output metabox HTML
 	 */
 	public function display() {
-		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-airtable-settings.php';
+		include_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'views/metabox-airtable-settings.php';
 	}
 
 	public function get_airtable_bases() {
@@ -57,6 +57,7 @@ class Air_WP_Sync_Metabox_Global_Settings {
 			$bases  = array();
 
 			if ( strpos( $api_key, 'key' ) === 0 ) {
+				/* translators: %1$s = access token creation URL */
 				throw new Exception( sprintf( __( 'This looks like a user API key that is now deprecated. Please replace it with a <a href="%1$s" target="_blank">personal access token</a>.', 'air-wp-sync' ), 'https://airtable.com/developers/web/guides/personal-access-tokens' ) );
 			}
 
@@ -97,6 +98,13 @@ class Air_WP_Sync_Metabox_Global_Settings {
 		$api_key = sanitize_text_field( $params['apiKey'] );
 		$app_id  = sanitize_text_field( $params['appId'] );
 
+		$options = [];
+		try {
+			$options  = json_decode(sanitize_text_field( $params['options'] ), true);
+		} catch (\Exception $e) {
+
+		}
+
 		try {
 			$offset = null;
 			$bases  = array();
@@ -106,7 +114,7 @@ class Air_WP_Sync_Metabox_Global_Settings {
 			$tables = $result->tables;
 
 			foreach ( $tables as &$table ) {
-				$table->fields = apply_filters( 'airwpsync/get_table_fields', $table->fields );
+				$table->fields = apply_filters( 'airwpsync/get_table_fields', $table->fields, $app_id, $client, $options );
 			}
 
 			wp_send_json_success(

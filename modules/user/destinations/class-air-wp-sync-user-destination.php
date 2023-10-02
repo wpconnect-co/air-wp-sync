@@ -1,13 +1,16 @@
 <?php
 
-namespace Air_WP_Sync_Free;
+namespace Air_WP_Sync_Pro;
 
 /**
- * Post Destination
+ * User Destination
  */
-class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
+class Air_WP_Sync_User_Destination extends Air_WP_Sync_Abstract_Destination {
 	/** @var string Destination slug */
-	protected $slug = 'post';
+	protected $slug = 'user';
+
+	/** @var string Module slug */
+	protected $module = 'user';
 
 	/** @var Air_WP_Sync_Markdown_Formatter Markdown formatter */
 	protected $markdown_formatter;
@@ -62,14 +65,14 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 		$this->markdown_formatter = $markdown_formatter;
 		$this->interval_formatter = $interval_formatter;
 
-		add_filter( 'airwpsync/import_post_data', array( $this, 'add_to_post_data' ), 20, 3 );
-
+		add_filter( 'airwpsync/import_user_data', array( $this, 'add_to_user_data' ), 20, 3 );
+		add_action( 'airwpsync/metabox_mapping_wordpress_after', array( $this, 'add_username_notice' ) );
 	}
 
 	/**
 	 * Handle post data importing
 	 */
-	public function add_to_post_data( $post_data, $importer, $fields ) {
+	public function add_to_user_data( $post_data, $importer, $fields ) {
 		$mapped_fields = $this->get_destination_mapping( $importer, $fields );
 
 		foreach ( $mapped_fields as $mapped_field ) {
@@ -80,36 +83,12 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 	}
 
 	/**
-	 * Add field features for each post types
-	 */
-	protected function get_features_by_post_type( $post_type ) {
-		$features = array(
-			'post_name',
-			'post_date',
-		);
-
-		if ( post_type_supports( $post_type, 'title' ) ) {
-			$features[] = 'post_title';
-		}
-
-		if ( post_type_supports( $post_type, 'editor' ) ) {
-			$features[] = 'post_content';
-		}
-
-		if ( post_type_supports( $post_type, 'excerpt' ) ) {
-			$features[] = 'post_excerpt';
-		}
-
-		return $features;
-	}
-
-	/**
 	 * Assign fields to mapping group
 	 */
 	protected function get_group() {
 		return array(
-			'label' => __( 'Post', 'air-wp-sync' ),
-			'slug'  => 'post',
+			'label' => __( 'User', 'air-wp-sync' ),
+			'slug'  => 'user',
 		);
 	}
 
@@ -119,32 +98,63 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 	protected function get_mapping_fields() {
 		return array(
 			array(
-				'value'             => 'post_title',
-				'label'             => __( 'Title', 'air-wp-sync' ),
+				'value'             => 'user_login',
+				'label'             => __( 'Username', 'air-wp-sync' ),
+				'enabled'           => true,
+				'supported_sources' => $this->string_supported_sources,
+				'notice'            => __( 'Please note that usernames cannot be changed once created.', 'air-wp-sync' ),
+			),
+			array(
+				'value'             => 'first_name',
+				'label'             => __( 'First name', 'air-wp-sync' ),
 				'enabled'           => true,
 				'supported_sources' => $this->string_supported_sources,
 			),
 			array(
-				'value'             => 'post_content',
-				'label'             => __( 'Content', 'air-wp-sync' ),
+				'value'             => 'last_name',
+				'label'             => __( 'Last name', 'air-wp-sync' ),
 				'enabled'           => true,
 				'supported_sources' => $this->string_supported_sources,
 			),
 			array(
-				'value'             => 'post_excerpt',
-				'label'             => __( 'Excerpt', 'air-wp-sync' ),
+				'value'             => 'nickname',
+				'label'             => __( 'Nickname', 'air-wp-sync' ),
 				'enabled'           => true,
 				'supported_sources' => $this->string_supported_sources,
 			),
 			array(
-				'value'             => 'post_name',
-				'label'             => __( 'Slug', 'air-wp-sync' ),
+				'value'             => 'user_email',
+				'label'             => __( 'Email', 'air-wp-sync' ),
 				'enabled'           => true,
 				'supported_sources' => $this->string_supported_sources,
 			),
 			array(
-				'value'             => 'post_date',
-				'label'             => __( 'Publication Date', 'air-wp-sync' ),
+				'value'             => 'user_url',
+				'label'             => __( 'Website', 'air-wp-sync' ),
+				'enabled'           => true,
+				'supported_sources' => $this->string_supported_sources,
+			),
+			array(
+				'value'             => 'description',
+				'label'             => __( 'Biographical Info', 'air-wp-sync' ),
+				'enabled'           => true,
+				'supported_sources' => $this->string_supported_sources,
+			),
+			array(
+				'value'             => 'role',
+				'label'             => __( 'Role', 'air-wp-sync' ),
+				'enabled'           => true,
+				'supported_sources' => $this->string_supported_sources,
+			),
+			array(
+				'value'             => 'locale',
+				'label'             => __( 'Locale', 'air-wp-sync' ),
+				'enabled'           => true,
+				'supported_sources' => $this->string_supported_sources,
+			),
+			array(
+				'value'             => 'user_registered',
+				'label'             => __( 'Registered Date', 'air-wp-sync' ),
 				'enabled'           => true,
 				'supported_sources' => array(
 					'date',
@@ -163,7 +173,7 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 		$destination = $mapped_field['wordpress'];
 		$source_type = $this->get_source_type( $airtable_id, $importer );
 
-		if ( 'post_date' === $destination ) {
+		if ( 'user_registered' === $destination ) {
 			if ( ! empty( $value ) && false === strtotime( $value ) ) {
 				$value = null;
 			}
@@ -187,11 +197,6 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 			// Default string
 			else {
 				$value = strval( $value );
-			}
-
-			// Remove html tags if saving as post title or slug
-			if ( 'post_title' === $destination ) {
-				$value = wp_strip_all_tags( $value );
 			}
 		}
 

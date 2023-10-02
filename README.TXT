@@ -1,39 +1,38 @@
-=== Air WP Sync - Airtable to WordPress ===
+=== Air WP Sync Pro+ - Airtable to WordPress ===
 Author: WP connect
 Author URI: https://wpconnect.co/
 Contributors: wpconnectco, thomascharbit
 Tags: wpconnect, airtable, wordpress, api
 Requires at least: 5.7
-Tested up to: 6.2
+Tested up to: 6.3
 Requires PHP: 7.0
-Stable tag: 1.4.0
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Swiftly sync Airtable to your WordPress website!
 
-== Description == 
+== Description ==
 
 By connecting your Airtable database platform to your WordPress website, this plugin helps you manage your content better. Identify the Airtable fields you wish to link to WordPress and choose the format for your imported contents: articles, pages, products, etc. Simply define your ideal update frequency. Your plugin will automatically sync everything swiftly!
-Upgrade to Pro Version ([here](https://wpconnect.co/air-wp-sync-plugin/)) to unleash advanced features.
 
-== Features == 
+== Features ==
 
 = Create connections to your Airtable tables =
 * Set up as many connections as you want
-* Publish an unlimited number of connections (Pro Version)
+* Publish an unlimited number of connections (Pro version)
 
 = Choose the content format you want to import =
 * Import your contents in your preferred format: articles, pages, etc.
 * Link Airtable columns to WordPress fields
 
 = Sync your personalized data =
-* Create new custom fields (Pro Version)
-* Use specific content formats "Custom Post Types" (Pro Version)
+* Create new custom fields (Pro version)
+* Use specific content formats "Custom Post Types" (Pro version)
 
 = Define synchronization setups =
 * Sync your data manually or automatically
-* Select update frequency (Pro Version)
+* Select update frequency (Pro version)
 * Set up synchronization method (add, update, delete)
 
 
@@ -89,7 +88,7 @@ Once you have defined the synchronization frequency and published your connectio
 You must enter the names of your columns rather than choosing them from a list because once your fields are linked, if you want to modify, add or delete links, Airtable has a somewhat restrictive handling. We preferred to offer you this solution, more simple, more direct, more scalable and more malleable!
 
 = How can I get support? =
-If you need some assistance, open a ticket on our Support center at [https://support.wpconnect.co/](https://support.wpconnect.co/).
+If you need some assistance, open a ticket on our Support center at [https://wpconnect.freshdesk.com](https://wpconnect.freshdesk.com/).
 
 
 == Screenshots ==
@@ -101,40 +100,30 @@ If you need some assistance, open a ticket on our Support center at [https://sup
 
 == Changelog ==
 
-= 1.4.0
-- Improve: mapping fields sorting
+= 2.0.3 =
+Added: Option to enable support for Link to another record fields
 
-= 1.3.0 =
-- Feature: Add Action Scheduler to handle large imports
-- Improvement: show sync progress and keep state when reloading
-- Improvement: add cancel sync button
-- Improvement: remove use of getmypid() function
-- Fix: mapping fields sorting fixed in Firefox
+= 2.0.2 =
+Fix: Added cache for table data
 
-= 1.2.0 =
-- Feature: add Meta API support for better field mapping and field type autodetection
-- Feature: Refreshed UI
-- Fix: Markdown to HTML conversion
+= 2.0.1 =
+Fix: formula field was missing from the mapping
 
-= 1.1.1 =
-- Release of the pro version
+= 2.0.0 =
+Feature: Import airtable content as users
+Feature: Added Post Status and Post Author options when importing posts
+Added: Extend ACF field support to Gallery, Color picker, Post object, User, Relationship and Page link fields
+Added: Support for "Link to another record" field type
 
 = 1.1.0 =
-- Feature: handle pro version activation
-
-= 1.0.1 =
-- Fix: tooltips not displaying
-- Fix: PHP error when Parsedown class already loaded
-- Improvement: add custom notices when saving, updating connections
+Fixed: In field mapping reordering
+Fixed: Synchronization declared finished too soon
+WP 6.2 support
+Added: Support for Yoast SEO
 
 = 1.0.0 =
 Initial release
 
-
-== Upgrade Notice ==
-
-= 1.0.0 =
-Initial release
 
 
 == Support ==

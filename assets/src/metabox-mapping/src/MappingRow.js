@@ -2,9 +2,12 @@ import TranslationsContext from "./TranslationsContext";
 import { __ } from "./Translate";
 import { v4 as uuidv4 } from 'uuid';
 export default function MappingRow({ index, airtableField, wordPressField, fieldOptions, mappingManager, ...props }) {
-	const { removeMappingRow, airtableFieldsOptions, wordPressFieldsOptions, updateAirtableField, updateWordPressField, updateFieldOption } = mappingManager;
+	const { removeMappingRow, airtableFieldsOptions, wordPressFieldsOptions, updateAirtableField, updateWordPressField, updateFieldOption, getWordPressFieldById } = mappingManager;
 	const airtableFieldDisabled = airtableFieldsOptions.length === 0; // || loadingDatabasesAndPages;
-
+	let wordPressFieldConfig = {};
+	if (wordPressField) {
+		wordPressFieldConfig = getWordPressFieldById(wordPressField) ?? {};
+	}
 	const airtableFieldChangedHandler = (e) => {
 		updateAirtableField(index, e.target.value)
 	};
@@ -23,12 +26,19 @@ export default function MappingRow({ index, airtableField, wordPressField, field
 
 	const renderCustomFieldOptions = () => {
 		return <div className="airwpsync-field form-required">
-			<label htmlFor="customfield[]">
+			<label htmlFor={ "customfield_" + airtableField }>
 				<span>{ __('Custom Field', 'air-wp-sync') }</span>
 				<span className="airwpsync-required" aria-hidden="true"> *</span>
 				<span className="screen-reader-text">{ __(' (required)', 'air-wp-sync') }</span>
 			</label>
-			<input value={ fieldOptions.name ?? '' } type="text" name="customfield[]" className="regular-text ltr" onChange={ customFieldOptionChangedHandler } />
+			<input
+				id={"customfield_" + airtableField}
+				value={ fieldOptions.name ?? '' }
+				type="text"
+				name={"customfield[" + airtableField + "]"}
+				className="regular-text ltr"
+				onChange={ customFieldOptionChangedHandler }
+			/>
 		</div>;
 	};
 
@@ -84,7 +94,8 @@ export default function MappingRow({ index, airtableField, wordPressField, field
 				}
 			</select>
 		</div>
-		{ wordPressField === 'meta::custom_field' ? renderCustomFieldOptions() : null }
+		{ wordPressFieldConfig.notice ? <small>{ wordPressFieldConfig.notice }</small> : null }
+		{ wordPressField && wordPressField.split('::')[1] === 'custom_field' ? renderCustomFieldOptions() : null }
 	</td>
 	<td className="col-actions">
 		<div className="btn btn-sort dashicons-before dashicons-menu">

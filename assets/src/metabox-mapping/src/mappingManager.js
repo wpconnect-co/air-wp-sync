@@ -1,34 +1,12 @@
 import { arrayMoveImmutable } from 'array-move';
 import { v4 as uuidv4 } from 'uuid';
-export default function getMappingManager({ mapping, setMapping, fields, defaultMappingOptions, featuresByPostType, config }) {
+export default function getMappingManager({ mapping, setMapping, fields, defaultMappingOptions, isOptionAvailable, config }) {
 	mapping = mapping.map((m) => {
 		if (m.key) {
 			return m;
 		}
 		return { ...m, key: uuidv4() };
 	});
-
-	const isOptionAvailable = (value) => {
-		let available = false;
-
-		let postType = config.post_type;
-		if (postType === 'custom') {
-			const newPostType = config.post_type_slug;
-			if (newPostType && featuresByPostType.hasOwnProperty(newPostType)) {
-				postType = newPostType;
-			}
-		}
-
-		const group = value.substring(0, value.indexOf('::'));
-		const feature = value.substring(value.indexOf('::') + 2);
-
-		// Check if feature is available for post type
-		if (featuresByPostType.hasOwnProperty(postType) && featuresByPostType[postType].hasOwnProperty(group) && Array.isArray(featuresByPostType[postType][group])) {
-			available = featuresByPostType[postType][group].indexOf(feature) > -1;
-		}
-
-		return available;
-	};
 
 	const isOptionDisabled = (option) => {
 		if (option.allow_multiple) {
@@ -79,10 +57,6 @@ export default function getMappingManager({ mapping, setMapping, fields, default
 
 		// Filter options by supported types
 		let airtableType = airtableField ? airtableField.type : '';
-		// Use result type for computed fields (formula, lookup)
-		if (airtableField && airtableField.options && airtableField.options.result && airtableField.options.result.type ) {
-			airtableType = airtableField.options.result.type;
-		}
 		for (const groupName in mappingOptions) {
 			const group = mappingOptions[groupName];
 			group.options = group.options.filter(function(option) {
@@ -171,7 +145,17 @@ export default function getMappingManager({ mapping, setMapping, fields, default
 		setMapping( arrayMoveImmutable(mapping, oldIndex, newIndex) );
 	};
 
-	return { airtableFieldsOptions, wordPressFieldsOptions, addMappingRow, updateAirtableField, updateWordPressField, updateFieldOption, removeMappingRow, moveMappingRow };
+	const indexedWordPressFields = Object.keys(defaultMappingOptions).reduce(function (result, groupName) {
+		defaultMappingOptions[groupName].options.forEach((field) => {
+			result[field.value] = field;
+		}, []);
+		return result
+	}, {});
+	const getWordPressFieldById = (wordPressFieldId) => {
+		return indexedWordPressFields[wordPressFieldId]
+	};
+
+	return { airtableFieldsOptions, wordPressFieldsOptions, getWordPressFieldById, addMappingRow, updateAirtableField, updateWordPressField, updateFieldOption, removeMappingRow, moveMappingRow };
 }
 
 const getAirtableFieldById = (airtableId, fields) => {
@@ -180,6 +164,8 @@ const getAirtableFieldById = (airtableId, fields) => {
 	});
 };
 
+
+
 /**
  * Filter out invalid mapping fields.
  *
@@ -187,20 +173,8 @@ const getAirtableFieldById = (airtableId, fields) => {
  * @param fields
  * @returns {*}
  */
-export function sanitizeMapping(mapping, fields, mappingOptions) {
-	const flatMappingOptionsFields = Object.keys(mappingOptions).reduce(function (result, group) {
-		return result.concat(mappingOptions[group].options)
-	}, []);
-
+export function sanitizeMapping(mapping, fields) {
 	return mapping.filter((field) => {
-		const wpField = flatMappingOptionsFields.find(function (option) {
-			return option.value === field.wordpress
-		});
-		return !!getAirtableFieldById(field.airtable, fields) && wpField && wpField.enabled;
-	}).map((field) => {
-		if (field.key) {
-			return field;
-		}
-		return { ...field, key: uuidv4() };
+		return !!getAirtableFieldById(field.airtable, fields);
 	})
 }

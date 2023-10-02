@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name: Air WP Sync - Airtable to WordPress
+ * Plugin Name: Air WP Sync Pro+ - Airtable to WordPress
  * Plugin URI: https://wpconnect.co/air-wp-sync-plugin/
  * Description: Swiftly sync Airtable to your WordPress website!
- * Version: 1.4.0
+ * Version: 2.0.3
  * Requires at least: 5.7
- * Tested up to: 6.2
+ * Tested up to: 6.3
  * Requires PHP: 7.0
  * Author: WP connect
  * Author URI: https://wpconnect.co/
@@ -14,76 +14,111 @@
  * Domain Path: /languages/
  */
 
-namespace Air_WP_Sync_Free;
+namespace Air_WP_Sync_Pro;
 
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-define( 'AIR_WP_SYNC_VERSION', '1.4.0' );
-define( 'AIR_WP_SYNC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
-define( 'AIR_WP_SYNC_PLUGIN_FILE', __FILE__ );
-define( 'AIR_WP_SYNC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'AIR_WP_SYNC_BASENAME', plugin_basename( __FILE__ ) );
-define( 'AIR_WP_SYNC_LOGDIR', wp_upload_dir( null, false )['basedir'] . '/airwpsync-logs/' );
+// Check if Air WP Sync pro is activated.
+if (file_exists(WP_PLUGIN_DIR . '/air-wp-sync-pro/air-wp-sync.php')) {
+	if ( is_multisite() && is_network_admin() ) {
+		$active_plugins = (array) get_site_option( 'active_sitewide_plugins', array() );
+		$active_plugins = array_keys( $active_plugins );
+	} else {
+		$active_plugins = (array) get_option( 'active_plugins', array() );
+	}
+	if (in_array('air-wp-sync-pro/air-wp-sync.php', $active_plugins, true)) {
+		set_transient( 'airwpsync_pro_deactivated_notice_id', 1, 1 * HOUR_IN_SECONDS );
+		deactivate_plugins( 'air-wp-sync-pro/air-wp-sync.php' );
+	}
 
-if ( ! defined( 'AIR_WP_SYNC_WPC_PRODUCT_ID' ) ) {
-	define( 'AIR_WP_SYNC_WPC_PRODUCT_ID', 5437 );
+	if ((int) get_transient('airwpsync_pro_deactivated_notice_id') === 1) {
+		add_action( 'admin_notices', function () {
+			?><div class="notice notice-warning"><?php
+			?><p><?php esc_html_e( "Air WP Sync Pro+ and Air WP Sync Pro should not be active at the same time. We've automatically deactivated Air WP Sync Pro.", 'air-wp-sync' ); ?></p><?php
+			?></div><?php
+			delete_transient('airwpsync_pro_deactivated_notice_id');
+		});
+	}
 }
 
-if ( ! defined( 'AIR_WP_SYNC_WPC_URL' ) ) {
-	define( 'AIR_WP_SYNC_WPC_URL', 'https://wpconnect.co' );
+define( 'AIR_WP_SYNC_PRO_VERSION', '2.0.3' );
+define( 'AIR_WP_SYNC_PRO_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'AIR_WP_SYNC_PRO_PLUGIN_FILE', __FILE__ );
+define( 'AIR_WP_SYNC_PRO_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'AIR_WP_SYNC_PRO_BASENAME', plugin_basename( __FILE__ ) );
+define( 'AIR_WP_SYNC_PRO_LOGDIR', wp_upload_dir( null, false )['basedir'] . '/airwpsync-logs/' );
+
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'vendor/woocommerce/action-scheduler/action-scheduler.php';
+
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-settings.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-module.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-importer.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-destination.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-api-abstract-route.php';
+
+
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-parsedown.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-options.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-licensing.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-updater.php';
+
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-action-consumer.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-importer-settings.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-helper.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/admin/class-air-wp-sync-admin.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-airtable-api-client.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-cli.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/class-air-wp-sync-api-import-route.php';
+
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'modules/post/class-air-wp-sync-post-module.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'modules/user/class-air-wp-sync-user-module.php';
+
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-attachments-formatter.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-markdown-formatter.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-terms-formatter.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-interval-formatter.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-barcode-source.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-collaborator-source.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-link-to-another-record-source.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-formula-source.php';
+require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-unsupported-source.php';
+
+if ( file_exists( AIR_WP_SYNC_PRO_PLUGIN_DIR . 'pro-plus/class-air-wp-sync-pro-plus.php' ) ) {
+	require_once AIR_WP_SYNC_PRO_PLUGIN_DIR . 'pro-plus/class-air-wp-sync-pro-plus.php';
+	new Air_WP_Sync_Pro_Plus();
 }
 
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'vendor/woocommerce/action-scheduler/action-scheduler.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-parsedown.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-settings.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-importer.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-action-consumer.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-importer-settings.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-helpers.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/class-air-wp-sync-admin.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-airtable-api-client.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-cli.php';
-
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-attachments-formatter.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-markdown-formatter.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-terms-formatter.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/formatters/class-air-wp-sync-interval-formatter.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-barcode-source.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-collaborator-source.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-unsupported-source.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/destinations/class-air-wp-sync-abstract-destination.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/destinations/class-air-wp-sync-post-destination.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/destinations/class-air-wp-sync-meta-destination.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/destinations/class-air-wp-sync-taxonomy-destination.php';
-
-register_activation_hook( __FILE__, __NAMESPACE__ . '\air_wp_sync_activate' );
-register_deactivation_hook( __FILE__, __NAMESPACE__ . '\air_wp_sync_deactivate' );
-
-/**
- * The code that runs during plugin activation.
- */
-function air_wp_sync_activate() {
+if ( ! defined( 'AIR_WP_SYNC_PRO_WPC_PRODUCT_ID' ) ) {
+	define( 'AIR_WP_SYNC_PRO_WPC_PRODUCT_ID', 5437 );
 }
 
-/**
- * The code that runs during plugin deactivation.
- */
-function air_wp_sync_deactivate() {
-	// flush rewrite rules
-	flush_rewrite_rules();
-	// Clear hooks
-	foreach ( _get_cron_array() as $cron ) {
-		foreach ( array_keys( $cron ) as $hook ) {
-			if ( strpos( $hook, 'air_wp_sync_importer_' ) === 0 ) {
-				wp_clear_scheduled_hook( $hook );
+if ( ! defined( 'AIR_WP_SYNC_PRO_WPC_URL' ) ) {
+	define( 'AIR_WP_SYNC_PRO_WPC_URL', 'https://wpconnect.co' );
+}
+
+register_deactivation_hook( __FILE__, __NAMESPACE__ . '\air_wp_sync_pro_deactivate' );
+
+
+if (!function_exists(__NAMESPACE__ . '\air_wp_sync_pro_deactivate')) {
+	/**
+	 * The code that runs during plugin deactivation.
+	 */
+	function air_wp_sync_pro_deactivate() {
+		// flush rewrite rules
+		flush_rewrite_rules();
+		// Clear hooks
+		foreach ( _get_cron_array() as $cron ) {
+			foreach ( array_keys( $cron ) as $hook ) {
+				if ( strpos( $hook, 'air_wp_sync_importer_' ) === 0 ) {
+					wp_clear_scheduled_hook( $hook );
+				}
 			}
 		}
 	}
 }
-
 // Init plugin
 new Air_WP_Sync();
