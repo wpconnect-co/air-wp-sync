@@ -54,6 +54,8 @@ class Air_WP_Sync_Post_Helpers {
 			'nf_sub',
 		);
 
+		$enabled    = array( 'page', 'post' );
+
 		$post_types = array();
 
 		$wp_post_types = get_post_types( null, 'objects' );
@@ -70,8 +72,8 @@ class Air_WP_Sync_Post_Helpers {
 
 			$post_types[] = array(
 				'value'   => $wp_post_type->name,
-				'label'   => $wp_post_type->labels->singular_name,
-				'enabled' => true,
+				'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled, true ) ? ' ' . __( '(Pro version)', 'airwpsync' ) : '' ),
+				'enabled' => in_array( $wp_post_type->name, $enabled, true ),
 			);
 		}
 
