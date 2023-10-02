@@ -90,6 +90,7 @@ class Air_WP_Sync_Post_Helpers {
 	 * Get post stati
 	 */
 	public static function get_post_stati() {
+		$whitelist     = array( 'publish', 'future', 'draft', 'pending', 'trash', 'private' );
 		$post_stati    = array();
 		$wp_post_stati = get_post_stati(
 			array( 'internal' => false ),
@@ -97,10 +98,11 @@ class Air_WP_Sync_Post_Helpers {
 		);
 
 		foreach ( $wp_post_stati as $wp_post_status ) {
+			$enabled      = in_array( $wp_post_status->name, $whitelist, true );
 			$post_stati[] = array(
 				'value'   => $wp_post_status->name,
-				'label'   => $wp_post_status->label,
-				'enabled' => true,
+				'label'   => $wp_post_status->label . ( ! $enabled ? ' ' . __( '(Pro version)', 'airwpsync' ) : '' ),
+				'enabled' => $enabled,
 			);
 		}
 		return apply_filters( 'airwpsync/get_post_stati', $post_stati );
