@@ -14,10 +14,9 @@
 
 /* Header */
 .airwpsync-admin-header {
-  background-color: white;
   margin-left: -20px;
   padding: 30px 20px;
-  background: #2271b1;
+  background: #EFF9F7;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -25,18 +24,21 @@
 
 .air-wp-sync-admin-header-promo {
   background-color: white;
-  color: #2271b1;
+  color: #356962;
   text-decoration: none;
   border-radius: 4px;
   padding: 14px 28px;
   text-align: center;
   font-size: 14px;
-  transition: box-shadow 250ms ease-in-out, transform 250ms ease-in-out, color 250ms ease-in-out;
+  border: 1px solid #61BEB2;
+  transform: translateZ(0px);
+  transition: border 250ms ease-in-out, box-shadow 250ms ease-in-out, transform 250ms ease-in-out, color 250ms ease-in-out;
 }
 
 .air-wp-sync-admin-header-promo:hover {
-  color: #10354f;
-  box-shadow: #10354f 1px 4px, #10354f 0px 0px 0px 2px;
+  color: #0C3148;
+  border-color: #0C3148;
+  box-shadow: #0C3148 1px 4px, #0C3148 0px 0px 0px 2px;
   transform: translateY(-2px);
 }
 
@@ -48,7 +50,7 @@
   margin-left: 8px;
 }
 
-.air-wp-sync-admin-header-promo-icon path { fill: #2271b1; }
+.air-wp-sync-admin-header-promo-icon path { fill: currentColor; }
 
 .air-wp-sync-admin-header-promo:hover,
 .air-wp-sync-admin-header-promo:focus {
@@ -71,19 +73,19 @@
 
 .airwpsync-admin-header-wpco img {
   width: auto;
-  height: 20px;
+  height: 25px;
 }
 
 .airwpsync-admin-header-link {
   display: flex;
   align-items: center;
-  color: white;
+  color: #0C3148;
   text-decoration: none;
   transition: opacity 0.25s;
 }
 
 .airwpsync-admin-header-link:hover {
-  color: white;
+  color: #0C3148;
   opacity: 0.7;
 }
 
@@ -458,6 +460,7 @@ p.description.airwpsync-valid { color: #46b450; }
 @media screen and (max-width: 782px) {
   .airwpsync-admin-header {
     flex-wrap: wrap;
+    gap: 16px;
   }
 
   .airwpsync-admin-header-promo {
