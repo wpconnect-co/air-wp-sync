@@ -151,7 +151,7 @@ class Air_WP_Sync_Attachments_Formatter {
 		$result = media_handle_sideload( $file_data, 0, $desc, $post_data );
 
 		if ( is_wp_error( $result ) ) {
-			unlink( $file_data['tmp_name'] );
+			wp_delete_file( $file_data['tmp_name'] );
 			return $result;
 		}
 

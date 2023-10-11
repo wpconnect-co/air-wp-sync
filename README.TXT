@@ -4,20 +4,20 @@ Author URI: https://wpconnect.co/
 Contributors: wpconnectco, thomascharbit
 Tags: wpconnect, airtable, wordpress, api
 Requires at least: 5.7
-Tested up to: 6.2
+Tested up to: 6.3
 Requires PHP: 7.0
-Stable tag: 1.4.0
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Swiftly sync Airtable to your WordPress website!
 
-== Description == 
+== Description ==
 
 By connecting your Airtable database platform to your WordPress website, this plugin helps you manage your content better. Identify the Airtable fields you wish to link to WordPress and choose the format for your imported contents: articles, pages, products, etc. Simply define your ideal update frequency. Your plugin will automatically sync everything swiftly!
 Upgrade to Pro Version ([here](https://wpconnect.co/air-wp-sync-plugin/)) to unleash advanced features.
 
-== Features == 
+== Features ==
 
 = Create connections to your Airtable tables =
 * Set up as many connections as you want
@@ -56,11 +56,11 @@ Upgrade to Pro Version ([here](https://wpconnect.co/air-wp-sync-plugin/)) to unl
 
 2. Enter a name for your new connection.
 
-3. Fill in the Airtable Settings (Airtable API key available [here](https://airtable.com/account)).
+3. Fill in the Airtable Settings (Airtable Access token available [here](https://airtable.com/account)).
 
 4. Select the form in which you want to import your content from your table (article, page, etc.) and set up the additional settings.
 
-5. Link your table fields with WordPress fields. Be careful to respect the exact name of the Airtable columns (names are case sensitive).
+5. Link your table fields with WordPress fields.
 
 6. Choose the Sync Settings (Strategy and Trigger).
 
@@ -75,21 +75,21 @@ Upgrade to Pro Version ([here](https://wpconnect.co/air-wp-sync-plugin/)) to unl
 Offered in SaaS mode, Airtable is a database tool designed to create a simple online form and a project management environment or even a custom CRM. Equipped with an automatic translation function, Airtable manages multiple views: maps, calendars, Kanban boards, Gantt charts, etc.
 
 = Why do I need an Airtable account? =
-Air WP Sync plugin uses the Airtable API to link columns with fields and send data. Creating an account on Airtable is free. Once connected, you can get the API key on this page.
+Air WP Sync plugin uses the Airtable Access token to link columns with fields and send data. Creating an account on Airtable is free. Once connected, you can get the Airtable Access token [here](https://airtable.com/account)).
 
 = Do I have to pay to use the plugin and Airtable? =
-For the time being, the only version of the plugin available is free. Our Pro Version will soon be available ([be informed here](https://wpconnect.co/air-wp-sync-plugin/#pro-version)) to unleash advanced features.
-Airtable offers a free plan for an unlimited number of databases and small teams of up to 5 people. You can add up to 1,200 entries in each database and 2GB of attachments.
+We offer three versions of our plugin:
+- Free Version: This version is available to all users at no cost [Learn more and get the Free Version here](https://wordpress.org/plugins/air-wp-sync/).
+- Pro Version: This is a paid version that offers enhanced features and capabilities. [Learn more and get the Pro Version here](https://wpconnect.co/air-wp-sync-plugin/#pricing-plan).
+- Pro+ Version: An even more advanced paid version with extended functionalities, designed for those who need the most from our plugin. [Learn more and get the Pro+ Version here](https://wpconnect.co/air-wp-sync-plugin/#pricing-plan).
+Airtable offers a free plan for an unlimited number of databases and small teams of up to 5 people. You will be able to add up to 1000 entries in each database and store up to 1 GB of attachments, but you will be limited to 1,000 API calls per workspace/per month.
 Depending on your needs, several paid subscriptions allow you to unlock these limitations while accessing more advanced features ([see prices](https://www.airtable.com/pricing)).
 
 = How are my databases synchronized? =
 Once you have defined the synchronization frequency and published your connection, relax: everything is automatic. It is also possible to manually synchronize the connection - whenever you want - using the 'Sync Now' button.
 
-= Why don't I get the Airtable column names in a drop-down list? =
-You must enter the names of your columns rather than choosing them from a list because once your fields are linked, if you want to modify, add or delete links, Airtable has a somewhat restrictive handling. We preferred to offer you this solution, more simple, more direct, more scalable and more malleable!
-
 = How can I get support? =
-If you need some assistance, open a ticket on our Support center at [https://support.wpconnect.co/](https://support.wpconnect.co/).
+If you need some assistance, open a ticket on the [Support](https://wordpress.org/support/plugin/air-wp-sync/).
 
 
 == Screenshots ==
@@ -101,6 +101,13 @@ If you need some assistance, open a ticket on our Support center at [https://sup
 
 == Changelog ==
 
+= 2.0.0
+- Feature: Import airtable content as users
+- Feature: Added Post Status and Post Author options when importing posts
+- Added: Support for "Link to another record" field type
+- Fix: formula field was missing from the mapping
+- Fix: Added cache for table data
+
 = 1.4.0
 - Improve: mapping fields sorting
 
@@ -110,6 +117,7 @@ If you need some assistance, open a ticket on our Support center at [https://sup
 - Improvement: add cancel sync button
 - Improvement: remove use of getmypid() function
 - Fix: mapping fields sorting fixed in Firefox
+- Fix: Filter image urls from record hashes to avoid unnecessary updates
 
 = 1.2.0 =
 - Feature: add Meta API support for better field mapping and field type autodetection
@@ -131,17 +139,11 @@ If you need some assistance, open a ticket on our Support center at [https://sup
 Initial release
 
 
-== Upgrade Notice ==
+= Support ==
+If you need some assistance, open a ticket on the [Support](https://wordpress.org/support/plugin/air-wp-sync/).
 
-= 1.0.0 =
-Initial release
-
-
-== Support ==
-If you need some assistance, open a ticket on our Support center at [https://support.wpconnect.co/](https://support.wpconnect.co/).
 
 
 == Troubleshooting ==
-Make sure you have created your databases and Airtable columns names before adding a new connection. If you don't see it, wait 1 minute. For performance reasons, your Airtable elements are cached for one minute.
-If you don't see your Airtable data, make sure your column names are perfectly identical between WordPress and Airtable (names are case sensitive).
+Make sure you have created your databases and Airtable columns names before adding a new connection. If you don't see it, wait 15 minutes. For performance reasons, your Airtable elements are cached for 15 minutes.
 If needed, you can access to logs from a FTP server in this folder: /wp-content/uploads/airwpsync-logs

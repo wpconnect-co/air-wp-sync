@@ -9,57 +9,51 @@ abstract class Air_WP_Sync_Abstract_Destination {
 	/** @var string Destination slug */
 	protected $slug;
 
+	/** @var string Module slug */
+	protected $module;
+
 	/**
 	 * Constructor
 	 */
 	public function __construct() {
-		add_filter( 'airwpsync/get_wp_fields', array( $this, 'add_fields' ) );
-		add_filter( 'airwpsync/features_by_post_type', array( $this, 'add_features_by_post_type' ), 10, 2 );
+		add_filter( 'airwpsync/get_wp_fields', array( $this, 'add_fields' ), 10, 2 );
 	}
 
 	/**
 	 * Add fields to mapping options
 	 */
-	public function add_fields( $fields ) {
-		$group          = $this->get_group();
-		$new_fields     = $this->get_mapping_fields();
-		$options        = array();
-		$default_option = array(
-			'enabled'        => true,
-			'allow_multiple' => false,
-		);
-		foreach ( $new_fields as $field ) {
-			$options[] = array_merge( $default_option, $field, array( 'value' => $this->slug . '::' . $field['value'] ) );
-		}
+	public function add_fields( $fields, $module ) {
+		if ( $module === $this->module ) {
+			$group          = $this->get_group();
+			$new_fields     = $this->get_mapping_fields();
+			$options        = array();
+			$default_option = array(
+				'enabled'        => true,
+				'allow_multiple' => false,
+			);
+			foreach ( $new_fields as $field ) {
+				$options[] = array_merge( $default_option, $field, array( 'value' => $this->slug . '::' . $field['value'] ) );
+			}
 
-		$fields = array_merge_recursive(
-			$fields,
-			array(
-				$group['slug'] => array(
-					'options' => $options,
-				),
-			)
-		);
-		if ( ! empty( $group['label'] ) ) {
-			$fields[ $group['slug'] ]['label'] = $group['label'];
+			$fields = array_merge_recursive(
+				$fields,
+				array(
+					$group['slug'] => array(
+						'options' => $options,
+					),
+				)
+			);
+			if ( ! empty( $group['label'] ) ) {
+				$fields[ $group['slug'] ]['label'] = $group['label'];
+			}
 		}
 		return $fields;
 	}
 
 	/**
-	 * Add field features for each post types
-	 */
-	public function add_features_by_post_type( $features, $post_type ) {
-		$features[ $this->slug ] = $this->get_features_by_post_type( $post_type );
-		return $features;
-	}
-
-	abstract protected function get_features_by_post_type( $post_type );
-
-	/**
 	 * Get mapped fields for our destination specifically
 	 */
-	protected function get_destination_mapping( $importer, $fields ) {
+	protected function get_destination_mapping( $importer ) {
 		$mapping             = ! empty( $importer->config()->get( 'mapping' ) ) ? $importer->config()->get( 'mapping' ) : array();
 		$destination_mapping = array();
 		foreach ( $mapping as $mapping_pair ) {

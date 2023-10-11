@@ -9,6 +9,9 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 	/** @var string Destination slug */
 	protected $slug = 'post';
 
+	/** @var string Module slug */
+	protected $module = 'post';
+
 	/** @var Air_WP_Sync_Markdown_Formatter Markdown formatter */
 	protected $markdown_formatter;
 
@@ -63,7 +66,7 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 		$this->interval_formatter = $interval_formatter;
 
 		add_filter( 'airwpsync/import_post_data', array( $this, 'add_to_post_data' ), 20, 3 );
-
+		add_filter( 'airwpsync/features_by_post_type', array( $this, 'add_features_by_post_type' ), 10, 2 );
 	}
 
 	/**
@@ -82,24 +85,30 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 	/**
 	 * Add field features for each post types
 	 */
-	protected function get_features_by_post_type( $post_type ) {
-		$features = array(
+	public function add_features_by_post_type( $features, $post_type ) {
+		$destination_features = array(
 			'post_name',
 			'post_date',
+			'post_status',
 		);
 
 		if ( post_type_supports( $post_type, 'title' ) ) {
-			$features[] = 'post_title';
+			$destination_features[] = 'post_title';
 		}
 
 		if ( post_type_supports( $post_type, 'editor' ) ) {
-			$features[] = 'post_content';
+			$destination_features[] = 'post_content';
 		}
 
 		if ( post_type_supports( $post_type, 'excerpt' ) ) {
-			$features[] = 'post_excerpt';
+			$destination_features[] = 'post_excerpt';
 		}
 
+		if ( post_type_supports( $post_type, 'author' ) ) {
+			$destination_features[] = 'post_author';
+		}
+
+		$features[ $this->slug ] = $destination_features;
 		return $features;
 	}
 
@@ -143,6 +152,18 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 				'supported_sources' => $this->string_supported_sources,
 			),
 			array(
+				'value'             => 'post_author',
+				'label'             => __( 'Author', 'air-wp-sync' ),
+				'enabled'           => true,
+				'supported_sources' => $this->string_supported_sources,
+			),
+			array(
+				'value'             => 'post_status',
+				'label'             => __( 'Status', 'air-wp-sync' ),
+				'enabled'           => true,
+				'supported_sources' => $this->string_supported_sources,
+			),
+			array(
 				'value'             => 'post_date',
 				'label'             => __( 'Publication Date', 'air-wp-sync' ),
 				'enabled'           => true,
@@ -163,7 +184,10 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 		$destination = $mapped_field['wordpress'];
 		$source_type = $this->get_source_type( $airtable_id, $importer );
 
-		if ( 'post_date' === $destination ) {
+		if ( 'post_author' === $destination ) {
+			$user  = get_user_by( 'email', $value );
+			$value = $user ? $user->ID : null;
+		} elseif ( 'post_date' === $destination ) {
 			if ( ! empty( $value ) && false === strtotime( $value ) ) {
 				$value = null;
 			}

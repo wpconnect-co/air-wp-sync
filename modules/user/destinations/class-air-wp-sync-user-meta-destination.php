@@ -3,11 +3,14 @@
 namespace Air_WP_Sync_Free;
 
 /**
- * Metas Destination
+ * User Meta Destination
  */
-class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
+class Air_WP_Sync_User_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 	/** @var string Destination slug */
-	protected $slug = 'meta';
+	protected $slug = 'usermeta';
+
+	/** @var string Module slug */
+	protected $module = 'user';
 
 	/** @var Air_WP_Sync_Markdown_Formatter Markdown formatter */
 	protected $markdown_formatter;
@@ -30,12 +33,12 @@ class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 	/**
 	 * Handle post meta importing
 	 */
-	public function add_metas( $importer, $fields, $record, $post_id ) {
+	public function add_metas( $importer, $fields, $record, $user_id ) {
 		$mapped_fields = $this->get_destination_mapping( $importer, $fields );
 		foreach ( $mapped_fields as $mapped_field ) {
 			// Get meta value
 			$value = $this->get_airtable_value( $fields, $mapped_field['airtable'], $importer );
-			$value = $this->format( $value, $mapped_field, $importer, $post_id );
+			$value = $this->format( $value, $mapped_field, $importer, $user_id );
 			// Get meta key
 			$key = '';
 			if ( '_thumbnail_id' === $mapped_field['wordpress'] ) {
@@ -45,24 +48,9 @@ class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 			}
 			// Save meta
 			if ( ! empty( $key ) ) {
-				update_post_meta( $post_id, $key, $value );
+				update_user_meta( $user_id, $key, $value );
 			}
 		}
-	}
-
-	/**
-	 * Add field features for each post types
-	 */
-	protected function get_features_by_post_type( $post_type ) {
-		$features = array(
-			'custom_field',
-		);
-
-		if ( post_type_supports( $post_type, 'thumbnail' ) ) {
-			$features[] = '_thumbnail_id';
-		}
-
-		return $features;
 	}
 
 	/**
@@ -70,7 +58,7 @@ class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 	 */
 	protected function get_group() {
 		return array(
-			'slug' => 'post',
+			'slug' => 'user',
 		);
 	}
 
@@ -80,17 +68,9 @@ class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 	protected function get_mapping_fields() {
 		return array(
 			array(
-				'value'             => '_thumbnail_id',
-				'label'             => __( 'Featured Image', 'air-wp-sync' ),
-				'enabled'           => true,
-				'supported_sources' => array(
-					'multipleAttachments',
-				),
-			),
-			array(
 				'value'             => 'custom_field',
-				'label'             => __( 'Custom Field... (Pro Version)', 'air-wp-sync' ),
-				'enabled'           => false,
+				'label'             => __( 'Custom Field...', 'air-wp-sync' ),
+				'enabled'           => true,
 				'allow_multiple'    => true,
 				'supported_sources' => array(
 					'autoNumber',
@@ -138,34 +118,25 @@ class Air_WP_Sync_Meta_Destination extends Air_WP_Sync_Abstract_Destination {
 	/**
 	 * Format imported value
 	 */
-	protected function format( $value, $mapped_field, $importer, $post_id ) {
+	protected function format( $value, $mapped_field, $importer, $user_id ) {
 		$airtable_id = $mapped_field['airtable'];
 		$destination = $mapped_field['wordpress'];
 		$source_type = $this->get_source_type( $airtable_id, $importer );
 
-		if ( '_thumbnail_id' === $destination ) {
-			// Keep first attachment from multipleAttachments
-			if ( is_array( $value ) ) {
-				$value = array_shift( $value );
-			}
-			// Import as media and get attachment ID
-			$value = $this->attachment_formatter->format( $value, $importer, $post_id );
-			if ( is_array( $value ) ) {
-				$value = array_shift( $value );
-			}
-			if ( ! empty( $value ) && ! is_int( $value ) ) {
-				$value = null;
-			}
+		// Markdown
+		if ( 'richText' === $source_type ) {
+			$value = $this->markdown_formatter->format( $value );
+		}
+		// Attachments
+		elseif ( 'multipleAttachments' === $source_type ) {
+			$value = $this->attachment_formatter->format( $value, $importer );
+		}
+		// Checkbox
+		elseif ( 'checkbox' === $source_type ) {
+			// Convert boolean to 0|1
+			$value = (int) filter_var( $value, FILTER_VALIDATE_BOOLEAN );
 		}
 
 		return $value;
-	}
-
-	/**
-	 * Check if source attachment is an image
-	 */
-	protected function check_if_image( $value ) {
-		$type_parts = explode( '/', $value->type );
-		return 'image' === $type_parts[0] ? $value : null;
 	}
 }

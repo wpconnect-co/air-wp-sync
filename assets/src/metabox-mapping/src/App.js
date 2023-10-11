@@ -5,10 +5,10 @@ import TranslationsContext from './TranslationsContext';
 import {__, TranslateHTML} from "./Translate";
 import Sortable from 'sortablejs';
 
-function App({ mappingInit, i18n, fields, defaultMappingOptions, featuresByPostType, config }) {
+function App({ mappingInit, i18n, fields, defaultMappingOptions, isOptionAvailable, config, localValidation }) {
 	const inputRef = useRef(null);
-	const [ mapping, setMapping ] = useState(sanitizeMapping(mappingInit, fields, defaultMappingOptions));
-	const mappingManager = getMappingManager({ mapping, setMapping, fields, defaultMappingOptions, featuresByPostType, config });
+	const [ mapping, setMapping ] = useState(sanitizeMapping(mappingInit, fields));
+	const mappingManager = getMappingManager({ mapping, setMapping, fields, defaultMappingOptions, isOptionAvailable, config });
 	const { addMappingRow, moveMappingRow } = mappingManager;
 	const addMappingRowHandler = () => {
 		addMappingRow();
@@ -30,7 +30,6 @@ function App({ mappingInit, i18n, fields, defaultMappingOptions, featuresByPostT
 		};
 	}, [ mapping, moveMappingRow ]);
 
-
 	return <TranslationsContext.Provider value={ i18n }>
 		<table className="form-table">
 			<thead>
@@ -51,7 +50,9 @@ function App({ mappingInit, i18n, fields, defaultMappingOptions, featuresByPostT
 			<tbody key="metabox-mapping-body" ref={ inputRef }>
 				{
 					mapping.length > 0
-						? mapping.map((mappingRow, index) => <MappingRow key={ mappingRow.key } index={ index } airtableField={ mappingRow.airtable } wordPressField={ mappingRow.wordpress } fieldOptions={ mappingRow.options } mappingManager={ mappingManager } />)
+						? mapping.map((mappingRow, index) => {
+							return <MappingRow key={ mappingRow.key } index={ index } airtableField={ mappingRow.airtable } wordPressField={ mappingRow.wordpress } fieldOptions={ mappingRow.options } mappingManager={ mappingManager } />
+						})
 						: <tr>
 							<td colSpan="3">
 								<TranslateHTML
@@ -65,7 +66,14 @@ function App({ mappingInit, i18n, fields, defaultMappingOptions, featuresByPostT
 			</tbody>
 			<tfoot key="metabox-mapping-footer">
 				<tr>
-					<td colSpan="3">
+					<td colSpan="2">
+						{
+							(localValidation.errorMessages ?? []).map(function (message) {
+								return <p className="airwpsync-validation-message">{ message }</p>;
+							})
+						}
+					</td>
+					<td>
 						<button type="button" className="button button-primary button-large" onClick={ addMappingRowHandler }>
 							<span>{ __('+ Add Field', 'air-wp-sync') }</span>
 						</button>

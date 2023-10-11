@@ -11,6 +11,7 @@ class Air_WP_Sync_Metabox_Field_Mapping {
 	 */
 	public function __construct() {
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
+		add_filter( 'airwpsync/mapping_validation_rules', array( $this, 'add_mapping_validation_rules' ), 10, 1 );
 	}
 
 	/**
@@ -32,6 +33,15 @@ class Air_WP_Sync_Metabox_Field_Mapping {
 	 * Output metabox HTML
 	 */
 	public function display() {
+		$mapping_validation_rules = apply_filters( 'airwpsync/mapping_validation_rules', array( 'required' ) );
 		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-mapping.php';
+	}
+
+	/**
+	 * Add required mapping rule to mapping rules
+	 */
+	public function add_mapping_validation_rules( $rules ) {
+		$rules[] = 'mappingRequired';
+		return $rules;
 	}
 }

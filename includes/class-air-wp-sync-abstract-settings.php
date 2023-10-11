@@ -5,7 +5,7 @@ namespace Air_WP_Sync_Free;
 /**
  * Abstract Settings class
  */
-abstract class Air_WP_Sync_Abstract_Settings {
+abstract class Air_WP_Sync_Abstract_Settings implements \JsonSerializable {
 	/** @var array settings */
 	protected $settings = array();
 
@@ -23,7 +23,7 @@ abstract class Air_WP_Sync_Abstract_Settings {
 		return array_reduce(
 			explode( '.', $key ),
 			function ( $o, $p ) {
-				return array_key_exists( $p, $o ) ? $o[ $p ] : false;
+				return is_array($o) && array_key_exists( $p, $o ) ? $o[ $p ] : false;
 			},
 			$this->settings
 		);
@@ -51,4 +51,10 @@ abstract class Air_WP_Sync_Abstract_Settings {
 	public function to_array() {
 		return $this->settings;
 	}
+
+	#[\ReturnTypeWillChange]
+	public function jsonSerialize() {
+		return $this->settings;
+	}
+
 }

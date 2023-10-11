@@ -3,16 +3,9 @@
 namespace Air_WP_Sync_Free;
 
 /**
- * Helper functions
+ * Post Helper functions
  */
-class Air_WP_Sync_Helpers {
-	/**
-	 * Get properly formatted date for WP, with locale and timezone
-	 */
-	public static function get_formatted_date_time( $datetime ) {
-		return wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), is_int( $datetime ) ? $datetime : strtotime( $datetime ) );
-	}
-
+class Air_WP_Sync_Post_Helpers {
 	/**
 	 * Get available post types
 	 */
@@ -61,7 +54,7 @@ class Air_WP_Sync_Helpers {
 			'nf_sub',
 		);
 
-		$enabled = array( 'page', 'post' );
+		$enabled    = array( 'page', 'post' );
 
 		$post_types = array();
 
@@ -79,14 +72,14 @@ class Air_WP_Sync_Helpers {
 
 			$post_types[] = array(
 				'value'   => $wp_post_type->name,
-				'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled, true ) ? ' ' . __( '(Pro Version)', 'air-wp-sync' ) : '' ),
+				'label'   => $wp_post_type->labels->singular_name . ( ! in_array( $wp_post_type->name, $enabled, true ) ? ' ' . __( '(Pro version)', 'airwpsync' ) : '' ),
 				'enabled' => in_array( $wp_post_type->name, $enabled, true ),
 			);
 		}
 
 		$post_types[] = array(
 			'value'   => 'custom',
-			'label'   => __( 'Create new post type... (Pro Version)', 'air-wp-sync' ),
+			'label'   => __( 'Create new post type... (Pro version)', 'air-wp-sync' ),
 			'enabled' => false,
 		);
 
@@ -108,7 +101,7 @@ class Air_WP_Sync_Helpers {
 			$enabled      = in_array( $wp_post_status->name, $whitelist, true );
 			$post_stati[] = array(
 				'value'   => $wp_post_status->name,
-				'label'   => $wp_post_status->label . ( ! $enabled ? ' ' . __( '(Pro Version)', 'air-wp-sync' ) : '' ),
+				'label'   => $wp_post_status->label . ( ! $enabled ? ' ' . __( '(Pro version)', 'airwpsync' ) : '' ),
 				'enabled' => $enabled,
 			);
 		}
@@ -129,18 +122,5 @@ class Air_WP_Sync_Helpers {
 			);
 		}
 		return apply_filters( 'airwpsync/get_post_authors', $authors );
-	}
-
-	/**
-	 * Get importer instance from id
-	 */
-	public static function get_importer_by_id( $importers, $id ) {
-		return array_reduce(
-			$importers,
-			function( $result, $importer ) use ( $id ) {
-				return $importer->infos()->get( 'id' ) === (int) $id ? $importer : $result;
-			},
-			false
-		);
 	}
 }
