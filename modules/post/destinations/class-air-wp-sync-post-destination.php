@@ -92,6 +92,10 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 			'post_status',
 		);
 
+		if( is_post_type_hierarchical( $post_type ) ){
+			$destination_features[] = 'post_parent';
+		}
+
 		if ( post_type_supports( $post_type, 'title' ) ) {
 			$destination_features[] = 'post_title';
 		}
@@ -173,6 +177,12 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 					'lastModifiedTime',
 				),
 			),
+			array(
+				'value'             => 'post_parent',
+				'label'             => __( 'Post parent (ID)', 'air-wp-sync' ),
+				'enabled'           => true,
+				'supported_sources' => array( 'number' ),
+			),
 		);
 	}
 
@@ -192,6 +202,8 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 				$value = null;
 			}
 			$value = iso8601_to_datetime( $value );
+		} elseif ( 'post_parent' === $destination ) {
+			$value = ! empty($value) ? (int) $value : 0;
 		} else {
 			// Markdown
 			if ( 'richText' === $source_type ) {
