@@ -5,7 +5,7 @@
  * Description: Swiftly sync Airtable to your WordPress website!
  * Version: 2.1.0
  * Requires at least: 5.7
- * Tested up to: 6.3
+ * Tested up to: 6.4
  * Requires PHP: 7.0
  * Author: WP connect
  * Author URI: https://wpconnect.co/
