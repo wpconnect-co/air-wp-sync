@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later License.
 msgid ""
 msgstr ""
-"Project-Id-Version: Air WP Sync - Airtable to WordPress 2.0.0\n"
+"Project-Id-Version: Air WP Sync - Airtable to WordPress 2.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/air-wp-sync/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-10-02T17:12:59+00:00\n"
+"POT-Creation-Date: 2023-11-15T13:57:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: air-wp-sync\n"
@@ -342,36 +342,40 @@ msgstr ""
 msgid "This slug is already in use, please choose another."
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:120
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:124
 msgid "Post"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:132
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:136
 msgid "Title"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:138
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:142
 msgid "Content"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:144
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:148
 msgid "Excerpt"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:150
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:154
 msgid "Slug"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:156
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:160
 msgid "Author"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:162
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:166
 msgid "Status"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:168
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:172
 msgid "Publication Date"
+msgstr ""
+
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:182
+msgid "Post parent (ID)"
 msgstr ""
 
 #: modules/post/destinations/class-air-wp-sync-post-meta-destination.php:88

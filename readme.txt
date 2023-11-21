@@ -4,9 +4,9 @@ Author URI: https://wpconnect.co/
 Contributors: wpconnectco, thomascharbit
 Tags: wpconnect, airtable, wordpress, api
 Requires at least: 5.7
-Tested up to: 6.3
+Tested up to: 6.4
 Requires PHP: 7.0
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,14 +101,17 @@ If you need some assistance, open a ticket on the [Support](https://wordpress.or
 
 == Changelog ==
 
-= 2.0.0
+= 2.1.0 =
+- Added: Mapping for post_parent
+
+= 2.0.0 =
 - Feature: Import airtable content as users
 - Feature: Added Post Status and Post Author options when importing posts
 - Added: Support for "Link to another record" field type
 - Fix: formula field was missing from the mapping
 - Fix: Added cache for table data
 
-= 1.4.0
+= 1.4.0 =
 - Improve: mapping fields sorting
 
 = 1.3.0 =
