@@ -21,4 +21,4 @@ jobs:
     with:
       WPC_VERSION: ${{ needs.auto-tag-and-release.outputs.version }}
       environment: Prod
-      dry-run: true
+      dry-run: false
