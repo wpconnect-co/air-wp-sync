@@ -1,16 +1,16 @@
 {
-  "name": "air-wp-sync-pro-plus",
-  "version": "2.0.2",
+  "name": "air-wp-sync",
+  "version": "2.2.0",
   "description": "Swiftly sync Airtable to your WordPress website!",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "make-pot": "wp i18n make-pot ./ languages/air-wp-sync.pot --headers='{\"Report-Msgid-Bugs-To\":\"https://wpconnect.freshdesk.com/\"}' --exclude=assets/src",
-    "archive": "wp dist-archive ./ --plugin-dirname=air-wp-sync-pro-plus"
+    "archive": "wp dist-archive ./ --plugin-dirname=air-wp-sync"
   },
   "repository": {
     "type": "git",
-    "url": "https://gitlab.com/wpconnect-plugins/air-wp-sync-pro/-/tree/main"
+    "url": "https://github.com/wpconnect-co/air-wp-sync/"
   },
   "author": "WP Connect",
   "license": "GPL-3.0-or-later"
