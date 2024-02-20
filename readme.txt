@@ -102,7 +102,7 @@ If you need some assistance, open a ticket on the [Support](https://wordpress.or
 == Changelog ==
 
 = 2.2.0 =
--Fix: empty column mapped to a taxonomy no longer trigger error log.
+- Fix: empty column mapped to a taxonomy no longer trigger error log.
 
 = 2.1.0 =
 - Added: Mapping for post_parent
