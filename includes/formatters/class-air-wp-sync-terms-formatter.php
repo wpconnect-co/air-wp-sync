@@ -25,6 +25,10 @@ class Air_WP_Sync_Terms_Formatter {
 		$terms = array();
 		foreach ( $values as $value ) {
 			$value = wp_strip_all_tags( $value );
+			if( empty( $value ) ){
+				continue;
+			}
+
 			$term  = term_exists( $value, $taxonomy );
 			if ( 0 === $term || null === $term ) {
 				$term = wp_insert_term( $value, $taxonomy );
