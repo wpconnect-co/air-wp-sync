@@ -145,6 +145,8 @@ class Air_WP_Sync_Post_Module extends Air_WP_Sync_Abstract_Module {
 				'post_title',
 				'post_excerpt',
 				'post_content',
+				'post_author',
+				'post_status',
 			),
 			'meta' => array(
 				'_thumbnail_id',
