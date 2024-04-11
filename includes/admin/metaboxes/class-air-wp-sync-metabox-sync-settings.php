@@ -55,7 +55,11 @@ class Air_WP_Sync_Metabox_Sync_Settings {
 		$whitelist = array( 'hourly', 'twicedaily', 'daily', 'weekly' );
 		$schedules = array();
 
-		foreach ( wp_get_schedules() as $key => $schedule ) {
+		$wp_schedules = array_filter( wp_get_schedules(), function( $schedule ){
+			return isset( $schedule['interval'] ) && $schedule['interval'] >= 1800;
+		} );
+
+		foreach ( $wp_schedules as $key => $schedule ) {
 			if ( in_array( $key, $whitelist, true ) || strpos( $key, 'airwpsync_' ) === 0 ) {
 				$enabled                            = $schedule['interval'] >= DAY_IN_SECONDS;
 				$schedules[ $schedule['interval'] ] = array(
