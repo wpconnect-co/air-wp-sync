@@ -1,12 +1,12 @@
 === Air WP Sync - Airtable to WordPress ===
 Author: WP connect
 Author URI: https://wpconnect.co/
-Contributors: wpconnectco, thomascharbit
+Contributors: wpconnectco, thomascharbit, vincentdubroeucq
 Tags: wpconnect, airtable, wordpress, api
 Requires at least: 5.7
-Tested up to: 6.4.3
+Tested up to: 6.5.2
 Requires PHP: 7.0
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,16 +101,23 @@ If you need some assistance, open a ticket on the [Support](https://wordpress.or
 
 == Changelog ==
 
+= 2.3.0 =
+Fix: Prevent password reset when updating users from Airtable.
+Improvement: Whitelisting values mapped to post_status
+Improvement: Remove shorter problematic synchronization schedules
+Improvement: Better emoji support
+Improvement: Force updates for posts with images when importer started more than 2 hours ago
+
 = 2.2.0 =
-- Fix: empty column mapped to a taxonomy no longer trigger error log.
+- Fix: Empty column mapped to a taxonomy no longer trigger error log.
 
 = 2.1.0 =
-- Added: Mapping for post_parent
+- Feature: Mapping for post_parent
 
 = 2.0.0 =
 - Feature: Import airtable content as users
 - Feature: Added Post Status and Post Author options when importing posts
-- Added: Support for "Link to another record" field type
+- Feature: Support for "Link to another record" field type
 - Fix: formula field was missing from the mapping
 - Fix: Added cache for table data
 

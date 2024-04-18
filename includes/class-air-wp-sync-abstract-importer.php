@@ -106,6 +106,8 @@ abstract class Air_WP_Sync_Abstract_Importer {
 			// Save run
 			update_post_meta( $this->infos()->get( 'id' ), 'run', $run_id );
 
+			update_option( 'airwpsync-' . $this->infos()->get( 'id' ) . '-run-' . $run_id . '-start-date', gmdate( 'Y-m-d H:i:s' ), false );
+
 			$this->log( sprintf( 'Starting importer...' ) );
 
 			// Save table schema
@@ -157,16 +159,20 @@ abstract class Air_WP_Sync_Abstract_Importer {
 		try {
 			// Check if we have existing content for this record
 			$content_id = $this->get_existing_content_id( $record );
+			$should_import_record = true;
 			if ( $content_id ) {
 				$this->log( sprintf( '- Found matching content, ID %s', $content_id ) );
-				// Check if we must update it
-				if ( 'add' !== $this->config()->get( 'sync_strategy' ) && $this->needs_update( $content_id, $record ) ) {
-					$content_id = $this->import_record( $record, $content_id );
-				} else {
+				// Check if we should skip updating it.
+				if ( 'add' === $this->config()->get( 'sync_strategy' ) || ! $this->needs_update( $content_id, $record ) ) {
+					$should_import_record = false;
 					$this->log( sprintf( '- No update needed' ) );
 				}
 			} else {
-				$content_id = $this->import_record( $record );
+				$content_id = null;
+			}
+			if ($should_import_record) {
+				$record     = $this->pre_import_record_filter( $record );
+				$content_id = $this->import_record( $record, $content_id );
 			}
 			return $content_id;
 		} catch ( Exception $e ) {
@@ -176,6 +182,31 @@ abstract class Air_WP_Sync_Abstract_Importer {
 			$this->log( $e->getMessage() );
 			return new WP_Error( 'air-wp-sync-run-error', $e->getMessage() );
 		}
+	}
+
+	/**
+	 * Checks whether the import started more than two hours ago.
+	 * If yes, then refresh record if attachment fields are involved.
+	 * 
+	 * @param   array  $record
+	 * @return  array  $record
+	 */
+	public function pre_import_record_filter( $record ) {
+		$start_date = get_option('airwpsync-' . $this->infos()->get( 'id' ) . '-run-' . $this->get_run_id() . '-start-date');
+		// If we have started the import at least 2 hours ago, attachment URLs could be expired, in that case we should refresh the record.
+		if ( Air_WP_Sync_Helper::should_refresh_attachment_urls( $start_date ) ) {
+			$attachment_fields = Air_WP_Sync_Helper::get_attachment_fields_id( $this->get_airtable_fields() );
+			if ( count( $attachment_fields ) > 0 ) {
+				try {
+					$base_id  = $this->config()->get( 'app_id' );
+					$table_id = $this->config()->get( 'table' );
+					$record   = $this->get_api_client()->get_record($base_id, $table_id, $record->id, array( 'returnFieldsByFieldId' => true ));
+				} catch (\Throwable $exception) {
+					$this->log(sprintf(__('Could not refresh attachment URLs: %s', ''), $exception->getMessage()));
+				}
+			}
+		}
+		return $record;
 	}
 
 

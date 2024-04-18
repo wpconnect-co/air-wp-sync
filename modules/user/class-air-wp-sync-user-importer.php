@@ -56,7 +56,7 @@ class Air_WP_Sync_User_Importer extends Air_WP_Sync_Abstract_Importer {
 		$user_data = apply_filters( 'airwpsync/import_user_data', array(), $this, $fields, $record, $user_id );
 
 		// Make sure we have mandatory data
-		if ( empty( $user_data['user_pass'] ) ) {
+		if ( empty( $user_data['user_pass'] ) && ! $user_id ) {
 			$user_data['user_pass'] = wp_generate_password();
 		}
 		if ( empty( $user_data['role'] ) ) {

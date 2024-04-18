@@ -115,6 +115,9 @@ class Air_WP_Sync_Metabox_Global_Settings {
 
 			foreach ( $tables as &$table ) {
 				$table->fields = apply_filters( 'airwpsync/get_table_fields', $table->fields, $app_id, $client, $options );
+				foreach ( $table->fields as $field ) {
+					$field->name = Air_WP_Sync_Helper::decode_emoji( $field->name );
+				}
 			}
 
 			wp_send_json_success(
