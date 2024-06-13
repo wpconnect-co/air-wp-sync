@@ -4,7 +4,7 @@ Author URI: https://wpconnect.co/
 Contributors: wpconnectco, thomascharbit, vincentdubroeucq
 Tags: wpconnect, airtable, wordpress, api
 Requires at least: 5.7
-Tested up to: 6.5.2
+Tested up to: 6.5
 Requires PHP: 7.0
 Stable tag: 2.4.0
 License: GPLv2 or later
@@ -101,7 +101,13 @@ If you need some assistance, open a ticket on the [Support](https://wordpress.or
 
 == Changelog ==
 
+= 2.4.0 =
+Feature: Added ability to import taxonomy terms
+Improvement: Author mapping support both email and username
+Improvement: Delete options on uninstall
+
 = 2.3.0 =
+Compatibility with WordPress 6.5
 Fix: Prevent password reset when updating users from Airtable.
 Improvement: Whitelisting values mapped to post_status
 Improvement: Remove shorter problematic synchronization schedules
