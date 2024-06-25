@@ -196,7 +196,7 @@ class Air_WP_Sync_Post_Destination extends Air_WP_Sync_Abstract_Destination {
 		$config      = $importer->config();
 
 		if ( 'post_author' === $destination ) {
-			$user  = get_user_by( 'email', $value );
+			$user  = is_email( $value ) ? get_user_by( 'email', $value ) : get_user_by( 'login', $value );
 			$value = $user ? $user->ID : null;
 		} elseif ( 'post_date' === $destination ) {
 			if ( ! empty( $value ) && false === strtotime( $value ) ) {

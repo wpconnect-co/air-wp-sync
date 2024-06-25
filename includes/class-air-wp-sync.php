@@ -33,6 +33,7 @@ class Air_WP_Sync {
 		// Init Modules
 		new Air_WP_Sync_Post_Module();
 		new Air_WP_Sync_User_Module();
+		new Air_WP_Sync_Term_Module();
 
 		$this->load_importers();
 

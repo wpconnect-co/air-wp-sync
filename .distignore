@@ -48,3 +48,4 @@ Dockerfile-php-build
 docker_tag
 DOCKER_ENV
 .wordpress-org
+dev

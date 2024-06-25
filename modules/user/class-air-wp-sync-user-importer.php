@@ -99,15 +99,15 @@ class Air_WP_Sync_User_Importer extends Air_WP_Sync_Abstract_Importer {
 	protected function get_existing_content_id( $record ) {
 		$record = apply_filters( 'airwpsync/pre_check_existing_content', $record, $this, [ 'user::user_email' ], $this->get_import_fields_options() );
 		$mapping              = ! empty( $this->config()->get( 'mapping' ) ) ? $this->config()->get( 'mapping' ) : array();
-		$airtable_email_value = '';
+		$airtable_value = '';
 		foreach ( $mapping as $mapping_field ) {
 			if ( 'user::user_email' === $mapping_field['wordpress'] ) {
-				$airtable_key         = $mapping_field['airtable'];
-				$airtable_email_value = isset( $record->fields->$airtable_key ) ? $record->fields->$airtable_key : '';
+				$airtable_key   = $mapping_field['airtable'];
+				$airtable_value = isset( $record->fields->$airtable_key ) ? $record->fields->$airtable_key : '';
 			}
 		}
 
-		$user = get_user_by( 'email', $airtable_email_value );
+		$user  = is_email( $airtable_value ) ? get_user_by( 'email', $airtable_value ) : get_user_by( 'login', $airtable_value );
 		return $user ? $user->ID : false;
 	}
 
