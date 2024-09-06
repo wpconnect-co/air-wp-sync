@@ -117,7 +117,7 @@ class Air_WP_Sync_Term_Destination extends Air_WP_Sync_Abstract_Destination {
 	 * @param array                     $term_data Term data.
 	 * @param Air_WP_Sync_Term_Importer $importer Term importer.
 	 * @param array                     $fields Fields.
-	 * @param array                     $record Airtable record.
+	 * @param \stdClass                 $record Airtable record.
 	 * @param int                       $term_id Existing content id.
 	 */
 	public function add_to_term_data( $term_data, $importer, $fields, $record, $term_id ) {

@@ -137,7 +137,7 @@ class Air_WP_Sync_Term_Module extends Air_WP_Sync_Abstract_Module {
 			 * Filters features by taxonomy.
 			 *
 			 * @param array $features Features.
-			 * @param string $taxonomy Taxonomy.
+			 * @param WP_Taxonomy $taxonomy Taxonomy.
 			 */
 			$features[ $taxonomy->name ] = apply_filters(
 				'airwpsync/features_by_taxonomy',
