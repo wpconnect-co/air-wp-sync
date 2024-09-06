@@ -5,11 +5,11 @@ function airWpSyncSettingsHandler() {
         bases: [],
         tables: [],
         current_object: undefined,
-        views: function() {
+        views: function () {
             var views = [];
             var tableId = this.config.table;
             if (tableId) {
-                var table = this.tables.find(function(table) {
+                var table = this.tables.find(function (table) {
                     return table.id == tableId;
                 });
                 if (table) {
@@ -18,11 +18,11 @@ function airWpSyncSettingsHandler() {
             }
             return views;
         },
-        fields: function() {
+        fields: function () {
             var fields = [];
             var tableId = this.config.table;
             if (tableId) {
-                var table = this.tables.find(function(table) {
+                var table = this.tables.find(function (table) {
                     return table.id == tableId;
                 });
                 if (table) {
@@ -49,10 +49,12 @@ function airWpSyncSettingsHandler() {
 
             // Validate form when publish button clicked
             var alpineContainer = document.getElementById('airwpsync-alpine-container');
-            document.getElementById('publish').addEventListener('click', function(e) {
-                var event = new CustomEvent('validate', { detail: {
+            document.getElementById('publish').addEventListener('click', function (e) {
+                var event = new CustomEvent('validate', {
+                    detail: {
                         originalEvent: e,
-                    }});
+                    }
+                });
                 alpineContainer.dispatchEvent(event);
             });
 
@@ -89,10 +91,10 @@ function airWpSyncSettingsHandler() {
                 this.localValidation[name].errorMessages = wp.hooks.applyFilters('airwpsync.getErrorMessages', [], value, rules, this);
             });
         },
-        getErrorMessages: function(name) {
+        getErrorMessages: function (name) {
             return this.localValidation[name] && this.localValidation[name].blurred ? this.localValidation[name].errorMessages : [];
         },
-        hasErrors: function(name) {
+        hasErrors: function (name) {
             return this.getErrorMessages(name).length > 0;
         },
         change: function (event) {
@@ -104,7 +106,7 @@ function airWpSyncSettingsHandler() {
                 this.localValidation[event.target.name].blurred = true;
             }
         },
-        submit: function(event) {
+        submit: function (event) {
             var isValid = true;
             this.updateErrorMessages();
             this.refreshMetaboxMapping();
@@ -147,7 +149,7 @@ function airWpSyncSettingsHandler() {
                     'nonce': this.nonce,
                     'apiKey': this.config.api_key,
                 };
-                jQuery.post(window.ajaxurl, data, function(response) {
+                jQuery.post(window.ajaxurl, data, function (response) {
                     if (response.success) {
                         self.bases = response.data.bases;
 
@@ -191,7 +193,7 @@ function airWpSyncSettingsHandler() {
                         'enable_link_to_another_record': 'yes' === this.config.enable_link_to_another_record,
                     })
                 };
-                jQuery.post(window.ajaxurl, data, function(response) {
+                jQuery.post(window.ajaxurl, data, function (response) {
                     if (response.success) {
                         self.tables = response.data.tables;
                     }
@@ -201,7 +203,7 @@ function airWpSyncSettingsHandler() {
                     // check if config.table matches one of the tables
                     var currentTable = null;
                     if (self.config.table && self.tables.length > 0) {
-                        var currentTable = self.tables.find(function(table) {
+                        var currentTable = self.tables.find(function (table) {
                             return table.id == self.config.table;
                         });
                     }
@@ -213,9 +215,9 @@ function airWpSyncSettingsHandler() {
                     }
                     else {
                         // Migrate from before meta API
-                        self.config.mapping.forEach(function(mapping, i) {
+                        self.config.mapping.forEach(function (mapping, i) {
                             if (self.fields().length > 0) {
-                                self.fields().forEach(function(f) {
+                                self.fields().forEach(function (f) {
                                     if (f.name === mapping.airtable) {
                                         self.config.mapping[i].airtable = f.id;
                                     }
@@ -235,7 +237,7 @@ function airWpSyncSettingsHandler() {
             this.config.mapping = [];
             this.checkFormulaFilter();
 
-            self.updateWordPressOptions();
+            this.updateWordPressOptions();
         },
         checkFormulaFilter() {
             this.serverValidation.formulaFilter = {};
@@ -251,7 +253,7 @@ function airWpSyncSettingsHandler() {
                     'view': this.config.view,
                     'formulaFilter': this.config.formula_filter,
                 };
-                jQuery.post(window.ajaxurl, data, function(response) {
+                jQuery.post(window.ajaxurl, data, function (response) {
                     if (response.success) {
                         // Mark formula filter as invalid
                         self.serverValidation.formulaFilter = {
@@ -282,7 +284,7 @@ function airWpSyncSettingsHandler() {
             window.airWPSyncRenderMetaboxMapping({
                 id: 'airwpsync-metabox-mapping',
                 i18n: wp.i18n,
-                mappingInit: [ ...self.config.mapping ],
+                mappingInit: [...self.config.mapping],
                 defaultMappingOptions: window.airWpSync[self.config.module].mappingOptions,
                 isOptionAvailable(value) {
                     return wp.hooks.applyFilters('airwpsync.isOptionAvailable', true, value, self);
@@ -327,7 +329,7 @@ function airWpSyncGetConfig() {
         };
     }
 
-    for (let i=0;i<config.mapping.length;i++) {
+    for (let i = 0; i < config.mapping.length; i++) {
         if (!config.mapping[i].hasOwnProperty('options')) {
             config.mapping[i].options = {};
         }
@@ -348,7 +350,7 @@ function airWpSyncGetConfig() {
     return config;
 }
 
-(function($) {
+(function ($) {
     var $nonceField;
     var $importButton;
     var $cancelButton;
@@ -366,12 +368,12 @@ function airWpSyncGetConfig() {
 
         originalConfigJson = JSON.stringify(airWpSyncGetConfig());
 
-        $importButton.on('click', function() {
+        $importButton.on('click', function () {
             var importerId = $(this).data('importer');
             triggerUpdate(importerId);
         });
 
-        $cancelButton.on('click', function() {
+        $cancelButton.on('click', function () {
             var importerId = $importButton.data('importer');
             cancelImport(importerId);
         });
@@ -384,12 +386,12 @@ function airWpSyncGetConfig() {
 
         $(window).on('beforeunload', beforeUnload);
 
-        $('#delete-action').on('click', function() {
+        $('#delete-action').on('click', function () {
             $(window).off('beforeunload', beforeUnload);
             return wp.hooks.applyFilters('airwpsync.deleteConnection', true, this);
         });
 
-        $('#post').on('submit', function() {
+        $('#post').on('submit', function () {
             $(window).off('beforeunload', beforeUnload);
         });
     }
@@ -403,7 +405,7 @@ function airWpSyncGetConfig() {
             'nonce': $nonceField.val(),
             'importer': importerId,
         };
-        $.post(window.ajaxurl, data, function(response) {
+        $.post(window.ajaxurl, data, function (response) {
             $feedback.html(response.data.feedback);
             if (response.success) {
                 getProgress(importerId);
@@ -411,11 +413,11 @@ function airWpSyncGetConfig() {
             else {
                 $importButton.removeClass('loading').removeAttr('disabled');
                 $infos.html(response.data.infosHtml);
-                timeout = setTimeout(function() {
+                timeout = setTimeout(function () {
                     $feedback.fadeOut();
                 }, 6000);
             }
-        }).fail(function() {
+        }).fail(function () {
             $importButton.removeClass('loading').removeAttr('disabled');
         });
     }
@@ -430,14 +432,14 @@ function airWpSyncGetConfig() {
             'nonce': $nonceField.val(),
             'importer': importerId,
         };
-        $.post(window.ajaxurl, data, function(response) {
+        $.post(window.ajaxurl, data, function (response) {
             $feedback.html(response.data.feedback);
             $cancelButton.removeClass('loading').removeAttr('disabled').hide();
             $infos.html(response.data.infosHtml);
-            timeout = setTimeout(function() {
+            timeout = setTimeout(function () {
                 $feedback.fadeOut();
             }, 6000);
-        }).fail(function() {
+        }).fail(function () {
             $cancelButton.removeClass('loading').removeAttr('disabled');
         });
     }
@@ -452,42 +454,42 @@ function airWpSyncGetConfig() {
             'nonce': $nonceField.val(),
             'importer': importerId,
         };
-        $.post(window.ajaxurl, data, function(response) {
+        $.post(window.ajaxurl, data, function (response) {
             $feedback.html(response.data.feedback);
             if (response.data.infosHtml || !response.success) {
                 $importButton.removeClass('loading').removeAttr('disabled');
                 $cancelButton.removeClass('loading').removeAttr('disabled').hide();
                 $infos.html(response.data.infosHtml);
-                timeout = setTimeout(function() {
+                timeout = setTimeout(function () {
                     $feedback.fadeOut();
                 }, 6000);
             }
             else {
-                setTimeout(function() {
+                setTimeout(function () {
                     getProgress(importerId);
                 }, 3000);
             }
 
-        }).fail(function() {
+        }).fail(function () {
             $importButton.removeClass('loading').removeAttr('disabled');
         });
     }
 
     function beforeUnload() {
-        if ( originalConfigJson !== $('[name="content"]').val() ) {
+        if (originalConfigJson !== $('[name="content"]').val()) {
             return "You have unsaved changes.";
         }
     }
-  
+
     $(init);
 })(jQuery);
 
-(function($) {
+(function ($) {
     function init() {
         $(document).tooltip({
             items: '.airwpsync-tooltip',
             tooltipClass: 'arrow-bottom',
-            content: function() {
+            content: function () {
                 return $(this).attr('aria-label');
             },
             position: {
@@ -499,7 +501,7 @@ function airWpSyncGetConfig() {
                 if (typeof (event.originalEvent) === 'undefined') {
                     return false;
                 }
-    
+
                 var $id = ui.tooltip.attr('id');
                 $('div.ui-tooltip').not('#' + $id).remove();
             },
@@ -507,15 +509,15 @@ function airWpSyncGetConfig() {
                 ui.tooltip.hover(function () {
                     $(this).stop(true).fadeTo(400, 1);
                 },
-                function () {
-                    $(this).fadeOut('500', function() {
-                        $(this).remove();
+                    function () {
+                        $(this).fadeOut('500', function () {
+                            $(this).remove();
+                        });
                     });
-                });
             }
         });
     }
-  
+
     $(init);
 })(jQuery);
 
@@ -523,7 +525,7 @@ function airWpSyncGetConfig() {
 /**
  * Validation: required field rule
  */
-wp.hooks.addFilter('airwpsync.getErrorMessages', 'wpconnect/airwpsync/errors/required', function(messages, value, rules) {
+wp.hooks.addFilter('airwpsync.getErrorMessages', 'wpconnect/airwpsync/errors/required', function (messages, value, rules) {
     if (rules.indexOf('required') > -1 && value.length === 0) {
         messages.push('This fields is required');
     }
@@ -533,7 +535,7 @@ wp.hooks.addFilter('airwpsync.getErrorMessages', 'wpconnect/airwpsync/errors/req
 /**
  * Validation: mappingRequired field rule
  */
-wp.hooks.addFilter('airwpsync.getErrorMessages', 'wpconnect/airwpsync/errors/mappingRequired', function(messages, value, rules) {
+wp.hooks.addFilter('airwpsync.getErrorMessages', 'wpconnect/airwpsync/errors/mappingRequired', function (messages, value, rules) {
     if (rules.indexOf('mappingRequired') > -1 && value.length > 0) {
         const oneFieldIsEmpty = value.reduce(function (result, mapping) {
             if ('' === mapping.wordpress) {
