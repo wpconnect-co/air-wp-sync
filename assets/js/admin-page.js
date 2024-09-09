@@ -31,6 +31,19 @@ function airWpSyncSettingsHandler() {
             }
             return fields;
         },
+        filters: function () {
+            let filters = [];
+            const tableId = this.config.table;
+            if (tableId) {
+                const table = this.tables.find(function (table) {
+                    return table.id == tableId;
+                });
+                if (table) {
+                    filters = table.filters;
+                }
+            }
+            return filters;
+        },
         originalConfigJson: JSON.stringify(airWpSyncGetConfig()),
         loadingBases: false,
         loadingTables: false,
@@ -65,6 +78,13 @@ function airWpSyncSettingsHandler() {
                 settingsHandler.config = {
                     ...settingsHandler.config,
                     mapping: e.detail
+                };
+            });
+            // Update filters from React
+            $(document).on('airwpsync/filters-updated', function (e) {
+                settingsHandler.config = {
+                    ...settingsHandler.config,
+                    filters: e.detail
                 };
             });
         },
@@ -274,7 +294,59 @@ function airWpSyncSettingsHandler() {
         },
         updateWordPressOptions() {
             this.updateErrorMessages();
+            this.refreshFilterUI();
             this.refreshMetaboxMapping();
+        },
+        refreshFilterUI() {
+            const self = this;
+            if (!self.config.table) {
+                $('#airwpsync-filters').empty();
+                return;
+            }
+            window.airWPSyncRenderFilters({
+                id: 'airwpsync-filters',
+                i18n: wp.i18n,
+                airtableFilterOptions: [...this.filters()],
+                fetchFn: (key, formData) => {
+                    return new Promise((resolve) => {
+                        if ('airtable-search-users' === key) {
+                            const data = {
+                                'action': 'air_wp_sync_get_airtable_table_users',
+                                'nonce': this.nonce,
+                                'apiKey': this.config.api_key,
+                                'appId': this.config.app_id,
+                                'table': this.config.table,
+                                'userFieldName': formData.get('field_name'),
+                            };
+                            if (formData.get('search[]')) {
+                                data['search[]'] = formData.get('search[]');
+                            } else {
+                                data['search'] = formData.get('search');
+                            }
+                            $.post(window.ajaxurl, data, resolve);
+                        } else if ('airtable-search-records' === key) {
+                            const data = {
+                                'action': 'air_wp_sync_get_airtable_table_records',
+                                'nonce': this.nonce,
+                                'apiKey': this.config.api_key,
+                                'appId': this.config.app_id,
+                                'table': this.config.table,
+                                'recordFieldName': formData.get('field_name'),
+                            };
+                            if (formData.get('search[]')) {
+                                data['search[]'] = formData.get('search[]');
+                            } else {
+                                data['search'] = formData.get('search');
+                            }
+                            $.post(window.ajaxurl, data, resolve);
+                        } else {
+                            resolve({ success: false, error: 'unmanaged key ' + key });
+                        }
+                    });
+
+                },
+                initFiltersValue: { ...this.config.filters }
+            })
         },
         refreshMetaboxMapping() {
             const settingsHandler = this;
@@ -347,6 +419,22 @@ function airWpSyncGetConfig() {
     } else if ('yes' === config.enable_link_to_another_record && !config.notices.hasOwnProperty('link-to-another-record-warning')) {
         // Show warning if it has not been shown yet.
         config.notices['link-to-another-record-warning'] = true;
+    }
+
+    // Filters
+    if (!config.filters) {
+        config.filters = {
+            conjunction: 'and',
+            filters: []
+        };
+    }
+    if (!config.hasOwnProperty('use_filter_ui')) {
+        // If there is a formula set, make this option default value to false.
+        if (config.formula_filter) {
+            config.use_filter_ui = false;
+        } else {
+            config.use_filter_ui = true;
+        }
     }
 
     return config;

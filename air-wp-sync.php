@@ -42,6 +42,7 @@ require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-parsedown.php'
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-action-consumer.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-importer-settings.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-helper.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-filters.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/class-air-wp-sync-admin.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-airtable-api-client.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-cli.php';

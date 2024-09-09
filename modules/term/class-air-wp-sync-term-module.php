@@ -87,7 +87,7 @@ class Air_WP_Sync_Term_Module extends Air_WP_Sync_Abstract_Module {
 	 * @param \WP_Post $post Post object holding the importer config.
 	 */
 	public function get_importer_instance( $post ) {
-		return new Air_WP_Sync_Term_Importer( $post, $this );
+		return new Air_WP_Sync_Term_Importer( $post, $this, new Air_WP_Sync_Filters() );
 	}
 
 	/**
