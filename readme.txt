@@ -101,6 +101,12 @@ If you need some assistance, open a ticket on the [Support](https://wordpress.or
 
 == Changelog ==
 
+= 2.5.0 =
+Feature: Added new UI for Airtable views filters
+Improvement: Support for comma-seperated list of terms for taxonomy fields
+Improvement: Fixed admin page javascript
+Improvement: Minor code comments fixing
+
 = 2.4.0 =
 Feature: Added ability to import taxonomy terms
 Improvement: Author mapping support both email and username
