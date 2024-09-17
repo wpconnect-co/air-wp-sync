@@ -102,6 +102,7 @@ If you need some assistance, open a ticket on the [Support](https://wordpress.or
 == Changelog ==
 
 = 2.5.0 =
+Fix: Added support for singleSelect and multipleSelect fields returned by formula fields. 
 Feature: Added new UI for Airtable views filters
 Improvement: Support for comma-seperated list of terms for taxonomy fields
 Improvement: Fixed admin page javascript
