@@ -1,0 +1,32 @@
+
+/* components/layout/pop-up */
+.airwpsync-c-pop-up {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+
+	background-color: rgba(231, 234, 237, 0.3);
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	padding: 32px;
+
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.3s ease-in-out;
+}
+.airwpsync-c-pop-up--is-open {
+	pointer-events: inherit;
+	opacity: 1;
+}
+.airwpsync-c-pop-up__inner {
+	background-color: #FFF;
+	border-radius: 8px;
+	width: 1180px;
+	max-width: 100%;
+	padding: 32px 24px;
+}

@@ -1,0 +1,15 @@
+.airwpsync-c-select__option-description {
+	font-size: 0.625rem;
+	color: var(--airwpsync--color--primary-300);
+	line-height: 1.2;
+	margin-top: 8px;
+	margin-bottom: 8px;
+	font-style: italic;
+}
+.airwpsync-c-select__option--is-selected .airwpsync-c-select__option-description {
+	color: inherit;
+}
+.airwpsync-c-select__input {
+	min-height: 0!important;
+	box-shadow: none!important;
+}
