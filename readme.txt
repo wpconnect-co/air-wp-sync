@@ -2,7 +2,7 @@
 Author: WP connect
 Author URI: https://wpconnect.co/
 Contributors: wpconnectco, thomascharbit, vincentdubroeucq
-Tags: wpconnect, airtable, integration, api
+Tags: airtable, integration, api, automation, synchronization
 Requires at least: 5.7
 Tested up to: 6.6
 Requires PHP: 7.0
