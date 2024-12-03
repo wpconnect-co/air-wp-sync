@@ -1,4 +1,4 @@
-export default function demo (renderMetaboxMapping) {
+export default function demo(renderMetaboxMapping) {
 	const i18n = { __: string => string };
 	const config = {
 		post_type: 'post',
@@ -1381,6 +1381,13 @@ export default function demo (renderMetaboxMapping) {
 					"allow_multiple": false,
 					"value": "taxonomy::category",
 					"label": "Category (category)",
+					"form_options": [
+						{
+							"name": "split_comma_separated_string_into_terms",
+							"type": "checkbox",
+							"label": "Split comma-separated string into terms"
+						}
+					],
 					"supported_sources": [
 						"autoNumber",
 						"barcode.type",
@@ -2206,7 +2213,7 @@ export default function demo (renderMetaboxMapping) {
 					]
 				}
 			],
-				"label": "User"
+			"label": "User"
 		}
 	};
 

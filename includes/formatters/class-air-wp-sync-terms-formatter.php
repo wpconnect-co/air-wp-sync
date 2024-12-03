@@ -12,15 +12,17 @@ class Air_WP_Sync_Terms_Formatter {
 	/**
 	 * Format source value
 	 */
-	public function format( $value, $importer, $taxonomy ) {
+	public function format( $value, $importer, $taxonomy, $split_comma_separated_string_into_terms ) {
 		$this->importer = $importer;
 
 		if ( is_null( $value ) ) {
 			return array();
 		}
 
-		// If the incoming value is a comma-seperated list of values, split the string.
-		$value = is_string( $value ) ? array_map( 'trim', explode( ',', $value ) ) : $value;
+		if ( $split_comma_separated_string_into_terms ) {
+			// If the incoming value is a comma-seperated list of values, split the string.
+			$value = is_string( $value ) ? array_map( 'trim', explode( ',', $value ) ) : $value;
+		}
 
 		// Make sure we have an array of terms
 		$values = ! is_array( $value ) ? array( $value ) : $value;

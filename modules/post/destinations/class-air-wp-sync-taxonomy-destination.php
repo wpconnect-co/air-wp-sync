@@ -87,6 +87,13 @@ class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination 
 					'value'             => $taxonomy->name,
 					'label'             => sprintf( '%s (%s)', $taxonomy->labels->singular_name, $taxonomy->name ) . ( ! $enabled ? ' ' . __( '(Pro version)', 'airwpsync' ) : '' ),
 					'enabled'           => $enabled,
+					'form_options'      => array(
+						array(
+							'name'  => 'split_comma_separated_string_into_terms',
+							'type'  => 'checkbox',
+							'label' => __( 'Split comma-separated string into terms', 'air-wp-sync' ),
+						),
+					),
 					'supported_sources' => array(
 						'autoNumber',
 						'barcode.type',
@@ -153,7 +160,7 @@ class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination 
 		elseif ( ! is_array( $value ) ) {
 				$value = strval( $value );
 		}
-
-		return $this->term_formatter->format( $value, $importer, $taxonomy );
+		$split_comma_separated_string_into_terms = ! empty( $mapped_field['options']['form_options_values']['split_comma_separated_string_into_terms'] );
+		return $this->term_formatter->format( $value, $importer, $taxonomy, $split_comma_separated_string_into_terms );
 	}
 }
