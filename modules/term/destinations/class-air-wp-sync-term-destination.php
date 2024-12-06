@@ -91,7 +91,6 @@ class Air_WP_Sync_Term_Destination extends Air_WP_Sync_Abstract_Destination {
 		'number',
 		'singleLineText',
 		'singleSelect',
-		'multipleSelect',
 	);
 
 	/**
