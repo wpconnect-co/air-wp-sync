@@ -295,8 +295,6 @@ class Air_WP_Sync_Term_Destination extends Air_WP_Sync_Abstract_Destination {
 			$value = $term ? $term->term_id : 0;
 		} elseif ( 'taxonomy' === $destination ) {
 			$value = sanitize_title( $value );
-		} elseif ( 'alias_of' === $destination ) {
-			$value = sanitize_title( $value );
 		} elseif ( 'richText' === $source_type ) {
 			// Markdown.
 			$value = $this->markdown_formatter->format( $value );
