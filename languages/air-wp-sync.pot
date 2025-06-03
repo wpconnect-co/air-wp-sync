@@ -1,17 +1,17 @@
-# Copyright (C) 2024 WP connect
+# Copyright (C) 2025 WP connect
 # This file is distributed under the GPLv2 or later License.
 msgid ""
 msgstr ""
-"Project-Id-Version: Air WP Sync - Airtable to WordPress 2.6.0\n"
+"Project-Id-Version: Air WP Sync - Airtable to WordPress 2.7.0\n"
 "Report-Msgid-Bugs-To: https://wpconnect.freshdesk.com/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-12-09T09:16:50+00:00\n"
+"POT-Creation-Date: 2025-06-03T08:49:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.10.0\n"
+"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: air-wp-sync\n"
 
 #. Plugin Name of the plugin
@@ -47,76 +47,96 @@ msgstr ""
 msgid "One or more fields have an error. Please check and try again."
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:153
+#: includes/admin/class-air-wp-sync-admin-connection.php:159
 msgid "Back to list"
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:160
-#: includes/admin/class-air-wp-sync-admin-connection.php:161
+#: includes/admin/class-air-wp-sync-admin-connection.php:166
+#: includes/admin/class-air-wp-sync-admin-connection.php:167
 msgid "Connection updated."
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:162
+#: includes/admin/class-air-wp-sync-admin-connection.php:168
 msgid "Connection published."
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:163
+#: includes/admin/class-air-wp-sync-admin-connection.php:169
 msgid "Connection saved."
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:164
+#: includes/admin/class-air-wp-sync-admin-connection.php:170
 msgid "Connection draft updated."
 msgstr ""
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:179
+#: includes/admin/class-air-wp-sync-admin-connection.php:185
 msgid "%s connection updated."
 msgid_plural "%s connections updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:180
+#: includes/admin/class-air-wp-sync-admin-connection.php:186
 msgid "1 connection not updated, somebody is editing it."
 msgstr ""
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:182
+#: includes/admin/class-air-wp-sync-admin-connection.php:188
 msgid "%s connection not updated, somebody is editing it."
 msgid_plural "%s connections not updated, somebody is editing them."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:184
+#: includes/admin/class-air-wp-sync-admin-connection.php:190
 msgid "%s connection permanently deleted."
 msgid_plural "%s connections permanently deleted."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:186
+#: includes/admin/class-air-wp-sync-admin-connection.php:192
 msgid "%s connection moved to the Trash."
 msgid_plural "%s connections moved to the Trash."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:188
+#: includes/admin/class-air-wp-sync-admin-connection.php:194
 msgid "%s connection restored from the Trash."
 msgid_plural "%s connections restored from the Trash."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:225
+#: includes/admin/class-air-wp-sync-admin-connection.php:231
 #: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:70
 msgid "In progress..."
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:226
+#: includes/admin/class-air-wp-sync-admin-connection.php:232
 msgid "Canceling..."
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:253
+#: includes/admin/class-air-wp-sync-admin-connection.php:233
+msgid "You have unsaved changes."
+msgstr ""
+
+#: includes/admin/class-air-wp-sync-admin-connection.php:234
+msgid "This fields is required"
+msgstr ""
+
+#: includes/admin/class-air-wp-sync-admin-connection.php:235
+msgid "Please select an option in the \"Import As\" column for all mappings"
+msgstr ""
+
+#: includes/admin/class-air-wp-sync-admin-connection.php:236
+msgid "\"Custom Field\" fields can't be empty."
+msgstr ""
+
+#: includes/admin/class-air-wp-sync-admin-connection.php:237
+msgid "The base you have previously selected is not available anymore, please check your Airtable token access"
+msgstr ""
+
+#: includes/admin/class-air-wp-sync-admin-connection.php:264
 msgid "Thank you for using the Free Version of our plugin! You already have an active connection. To be able to create as many active connections as you want, <a href=\"https://wpconnect.co/air-wp-sync-plugin/#pricing-plan\" target=\"_blank\">Upgrade to Pro Version</a>."
 msgstr ""
 
@@ -174,7 +194,7 @@ msgstr ""
 
 #: includes/admin/class-air-wp-sync-admin.php:54
 #: includes/admin/class-air-wp-sync-admin.php:55
-#: includes/class-air-wp-sync.php:169
+#: includes/class-air-wp-sync.php:171
 msgid "Add New"
 msgstr ""
 
@@ -285,39 +305,39 @@ msgstr ""
 msgid "Every 30 minutes"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:167
+#: includes/class-air-wp-sync.php:169
 msgid "Connections"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:168
+#: includes/class-air-wp-sync.php:170
 msgid "Connection"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:170
+#: includes/class-air-wp-sync.php:172
 msgid "Add New Connection"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:171
+#: includes/class-air-wp-sync.php:173
 msgid "Edit Connection"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:172
+#: includes/class-air-wp-sync.php:174
 msgid "New Connection"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:173
+#: includes/class-air-wp-sync.php:175
 msgid "View Connection"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:174
+#: includes/class-air-wp-sync.php:176
 msgid "Search Connections"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:175
+#: includes/class-air-wp-sync.php:177
 msgid "No Connections found"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:176
+#: includes/class-air-wp-sync.php:178
 msgid "No Connections found in Trash"
 msgstr ""
 
@@ -527,6 +547,11 @@ msgstr ""
 #: views/metabox-airtable-settings.php:16
 #: views/metabox-airtable-settings.php:44
 #: views/metabox-airtable-settings.php:63
+#: assets/src/metabox-mapping/src/App.js:40
+#: assets/src/metabox-mapping/src/App.js:45
+#: assets/src/metabox-mapping/src/MappingRow.js:43
+#: assets/src/metabox-mapping/src/MappingRow.js:107
+#: assets/src/metabox-mapping/src/MappingRow.js:135
 msgid " (required)"
 msgstr ""
 
@@ -909,14 +934,6 @@ msgstr ""
 #: assets/src/metabox-mapping/src/App.js:38
 #: assets/src/metabox-mapping/src/MappingRow.js:105
 msgid "Airtable Field"
-msgstr ""
-
-#: assets/src/metabox-mapping/src/App.js:40
-#: assets/src/metabox-mapping/src/App.js:45
-#: assets/src/metabox-mapping/src/MappingRow.js:43
-#: assets/src/metabox-mapping/src/MappingRow.js:107
-#: assets/src/metabox-mapping/src/MappingRow.js:135
-msgid " (required)"
 msgstr ""
 
 #: assets/src/metabox-mapping/src/App.js:43
