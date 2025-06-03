@@ -32,7 +32,7 @@ if ( ! defined( 'WPINC' ) ) {
                 <template x-for="message in getErrorMessages('api_key')">
                     <p class="airwpsync-validation-message" x-text="message"></p>
                 </template>
-                <p class="description"><?php echo wp_kses_post( __( 'Make sure your token has the <code>data.records:read</code> and <code>schema.bases:read</code> scopes.', 'air-wp-sync' ) ); ?></p>
+                <p class="description"><?php echo wp_kses_post( __( 'Make sure your token has the <code>data.records:read</code> and <code>schema.bases:read</code> scopes and has access to the base you want to import.', 'air-wp-sync' ) ); ?></p>
             </div>
         </td>
     </tr>
