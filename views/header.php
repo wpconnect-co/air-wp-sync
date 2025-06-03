@@ -9,7 +9,7 @@ if ( ! defined( 'WPINC' ) ) {
 <div class="airwpsync-admin-header">
   <h2>
     <a class="airwpsync-admin-header-link" href="<?php echo esc_url( admin_url( 'edit.php?post_type=airwpsync-connection' ) ); ?>">
-      <img class="airwpsync-admin-header-logo" width="20" src="<?php echo esc_url( plugins_url( 'assets/images/logo-wpconnect-icon-white.svg', __DIR__ ) ); ?>"/>
+      <img class="airwpsync-admin-header-logo" width="20" src="<?php echo esc_url( plugins_url( 'assets/images/logo-wpconnect-icon.svg', __DIR__ ) ); ?>"/>
       <span><?php esc_html_e( 'Air WP Sync', 'air-wp-sync' ); ?></span>
     </a>
   </h2>
