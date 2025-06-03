@@ -224,6 +224,11 @@ class Air_WP_Sync_Admin_Connection {
 		$l10n_strings = array(
 			'startingUpdate' => __( 'In progress...', 'air-wp-sync' ),
 			'canceling'      => __( 'Canceling...', 'air-wp-sync' ),
+			'unsavedChanges' => __( 'You have unsaved changes.', 'air-wp-sync' ),
+			'requiredField'  => __( 'This fields is required', 'air-wp-sync' ),
+			'emptyField'     => __( 'Please select an option in the "Import As" column for all mappings', 'air-wp-sync' ),
+			'emptyCustomField' => __( '"Custom Field" fields can\'t be empty.', 'air-wp-sync' ),
+			'baseNotAvailable' => __( 'The base you have previously selected is not available anymore, please check your Airtable token access', 'air-wp-sync' ),
 		);
 		return apply_filters( 'airwpsync/get_l10n_strings', $l10n_strings );
 	}
