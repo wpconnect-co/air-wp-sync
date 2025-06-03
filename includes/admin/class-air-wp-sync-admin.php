@@ -19,7 +19,7 @@ class Air_WP_Sync_Admin {
 	 */
 	public function __construct( ) {
 
-		add_action( 'admin_menu', array( $this, 'add_menu' ), 100 );
+		add_action( 'admin_menu', array( $this, 'add_menu' ) );
 		add_action( 'in_admin_header', array( $this, 'in_admin_header' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'register_styles_scripts' ) );
 		add_action( 'admin_notices', array( $this, 'add_notices' ) );
