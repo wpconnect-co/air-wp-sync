@@ -160,6 +160,8 @@ class Air_WP_Sync {
 	 * Plugin Setup
 	 */
 	protected function setup() {
+		$capability = apply_filters( 'airwpsync/manage_options_capability', 'manage_options' );
+
 		register_post_type(
 			'airwpsync-connection',
 			array(
@@ -179,7 +181,17 @@ class Air_WP_Sync {
 				'show_ui'         => true,
 				'show_in_menu'    => false,
 				'_builtin'        => false,
-				'capability_type' => 'post',
+				'capabilities'    => array(
+					'edit_post'          => $capability,
+					'read_post'          => $capability, 
+					'delete_post'        => $capability,
+					'delete_posts'       => $capability, 
+					'edit_posts'         => $capability, 
+					'edit_others_posts'  => $capability, 
+					'publish_posts'      => $capability,       
+					'read_private_posts' => $capability, 
+					'create_posts'       => $capability, 
+				),
 				'supports'        => array( 'title' ),
 				'rewrite'         => false,
 				'query_var'       => false,
