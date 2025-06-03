@@ -584,8 +584,8 @@ msgstr "Jeton d’accès"
 #: views/metabox-airtable-settings.php:16
 #: views/metabox-airtable-settings.php:44
 #: views/metabox-airtable-settings.php:63
-msgid "(required)"
-msgstr "(requis)"
+msgid " (required)"
+msgstr " (requis)"
 
 #: views/metabox-airtable-settings.php:17
 msgid ""
@@ -871,7 +871,7 @@ msgid "is..."
 msgstr ""
 
 #: assets/src/filters/src/resources/texts.js:15
-msgid "is not... "
+msgid "is not..."
 msgstr ""
 
 #: assets/src/filters/src/resources/texts.js:16
@@ -927,7 +927,7 @@ msgid "has none of..."
 msgstr ""
 
 #: assets/src/filters/src/resources/texts.js:29
-msgid "filenames contains..."
+msgid "filenames contain..."
 msgstr ""
 
 #: assets/src/filters/src/resources/texts.js:30
@@ -1184,17 +1184,17 @@ msgstr "Retirer"
 #~ msgid "Facebook Description"
 #~ msgstr "Description Facebook"
 
-#~ msgid "Twitter Title"
-#~ msgstr "Titre Twitter"
+#~ msgid "X(Twitter) Title"
+#~ msgstr "Titre X(Twitter)"
 
-#~ msgid "Twitter Description"
-#~ msgstr "Description Twitter"
+#~ msgid "X(Twitter) Description"
+#~ msgstr "Description X(Twitter)"
 
 #~ msgid "Facebook Image"
 #~ msgstr "Image Facebook"
 
-#~ msgid "Twitter Image"
-#~ msgstr "Image Twitter"
+#~ msgid "X(Twitter) Image"
+#~ msgstr "Image X(Twitter)"
 
 #~ msgid "The name of your Custom Post Type."
 #~ msgstr "Le nom de votre type de publication personnalisé."

@@ -13,7 +13,7 @@ if ( ! defined( 'WPINC' ) ) {
             <label for="api_key">
                 <span><?php esc_html_e( 'Access Token', 'air-wp-sync' ); ?></span>
                 <span class="airwpsync-required" aria-hidden="true">*</span>
-                <span class="screen-reader-text"><?php esc_html_e( '(required)', 'air-wp-sync' ); ?></span>
+                <span class="screen-reader-text"><?php esc_html_e( ' (required)', 'air-wp-sync' ); ?></span>
                 <span class="airwpsync-tooltip" aria-label="<?php echo esc_attr__('Create your access token from <a href="https://airtable.com/create/tokens" target="_blank">https://airtable.com/create/tokens</a>', 'air-wp-sync') ?>">?</span>
             </label>
         </th>
@@ -41,7 +41,7 @@ if ( ! defined( 'WPINC' ) ) {
             <label for="app_id">
                 <span><?php esc_html_e( 'Base', 'air-wp-sync' ); ?></span>
                 <span class="airwpsync-required" aria-hidden="true">*</span>
-                <span class="screen-reader-text"><?php esc_html_e( '(required)', 'air-wp-sync' ); ?></span>
+                <span class="screen-reader-text"><?php esc_html_e( ' (required)', 'air-wp-sync' ); ?></span>
             </label>
         </th>
         <td>
@@ -60,7 +60,7 @@ if ( ! defined( 'WPINC' ) ) {
             <label for="table">
                 <span><?php esc_html_e( 'Table', 'air-wp-sync' ); ?></span>
                 <span class="airwpsync-required" aria-hidden="true">*</span>
-                <span class="screen-reader-text"><?php esc_html_e( '(required)', 'air-wp-sync' ); ?></span>
+                <span class="screen-reader-text"><?php esc_html_e( ' (required)', 'air-wp-sync' ); ?></span>
             </label>
         </th>
         <td>

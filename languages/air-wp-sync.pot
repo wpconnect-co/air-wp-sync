@@ -527,7 +527,7 @@ msgstr ""
 #: views/metabox-airtable-settings.php:16
 #: views/metabox-airtable-settings.php:44
 #: views/metabox-airtable-settings.php:63
-msgid "(required)"
+msgid " (required)"
 msgstr ""
 
 #: views/metabox-airtable-settings.php:17
@@ -739,7 +739,7 @@ msgid "is..."
 msgstr ""
 
 #: assets/src/filters/src/resources/texts.js:15
-msgid "is not... "
+msgid "is not..."
 msgstr ""
 
 #: assets/src/filters/src/resources/texts.js:16
@@ -795,7 +795,7 @@ msgid "has none of..."
 msgstr ""
 
 #: assets/src/filters/src/resources/texts.js:29
-msgid "filenames contains..."
+msgid "filenames contain..."
 msgstr ""
 
 #: assets/src/filters/src/resources/texts.js:30
