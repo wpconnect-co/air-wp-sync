@@ -97,7 +97,7 @@ class Air_WP_Sync {
 	}
 
 	/**
-	 * Displays a notice when either ACF or ACF PRO is automatically deactivated.
+	 * Displays a notice when either AirWPSync plugin is automatically deactivated.
 	 */
 	public function plugin_deactivated_notice() {
 		$deactivated_notice_id = (int) get_transient( 'airwpsync_deactivated_notice_id' );
@@ -105,9 +105,9 @@ class Air_WP_Sync {
 			return;
 		}
 
-		$message = __( "Air WP Sync, Air WP Sync Pro and Air WP Sync for WooCommerce should not be active at the same time. We've automatically deactivated Air WP Sync.", 'air-wp-sync' );
+		$message = __( "Multiple Air WP Sync plugins should not be active at the same time. We've automatically deactivated Air WP Sync.", 'air-wp-sync' );
 		if ( 2 === $deactivated_notice_id ) {
-			$message = __( "Air WP Sync, Air WP Sync Pro and Air WP Sync for WooCommerce should not be active at the same time. We've automatically deactivated other Air WP Sync plugins.", 'air-wp-sync' );
+			$message = __( "Multiple Air WP Sync plugins should not be active at the same time. We've automatically deactivated all other Air WP Sync plugins.", 'air-wp-sync' );
 		}
 
 		?>
