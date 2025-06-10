@@ -26,7 +26,6 @@ class Air_WP_Sync_Admin_Connection {
 		add_filter( 'bulk_post_updated_messages', array( $this, 'bulk_post_updated_messages' ), 10, 2 );
 		add_filter( 'redirect_post_location', array( $this, 'redirect_post_location' ), 10, 2 );
 		add_action( 'admin_notices', array( $this, 'admin_notices' ), 10 );
-
 	}
 
 	/**
@@ -56,13 +55,13 @@ class Air_WP_Sync_Admin_Connection {
 		if ( is_object( $screen ) && 'airwpsync-connection' === $screen->id ) {
 			wp_enqueue_script( 'air-wp-sync-alpine', plugins_url( 'assets/js/alpinejs@3.10.2.min.js', AIR_WP_SYNC_PLUGIN_FILE ), false, AIR_WP_SYNC_VERSION, false );
 			wp_enqueue_script( 'air-wp-sync-admin-filters', plugins_url( 'assets/js/filters/main.js', AIR_WP_SYNC_PLUGIN_FILE ), array( 'wp-i18n' ), AIR_WP_SYNC_VERSION, false );
-			wp_set_script_translations( 'air-wp-sync-admin-filters', 'air-wp-sync', AIR_WP_SYNC_PLUGIN_DIR. 'languages/' );
-			wp_enqueue_script( 'air-wp-sync-admin', plugins_url( 'assets/js/admin-page.js', AIR_WP_SYNC_PLUGIN_FILE ), array( 'air-wp-sync-alpine', 'jquery-ui-tooltip', 'wp-hooks', 'air-wp-sync-admin-filters', 'wp-i18n' ), AIR_WP_SYNC_VERSION, false );	
+			wp_set_script_translations( 'air-wp-sync-admin-filters', 'air-wp-sync', AIR_WP_SYNC_PLUGIN_DIR . 'languages/' );
+			wp_enqueue_script( 'air-wp-sync-admin', plugins_url( 'assets/js/admin-page.js', AIR_WP_SYNC_PLUGIN_FILE ), array( 'air-wp-sync-alpine', 'jquery-ui-tooltip', 'wp-hooks', 'air-wp-sync-admin-filters', 'wp-i18n' ), AIR_WP_SYNC_VERSION, false );
 			wp_add_inline_script( 'air-wp-sync-admin', 'var airwpsyncImporterData = ' . $this->get_config(), 'before' );
 			wp_add_inline_script( 'air-wp-sync-admin', 'var airWpSync = ' . $this->get_modules_config(), 'before' );
 			wp_localize_script( 'air-wp-sync-admin', 'airWpSyncL10n', $this->get_l10n_strings() );
 			wp_enqueue_script( 'air-wp-sync-admin-metabox-mapping', plugins_url( 'assets/js/metabox-mapping/main.js', AIR_WP_SYNC_PLUGIN_FILE ), array( 'air-wp-sync-admin', 'wp-i18n' ), AIR_WP_SYNC_VERSION, false );
-			wp_set_script_translations( 'air-wp-sync-admin-metabox-mapping', 'air-wp-sync', AIR_WP_SYNC_PLUGIN_DIR. 'languages/' );
+			wp_set_script_translations( 'air-wp-sync-admin-metabox-mapping', 'air-wp-sync', AIR_WP_SYNC_PLUGIN_DIR . 'languages/' );
 			wp_enqueue_style( 'air-wp-sync-ui', plugins_url( 'assets/js/air-wp-sync-ui/library/index.css', AIR_WP_SYNC_PLUGIN_FILE ), false, AIR_WP_SYNC_VERSION );
 			// .airwpsync-ui class is required by 'air-wp-sync-ui' style.
 			add_filter(
@@ -199,7 +198,7 @@ class Air_WP_Sync_Admin_Connection {
 	 */
 	protected function get_config() {
 		global $post;
-		$importer = Air_WP_Sync_Helper::get_importer_by_id($post->ID);
+		$importer = Air_WP_Sync_Helper::get_importer_by_id( $post->ID );
 		return $importer ? wp_json_encode( $importer->config() ) : '{}';
 	}
 
@@ -208,7 +207,7 @@ class Air_WP_Sync_Admin_Connection {
 	 */
 	protected function get_modules_config() {
 		$config = array_map(
-			function( $module ) {
+			function ( $module ) {
 				return array(
 					'mappingOptions' => $module->get_mapping_options(),
 					'extraConfig'    => $module->get_extra_config(),
@@ -224,11 +223,11 @@ class Air_WP_Sync_Admin_Connection {
 	 */
 	protected function get_l10n_strings() {
 		$l10n_strings = array(
-			'startingUpdate' => __( 'In progress...', 'air-wp-sync' ),
-			'canceling'      => __( 'Canceling...', 'air-wp-sync' ),
-			'unsavedChanges' => __( 'You have unsaved changes.', 'air-wp-sync' ),
-			'requiredField'  => __( 'This fields is required', 'air-wp-sync' ),
-			'emptyField'     => __( 'Please select an option in the "Import As" column for all mappings', 'air-wp-sync' ),
+			'startingUpdate'   => __( 'In progress...', 'air-wp-sync' ),
+			'canceling'        => __( 'Canceling...', 'air-wp-sync' ),
+			'unsavedChanges'   => __( 'You have unsaved changes.', 'air-wp-sync' ),
+			'requiredField'    => __( 'This fields is required', 'air-wp-sync' ),
+			'emptyField'       => __( 'Please select an option in the "Import As" column for all mappings', 'air-wp-sync' ),
 			'emptyCustomField' => __( '"Custom Field" fields can\'t be empty.', 'air-wp-sync' ),
 			'baseNotAvailable' => __( 'The base you have previously selected is not available anymore, please check your Airtable token access', 'air-wp-sync' ),
 		);
@@ -268,5 +267,4 @@ class Air_WP_Sync_Admin_Connection {
 			);
 		}
 	}
-
 }

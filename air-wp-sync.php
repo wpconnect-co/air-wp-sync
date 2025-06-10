@@ -64,7 +64,7 @@ require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/sources/class-air-wp-sync-unsupp
 register_deactivation_hook( __FILE__, __NAMESPACE__ . '\air_wp_sync_deactivate' );
 
 
-if (!function_exists(__NAMESPACE__ . '\air_wp_sync_deactivate')) {
+if ( ! function_exists( __NAMESPACE__ . '\air_wp_sync_deactivate' ) ) {
 	/**
 	 * The code that runs during plugin deactivation.
 	 */

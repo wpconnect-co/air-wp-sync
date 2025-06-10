@@ -17,7 +17,7 @@ class Air_WP_Sync_Admin {
 	/**
 	 * Constructor
 	 */
-	public function __construct( ) {
+	public function __construct() {
 
 		add_action( 'admin_menu', array( $this, 'add_menu' ) );
 		add_action( 'in_admin_header', array( $this, 'in_admin_header' ) );
@@ -26,8 +26,8 @@ class Air_WP_Sync_Admin {
 
 		add_filter( 'plugin_action_links_' . AIR_WP_SYNC_BASENAME, array( $this, 'plugin_action_links' ) );
 
-		new Air_WP_Sync_Admin_Connections_List( );
-		new Air_WP_Sync_Admin_Connection( );
+		new Air_WP_Sync_Admin_Connections_List();
+		new Air_WP_Sync_Admin_Connection();
 	}
 
 	/**
@@ -82,7 +82,7 @@ class Air_WP_Sync_Admin {
 		return array_merge(
 			$links,
 			array(
-				'upgrade'  => '<a href="https://wpconnect.co/air-wp-sync-plugin/" target="_blank"><b>' . esc_html__( 'Upgrade to pro version', 'air-wp-sync' ) . '</b></a>',
+				'upgrade' => '<a href="https://wpconnect.co/air-wp-sync-plugin/" target="_blank"><b>' . esc_html__( 'Upgrade to pro version', 'air-wp-sync' ) . '</b></a>',
 			)
 		);
 	}
@@ -94,19 +94,19 @@ class Air_WP_Sync_Admin {
 		// Add notice if some importers have deprecated api keys
 		$deprecated_key_importers = array_filter(
 			Air_WP_Sync_Helper::get_importers(),
-			function( $importer ) {
+			function ( $importer ) {
 				return strpos( $importer->config()->get( 'api_key' ), 'key' ) === 0;
 			}
 		);
 
 		if ( $deprecated_key_importers ) {
-			$list    = array_map(
-				function( $importer ) {
+			$list = array_map(
+				function ( $importer ) {
 					return '<a href="' . get_edit_post_link( $importer->infos()->get( 'id' ) ) . '">' . get_the_title( $importer->infos()->get( 'id' ) ) . '</a>';
 				},
 				$deprecated_key_importers
 			);
-			$list    = implode( ', ', $list );
+			$list = implode( ', ', $list );
 			/* translators: %s = list of connections using deprecated API keys */
 			$message = sprintf( __( '<strong>Air WP Sync:</strong> The following connections use API Keys that will be deprecated. To benefit from all the features of our plugin in a more secure way, please use a personal access token instead: %s', 'air-wp-sync' ), $list );
 			echo wp_kses(

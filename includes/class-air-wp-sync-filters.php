@@ -5,7 +5,7 @@
  * @package Air_WP_Sync
  */
 
- namespace Air_WP_Sync_Free;
+namespace Air_WP_Sync_Free;
 
 /**
  * Class Air_WP_Sync_Filters

@@ -1,5 +1,7 @@
 {
+    "name": "wpconnect/air-wp-sync",
     "require-dev": {
+        "squizlabs/php_codesniffer": "3.*",
         "wp-coding-standards/wpcs": "^3.0",
         "phpcompatibility/phpcompatibility-wp": "*",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0"

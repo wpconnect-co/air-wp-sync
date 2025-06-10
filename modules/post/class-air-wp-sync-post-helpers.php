@@ -54,7 +54,7 @@ class Air_WP_Sync_Post_Helpers {
 			'nf_sub',
 		);
 
-		$enabled    = array( 'page', 'post' );
+		$enabled = array( 'page', 'post' );
 
 		$post_types = array();
 
