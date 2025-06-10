@@ -43,7 +43,7 @@ class Air_WP_Sync_Post_Importer extends Air_WP_Sync_Abstract_Importer {
 		$cpt_name = $this->config()->get( 'post_type_name' );
 
 		if ( $cpt_slug && $cpt_name ) {
-			register_post_type(
+			$result = register_post_type(
 				$cpt_slug,
 				array(
 					'labels'   => array(
@@ -58,6 +58,9 @@ class Air_WP_Sync_Post_Importer extends Air_WP_Sync_Abstract_Importer {
 					),
 				)
 			);
+			if( is_wp_error( $result ) ){
+				$this->add_error( $result );
+			}
 		}
 	}
 
