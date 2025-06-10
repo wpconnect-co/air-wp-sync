@@ -160,6 +160,51 @@ abstract class Air_WP_Sync_Abstract_Importer {
 	}
 
 	/**
+	 * Reset errors.
+	 *
+	 * @return void
+	 */
+	public function reset_errors() {
+		delete_post_meta( $this->infos()->get( 'id' ), 'errors' );
+	}
+
+	/**
+	 * Add an error (string or WP_Error object ) to the importer error list.
+	 *
+	 * @param string|WP_Error $error Error to add to the importer error list.
+	 *
+	 * @return void
+	 */
+	public function add_error( $error ) {
+		$importer_id = $this->infos()->get( 'id' );
+		$errors = get_post_meta( $importer_id, 'errors', true );
+		if( ! is_array( $errors ) ){
+			$errors = array();
+		}
+		$errors[] = $error;
+		update_post_meta( $importer_id, 'errors', $errors );
+	}
+
+	/**
+	 * Return errors.
+	 *
+	 * @return array
+	 */
+	public function get_errors() {
+		$importer_id = $this->infos()->get( 'id' );
+		$errors      = get_post_meta( $importer_id, 'errors', true );
+		if ( ! is_array( $errors ) ) {
+			$errors = array();
+		}
+		// Backward compatibility.
+		$last_error = get_post_meta( $importer_id, 'last_error', true );
+		if ( $last_error ) {
+			array_unshift( $errors, $last_error );
+		}
+		return $errors;
+	}
+
+	/**
 	 * Process an airtable record import
 	 */
 	public function process_airtable_record( $record ) {
@@ -261,6 +306,10 @@ abstract class Air_WP_Sync_Abstract_Importer {
 		update_post_meta( $importer_id, 'content_ids', null );
 		update_post_meta( $importer_id, 'run', null );
 		update_post_meta( $importer_id, 'table_fields', null );
+		$importer_errors = $this->get_errors();
+		if ( $importer_errors && 'success' === $status ) {
+			$status = 'error';
+		}
 		// Update status and error
 		update_post_meta( $importer_id, 'status', $status );
 		update_post_meta( $importer_id, 'last_error', $error );

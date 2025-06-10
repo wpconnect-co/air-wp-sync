@@ -199,7 +199,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		$last_updated = $importer_id ? get_post_meta( $importer_id, 'last_updated', true ) : '';
 		$next_sync    = $importer_id ? wp_next_scheduled( 'air_wp_sync_importer_' . $importer_id ) : '';
 		$last_error   = $forced_error ? $forced_error : ( $importer_id ? get_post_meta( $importer_id, 'last_error', true ) : '' );
-
+		$errors       = $importer_id ? get_post_meta( $importer_id, 'errors', true ) : array();		
 		$status_class = '';
 		if ( 'success' === $status ) {
 			$status_class = 'dashicons-before dashicons-yes-alt';
