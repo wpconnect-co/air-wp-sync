@@ -67,16 +67,16 @@ class Air_WP_Sync {
 	 * @param string $plugin The plugin being activated.
 	 */
 	public function deactivate_other_instances( $plugin ) {
-		if ( ! in_array( $plugin, array( 'air-wp-sync/air-wp-sync.php', 'air-wp-sync-pro/air-wp-sync.php', 'air-wp-sync-pro-plus/air-wp-sync.php' ), true ) ) {
+		if ( ! in_array( $plugin, array( 'air-wp-sync/air-wp-sync.php', 'air-wp-sync-pro/air-wp-sync.php', 'air-wp-sync-pro-plus/air-wp-sync.php', 'air-woo-sync/air-wp-sync.php' ), true ) ) {
 			return;
 		}
 
 		$plugin_to_deactivate  = ['air-wp-sync/air-wp-sync.php'];
 		$deactivated_notice_id = '1';
 
-		// If we just activated the free version, deactivate the pro version.
-		if ( in_array($plugin, $plugin_to_deactivate, true ) ) {
-			$plugin_to_deactivate  = ['air-wp-sync-pro/air-wp-sync.php', 'air-wp-sync-pro-plus/air-wp-sync.php'];
+		// If we just activated the free version, deactivate all other versions.
+		if ( in_array( $plugin, $plugin_to_deactivate, true ) ) {
+			$plugin_to_deactivate  = ['air-wp-sync-pro/air-wp-sync.php', 'air-wp-sync-pro-plus/air-wp-sync.php', 'air-woo-sync/air-wp-sync.php'];
 			$deactivated_notice_id = '2';
 		}
 
@@ -88,7 +88,7 @@ class Air_WP_Sync {
 		}
 
 		foreach ( $active_plugins as $plugin_basename ) {
-			if ( in_array($plugin_basename, $plugin_to_deactivate, true ) ) {
+			if ( in_array( $plugin_basename, $plugin_to_deactivate, true ) ) {
 				set_transient( 'airwpsync_deactivated_notice_id', $deactivated_notice_id, 1 * HOUR_IN_SECONDS );
 				deactivate_plugins( $plugin_basename );
 				return;
@@ -105,9 +105,9 @@ class Air_WP_Sync {
 			return;
 		}
 
-		$message = __( "Air WP Sync and Air WP Sync Pro should not be active at the same time. We've automatically deactivated Air WP Sync.", 'air-wp-sync' );
+		$message = __( "Air WP Sync, Air WP Sync Pro and Air WP Sync for WooCommerce should not be active at the same time. We've automatically deactivated Air WP Sync.", 'air-wp-sync' );
 		if ( 2 === $deactivated_notice_id ) {
-			$message = __( "Air WP Sync and Air WP Sync Pro should not be active at the same time. We've automatically deactivated Air WP Sync Pro.", 'air-wp-sync' );
+			$message = __( "Air WP Sync, Air WP Sync Pro and Air WP Sync for WooCommerce should not be active at the same time. We've automatically deactivated other Air WP Sync plugins.", 'air-wp-sync' );
 		}
 
 		?>
