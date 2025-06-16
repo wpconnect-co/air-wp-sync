@@ -106,6 +106,13 @@ If you need some assistance, open a ticket on the [Support](https://wordpress.or
 
 == Changelog ==
 
+= 2.7.0 - 04/06/2025 =
+Compatibility with WordPress 6.8
+Fix: Added missing translations.
+Fix: Switched logo on connection page.
+Fix: Moved menu declaration to default priority.
+Improvement: Changed required capabilities for connections.
+
 = 2.6.0 =
 Compatibility with WordPress 6.7
 Feature: Added checkbox to allow comma-seperated lists of taxonomy terms.
