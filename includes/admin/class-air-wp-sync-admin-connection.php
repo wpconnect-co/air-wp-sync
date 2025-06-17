@@ -1,4 +1,9 @@
 <?php
+/**
+ * Manages admin connections pages
+ *
+ * @package Air_WP_Sync_Free
+ */
 
 namespace Air_WP_Sync_Free;
 
@@ -7,7 +12,11 @@ namespace Air_WP_Sync_Free;
  */
 class Air_WP_Sync_Admin_Connection {
 
-	/** @var bool Whether we should display max connection notice */
+	/**
+	 * Whether we should display max connection notice.
+	 *
+	 * @var bool
+	 */
 	protected $display_max_connection = false;
 
 	/**
@@ -76,6 +85,9 @@ class Air_WP_Sync_Admin_Connection {
 
 	/**
 	 * Add defer attribute to AlpineJS script
+	 *
+	 * @param string $tag The `<script>` tag for the enqueued script.
+	 * @param string $handle The script's registered handle.
 	 */
 	public function add_alpine_defer_attribute( $tag, $handle ) {
 		if ( 'air-wp-sync-alpine' === $handle ) {
@@ -97,31 +109,38 @@ class Air_WP_Sync_Admin_Connection {
 
 	/**
 	 * After importer is saved
+	 *
+	 * @param int     $post_id Post ID.
+	 * @param WP_Post $post Post object.
+	 * @param bool    $update Whether this is an existing post being updated.
 	 */
 	public function save_post( $post_id, $post, $update ) {
 		if ( ! $update || wp_is_post_revision( $post_id ) || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || 'airwpsync-connection' !== $post->post_type ) {
 			return;
 		}
 
-		// FLush rewrite rules
+		// FLush rewrite rules.
 		delete_option( 'rewrite_rules' );
 
-		// Clear schedule
+		// Clear schedule.
 		wp_clear_scheduled_hook( 'air_wp_sync_importer_' . $post_id );
 	}
 
 	/**
 	 * Before importer is saved
+	 *
+	 * @param array $data An array of slashed, sanitized, and processed post data.
+	 * @param array $postarr An array of sanitized (and slashed) but otherwise unmodified post data.
 	 */
 	public function wp_insert_post_data( $data, $postarr ) {
 		if ( 'airwpsync-connection' !== $postarr['post_type'] ) {
 			return $data;
 		}
 
-		// Limit active importers
+		// Limit active importers.
 		$post_id = $postarr['ID'] ?? 0;
 
-		if ( ! isset( $data['post_status'] ) || $data['post_status'] === 'publish' ) {
+		if ( ! isset( $data['post_status'] ) || 'publish' === $data['post_status'] ) {
 			$importers = get_posts(
 				array(
 					'post_type'      => 'airwpsync-connection',
@@ -136,7 +155,7 @@ class Air_WP_Sync_Admin_Connection {
 			}
 		}
 
-		// Update slug
+		// Update slug.
 		if ( array_key_exists( 'post_title', $data ) ) {
 			$data['post_name'] = sanitize_title( $data['post_title'] );
 		}
@@ -146,6 +165,8 @@ class Air_WP_Sync_Admin_Connection {
 
 	/**
 	 * Customize connections update messages
+	 *
+	 * @param array[] $messages Post updated messages. For defaults see `$messages` declarations above.
 	 */
 	public function post_updated_messages( $messages ) {
 		$back_link_html = sprintf(
@@ -171,6 +192,10 @@ class Air_WP_Sync_Admin_Connection {
 
 	/**
 	 * Customize connections bulk update messages
+	 *
+	 * @param array[] $messages Arrays of messages, each keyed by the corresponding post type. Messages are
+	 *                               keyed with 'updated', 'locked', 'deleted', 'trashed', and 'untrashed'.
+	 * @param int[]   $bulk_counts Array of item counts for each message, used to build internationalized strings.
 	 */
 	public function bulk_post_updated_messages( $messages, $bulk_counts ) {
 		$messages['airwpsync-connection'] = array_replace(
@@ -237,6 +262,10 @@ class Air_WP_Sync_Admin_Connection {
 
 	/**
 	 * Add display max connection parameter to location url
+	 *
+	 * @param  string $location  Original location url.
+	 * @param  int    $post_id Post ID.
+	 * @return  string  $location
 	 */
 	public function redirect_post_location( $location, $post_id ) {
 		if ( $this->display_max_connection ) {
