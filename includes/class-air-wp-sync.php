@@ -67,7 +67,7 @@ class Air_WP_Sync {
 	 * @param string $plugin The plugin being activated.
 	 */
 	public function deactivate_other_instances( $plugin ) {
-		if ( ! in_array( $plugin, array( 'air-wp-sync/air-wp-sync.php', 'air-wp-sync-pro/air-wp-sync.php', 'air-wp-sync-pro-plus/air-wp-sync.php', 'air-woo-sync/air-wp-sync.php' ), true ) ) {
+		if ( ! in_array( $plugin, array( 'air-wp-sync/air-wp-sync.php', 'air-wp-sync-pro/air-wp-sync.php', 'air-wp-sync-pro-plus/air-wp-sync.php', 'air-wp-sync-for-woocommerce/air-wp-sync.php' ), true ) ) {
 			return;
 		}
 
@@ -76,7 +76,7 @@ class Air_WP_Sync {
 
 		// If we just activated the free version, deactivate all other versions.
 		if ( in_array( $plugin, $plugin_to_deactivate, true ) ) {
-			$plugin_to_deactivate  = array( 'air-wp-sync-pro/air-wp-sync.php', 'air-wp-sync-pro-plus/air-wp-sync.php', 'air-woo-sync/air-wp-sync.php' );
+			$plugin_to_deactivate  = array( 'air-wp-sync-pro/air-wp-sync.php', 'air-wp-sync-pro-plus/air-wp-sync.php', 'air-wp-sync-for-woocommerce/air-wp-sync.php' );
 			$deactivated_notice_id = '2';
 		}
 
