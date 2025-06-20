@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-06-03T08:49:54+00:00\n"
+"POT-Creation-Date: 2025-06-20T07:28:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: air-wp-sync\n"
@@ -39,105 +39,105 @@ msgstr ""
 msgid "https://wpconnect.co/"
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:38
+#: includes/admin/class-air-wp-sync-admin-connection.php:46
 msgid "Error:"
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:38
+#: includes/admin/class-air-wp-sync-admin-connection.php:46
 msgid "One or more fields have an error. Please check and try again."
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:159
+#: includes/admin/class-air-wp-sync-admin-connection.php:175
 msgid "Back to list"
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:166
-#: includes/admin/class-air-wp-sync-admin-connection.php:167
+#: includes/admin/class-air-wp-sync-admin-connection.php:182
+#: includes/admin/class-air-wp-sync-admin-connection.php:183
 msgid "Connection updated."
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:168
+#: includes/admin/class-air-wp-sync-admin-connection.php:184
 msgid "Connection published."
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:169
+#: includes/admin/class-air-wp-sync-admin-connection.php:185
 msgid "Connection saved."
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:170
+#: includes/admin/class-air-wp-sync-admin-connection.php:186
 msgid "Connection draft updated."
 msgstr ""
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:185
+#: includes/admin/class-air-wp-sync-admin-connection.php:205
 msgid "%s connection updated."
 msgid_plural "%s connections updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:186
+#: includes/admin/class-air-wp-sync-admin-connection.php:206
 msgid "1 connection not updated, somebody is editing it."
 msgstr ""
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:188
+#: includes/admin/class-air-wp-sync-admin-connection.php:208
 msgid "%s connection not updated, somebody is editing it."
 msgid_plural "%s connections not updated, somebody is editing them."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:190
+#: includes/admin/class-air-wp-sync-admin-connection.php:210
 msgid "%s connection permanently deleted."
 msgid_plural "%s connections permanently deleted."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:192
+#: includes/admin/class-air-wp-sync-admin-connection.php:212
 msgid "%s connection moved to the Trash."
 msgid_plural "%s connections moved to the Trash."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:194
+#: includes/admin/class-air-wp-sync-admin-connection.php:214
 msgid "%s connection restored from the Trash."
 msgid_plural "%s connections restored from the Trash."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:231
+#: includes/admin/class-air-wp-sync-admin-connection.php:251
 #: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:70
 msgid "In progress..."
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:232
+#: includes/admin/class-air-wp-sync-admin-connection.php:252
 msgid "Canceling..."
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:233
+#: includes/admin/class-air-wp-sync-admin-connection.php:253
 msgid "You have unsaved changes."
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:234
+#: includes/admin/class-air-wp-sync-admin-connection.php:254
 msgid "This fields is required"
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:235
+#: includes/admin/class-air-wp-sync-admin-connection.php:255
 msgid "Please select an option in the \"Import As\" column for all mappings"
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:236
+#: includes/admin/class-air-wp-sync-admin-connection.php:256
 msgid "\"Custom Field\" fields can't be empty."
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:237
+#: includes/admin/class-air-wp-sync-admin-connection.php:257
 msgid "The base you have previously selected is not available anymore, please check your Airtable token access"
 msgstr ""
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:264
-msgid "Thank you for using the Free Version of our plugin! You already have an active connection. To be able to create as many active connections as you want, <a href=\"https://wpconnect.co/air-wp-sync-plugin/#pricing-plan\" target=\"_blank\">Upgrade to Pro Version</a>."
+#: includes/admin/class-air-wp-sync-admin-connection.php:288
+msgid "Thank you for using the Free Version of our plugin! You already have an active connection. To be able to create as many active connections as you want, <a href=\"https://wpconnect.co/air-wp-sync-plugin/#pricing-plan\" target=\"_blank\">Upgrade to Pro+ Version</a>."
 msgstr ""
 
 #: includes/admin/class-air-wp-sync-admin-connections-list.php:25
@@ -199,7 +199,7 @@ msgid "Add New"
 msgstr ""
 
 #: includes/admin/class-air-wp-sync-admin.php:85
-msgid "Upgrade to pro version"
+msgid "Upgrade to pro+ version"
 msgstr ""
 
 #. translators: %s = list of connections using deprecated API keys
@@ -224,7 +224,7 @@ msgstr ""
 msgid "This looks like a user API key that is now deprecated. Please replace it with a <a href=\"%1$s\" target=\"_blank\">personal access token</a>."
 msgstr ""
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-global-settings.php:352
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-global-settings.php:351
 msgid "No formula to check"
 msgstr ""
 
@@ -286,11 +286,11 @@ msgid "Name"
 msgstr ""
 
 #: includes/class-air-wp-sync.php:108
-msgid "Air WP Sync and Air WP Sync Pro should not be active at the same time. We've automatically deactivated Air WP Sync."
+msgid "Multiple Air WP Sync plugins should not be active at the same time. We've automatically deactivated Air WP Sync."
 msgstr ""
 
 #: includes/class-air-wp-sync.php:110
-msgid "Air WP Sync and Air WP Sync Pro should not be active at the same time. We've automatically deactivated Air WP Sync Pro."
+msgid "Multiple Air WP Sync plugins should not be active at the same time. We've automatically deactivated all other Air WP Sync plugins."
 msgstr ""
 
 #: includes/class-air-wp-sync.php:138
@@ -355,7 +355,7 @@ msgid "Email"
 msgstr ""
 
 #: modules/post/class-air-wp-sync-post-helpers.php:82
-msgid "Create new post type... (Pro version)"
+msgid "Create new post type... (Pro+ version)"
 msgstr ""
 
 #: modules/post/class-air-wp-sync-post-module.php:39
@@ -412,7 +412,7 @@ msgid "Featured Image"
 msgstr ""
 
 #: modules/post/destinations/class-air-wp-sync-post-meta-destination.php:96
-msgid "Custom Field... (Pro version)"
+msgid "Custom Field... (Pro+ version)"
 msgstr ""
 
 #: modules/post/destinations/class-air-wp-sync-taxonomy-destination.php:64
@@ -528,16 +528,16 @@ msgstr ""
 msgid "Default role"
 msgstr ""
 
-#: modules/user/views/settings.php:28
+#: modules/user/views/settings.php:29
 msgid "Language"
 msgstr ""
 
-#: modules/user/views/settings.php:52
+#: modules/user/views/settings.php:53
 msgid "Send User Notification"
 msgstr ""
 
 #: views/header.php:18
-msgid "👋 Want more features? <strong>Upgrade to Pro version</strong>! 🚀"
+msgid "👋 Want more features? <strong>Upgrade to Pro+ version</strong>! 🚀"
 msgstr ""
 
 #: views/metabox-airtable-settings.php:14
@@ -560,7 +560,7 @@ msgid "Create your access token from <a href=\"https://airtable.com/create/token
 msgstr ""
 
 #: views/metabox-airtable-settings.php:35
-msgid "Make sure your token has the <code>data.records:read</code> and <code>schema.bases:read</code> scopes."
+msgid "Make sure your token has the <code>data.records:read</code> and <code>schema.bases:read</code> scopes and has access to the base you want to import."
 msgstr ""
 
 #: views/metabox-airtable-settings.php:42
@@ -591,23 +591,23 @@ msgstr ""
 msgid "Include \"Link to another record\" field(s)"
 msgstr ""
 
-#: views/metabox-airtable-settings.php:122
+#: views/metabox-airtable-settings.php:126
 msgid "The <a href=\"https://www.airtable.com/guides/build/connect-data-with-linked-records\" target=\"_blank\">\"Link to another record\"</a> feature in Airtable enables creating relationships between records in different tables."
 msgstr ""
 
-#: views/metabox-airtable-settings.php:127
+#: views/metabox-airtable-settings.php:141
 msgid "Yes"
 msgstr ""
 
-#: views/metabox-airtable-settings.php:128
+#: views/metabox-airtable-settings.php:142
 msgid "No"
 msgstr ""
 
-#: views/metabox-airtable-settings.php:137
+#: views/metabox-airtable-settings.php:152
 msgid "<strong>Warning:</strong> Including \"Link to another record\" field(s) may extend synchronization times.<br /> Be aware that this could <strong>significantly increase the processing time.</strong><br /> Therefore, it might generate timeouts and you may need to contact your hosting provider."
 msgstr ""
 
-#: views/metabox-airtable-settings.php:140
+#: views/metabox-airtable-settings.php:160
 msgid "I understood"
 msgstr ""
 
@@ -671,51 +671,51 @@ msgstr ""
 msgid "Frequency"
 msgstr ""
 
-#: views/metabox-sync.php:49
+#: views/metabox-sync.php:52
 msgid "We recommend <a href=\"https://wpconnect.co/blog/setup-cron-wordpress\" target=\"_blank\">setting up WP-Cron</a> as a cron job for better performance."
 msgstr ""
 
-#: views/metabox-sync.php:53
+#: views/metabox-sync.php:65
 msgid "Day of week"
 msgstr ""
 
-#: views/metabox-sync.php:56
+#: views/metabox-sync.php:68
 msgid "Monday"
 msgstr ""
 
-#: views/metabox-sync.php:57
+#: views/metabox-sync.php:69
 msgid "Tuesday"
 msgstr ""
 
-#: views/metabox-sync.php:58
+#: views/metabox-sync.php:70
 msgid "Wednesday"
 msgstr ""
 
-#: views/metabox-sync.php:59
+#: views/metabox-sync.php:71
 msgid "Thursday"
 msgstr ""
 
-#: views/metabox-sync.php:60
+#: views/metabox-sync.php:72
 msgid "Friday"
 msgstr ""
 
-#: views/metabox-sync.php:61
+#: views/metabox-sync.php:73
 msgid "Saturday"
 msgstr ""
 
-#: views/metabox-sync.php:62
+#: views/metabox-sync.php:74
 msgid "Sunday"
 msgstr ""
 
-#: views/metabox-sync.php:66
+#: views/metabox-sync.php:78
 msgid "Time"
 msgstr ""
 
-#: views/metabox-sync.php:73
-msgid "Instant via Webhook (Pro version)"
+#: views/metabox-sync.php:85
+msgid "Instant via Webhook (Pro+ version)"
 msgstr ""
 
-#: views/metabox-sync.php:74
+#: views/metabox-sync.php:86
 msgid "Enables instant synchronization of your content. Using an Airtable automation, you can choose your own trigger and the connection will be updated as soon as the webhook url below is called."
 msgstr ""
 
