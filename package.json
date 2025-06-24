@@ -1,12 +1,16 @@
 {
   "name": "air-wp-sync",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "Swiftly sync Airtable to your WordPress website!",
   "main": "index.js",
   "scripts": {
+    "i18n": "npm run make-pot && npm run make-json",
     "test": "echo \"Error: no test specified\" && exit 1",
     "make-pot": "wp i18n make-pot ./ languages/air-wp-sync.pot --include=*.php,*/src/*/src/*.js --headers='{\"Report-Msgid-Bugs-To\":\"https://wpconnect.freshdesk.com/\"}'",
-    "archive": "wp dist-archive ./ --plugin-dirname=air-wp-sync"
+    "make-json": "wp i18n make-json languages --no-purge && node dev/bin/merge-i18n-json-files.js air-wp-sync",
+    "archive": "wp dist-archive ./ --plugin-dirname=air-wp-sync",
+    "phpcbf": "./dev/vendor/bin/phpcbf",
+    "phpcs": "./dev/vendor/bin/phpcs"
   },
   "repository": {
     "type": "git",

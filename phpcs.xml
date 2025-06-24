@@ -1,13 +1,78 @@
 <?xml version="1.0"?>
-<ruleset>
-  <file>.</file>
-  <rule ref="WordPress-Extra">
-      <!-- Allow long lines -->
-      <exclude name="Generic.Files.LineLength.TooLong"/>
-  </rule>
-  <exclude-pattern>views</exclude-pattern>
-  <exclude-pattern>languages</exclude-pattern>
-  <exclude-pattern>assets</exclude-pattern>
-  <exclude-pattern>vendor</exclude-pattern>
-  <exclude-pattern>class-air-wp-sync-parsedown</exclude-pattern>
+<ruleset name="WordPress Coding Standards based custom ruleset for your plugin">
+	<description>Generally-applicable sniffs for WordPress plugins.</description>
+
+	<!-- What to scan -->
+	<file>.</file>
+	<exclude-pattern>/dev/</exclude-pattern>
+	<exclude-pattern>/assets/</exclude-pattern>
+	<exclude-pattern>/vendor/</exclude-pattern>
+	<exclude-pattern>/node_modules/</exclude-pattern>
+	<exclude-pattern>/includes/class-air-wp-sync-parsedown.php</exclude-pattern>
+
+	<!-- How to scan -->
+	<!-- Usage instructions: https://github.com/squizlabs/PHP_CodeSniffer/wiki/Usage -->
+	<!-- Annotated ruleset: https://github.com/squizlabs/PHP_CodeSniffer/wiki/Annotated-ruleset.xml -->
+	<arg value="sp" /> <!-- Show sniff and progress -->
+	<arg name="basepath" value="./" /><!-- Strip the file paths down to the relevant bit -->
+	<arg name="colors" />
+	<arg name="extensions" value="php" />
+	<arg name="parallel" value="8" /><!-- Enables parallel processing when available for faster
+	results. -->
+
+	<!-- Rules: Check PHP version compatibility -->
+	<!--
+	https://github.com/PHPCompatibility/PHPCompatibility#sniffing-your-code-for-compatibility-with-specific-php-versions -->
+	<config name="testVersion" value="7.0-" />
+	<!-- https://github.com/PHPCompatibility/PHPCompatibilityWP -->
+	<rule ref="PHPCompatibilityWP" />
+
+	<!-- Rules: WordPress Coding Standards -->
+	<!-- https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards -->
+	<!--
+	https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/wiki/Customizable-sniff-properties -->
+	<config name="minimum_supported_wp_version" value="5.7" />
+	<rule ref="WordPress">
+		<exclude name="WordPress.WP.CapitalPDangit" />
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<!-- Value: replace the function, class, and variable prefixes used. Separate multiple
+			prefixes with a comma. -->
+			<property name="prefixes" type="array">
+				<element key="air_wp_sync_" value="air_wp_sync_" />
+				<element key="AIR_WP_SYNC_" value="AIR_WP_SYNC_" />
+				<element key="Air_WP_Sync" value="Air_WP_Sync" />
+			</property>
+
+		</properties>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<!-- Value: replace the text domain used. -->
+			<property name="text_domain" type="array" value="air-wp-sync">
+				<element key="air-wp-sync" value="air-wp-sync" />
+			</property>
+
+		</properties>
+	</rule>
+	<rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
+		<properties>
+			<property name="blank_line_check" value="true" />
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.ValidHookName">
+		<properties>
+			<property name="additionalWordDelimiters" value="/" />
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.ValidHookName.UseUnderscores">
+		<severity>0</severity>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound">
+		<severity>0</severity>
+	</rule>
+
+
 </ruleset>
