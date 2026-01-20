@@ -146,7 +146,7 @@ abstract class Air_WP_Sync_Abstract_Importer {
 		if ( ! is_dir( AIR_WP_SYNC_LOGDIR ) ) {
 			wp_mkdir_p( AIR_WP_SYNC_LOGDIR );
 		}
-		$file = fopen( AIR_WP_SYNC_LOGDIR . '/' . $this->infos()->get( 'slug' ) . '-' . gmdate( 'Y-m-d' ) . '-' . $this->get_run_id() . '.log', 'a' );
+		$file = fopen( AIR_WP_SYNC_LOGDIR . '/' . sanitize_file_name( (string) $this->infos()->get( 'slug' ) ) . '-' . gmdate( 'Y-m-d' ) . '-' . $this->get_run_id() . '.log', 'a' );
 		if ( ! is_string( $message ) ) {
 			$message = var_export( $message, true );
 		}
@@ -172,6 +172,7 @@ abstract class Air_WP_Sync_Abstract_Importer {
 		arsort( $files );
 		$files = array_keys( $files );
 		if ( false !== $prefix ) {
+			$prefix = sanitize_file_name( (string) $prefix );
 			$files = array_filter(
 				$files,
 				function ( $file ) use ( $prefix ) {
@@ -190,7 +191,7 @@ abstract class Air_WP_Sync_Abstract_Importer {
 	 * @return string|false
 	 */
 	public function get_latest_log_file_url() {
-		$log_files = $this->get_log_files( $this->infos()->get( 'slug' ) );
+		$log_files = $this->get_log_files( sanitize_file_name( (string) $this->infos()->get( 'slug' ) ) );
 		if ( count( $log_files ) === 0 ) {
 			return false;
 		}
