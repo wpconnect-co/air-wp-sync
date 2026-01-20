@@ -251,7 +251,7 @@ class Air_WP_Sync_Admin_Connection {
 			'startingUpdate'   => __( 'In progress...', 'air-wp-sync' ),
 			'canceling'        => __( 'Canceling...', 'air-wp-sync' ),
 			'unsavedChanges'   => __( 'You have unsaved changes.', 'air-wp-sync' ),
-			'requiredField'    => __( 'This fields is required', 'air-wp-sync' ),
+			'requiredField'    => __( 'This field is required', 'air-wp-sync' ),
 			'emptyField'       => __( 'Please select an option in the "Import As" column for all mappings', 'air-wp-sync' ),
 			'emptyCustomField' => __( '"Custom Field" fields can\'t be empty.', 'air-wp-sync' ),
 			'baseNotAvailable' => __( 'The base you have previously selected is not available anymore, please check your Airtable token access', 'air-wp-sync' ),
@@ -285,7 +285,7 @@ class Air_WP_Sync_Admin_Connection {
 				'<div class="%1$s"><p>%2$s</p></div>',
 				esc_attr( 'notice notice-error' ),
 				wp_kses(
-					__( 'Thank you for using the Free Version of our plugin! You already have an active connection. To be able to create as many active connections as you want, <a href="https://wpconnect.co/air-wp-sync-plugin/#pricing-plan" target="_blank">Upgrade to Pro+ Version</a>.', 'air-wp-sync' ),
+					__( 'Thank you for using the Free Version of our plugin! You already have an active connection. To be able to create as many active connections as you want, <a href="https://wpconnect.co/air-wp-sync-plugin/#compare-plans" target="_blank">Upgrade to Pro+ Version</a>.', 'air-wp-sync' ),
 					array(
 						'a' => array(
 							'href'   => array(),
