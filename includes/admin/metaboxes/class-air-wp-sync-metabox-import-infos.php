@@ -47,6 +47,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 	public function trigger_update() {
 		// Nonce check
 		check_ajax_referer( 'air-wp-sync-trigger-update', 'nonce' );
+		Air_WP_Sync_Helper::check_ajax_admin_user_access();
 
 		$importer_id = (int) $_POST['importer'] ?? 0;
 
@@ -85,6 +86,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 	public function get_progress() {
 		// Nonce check
 		check_ajax_referer( 'air-wp-sync-trigger-update', 'nonce' );
+		Air_WP_Sync_Helper::check_ajax_admin_user_access();
 
 		$importer_id = (int) $_POST['importer'] ?? 0;
 
@@ -162,6 +164,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 	public function cancel_import() {
 		// Nonce check
 		check_ajax_referer( 'air-wp-sync-trigger-update', 'nonce' );
+		Air_WP_Sync_Helper::check_ajax_admin_user_access();
 
 		$importer_id = (int) $_POST['importer'] ?? 0;
 
