@@ -1,15 +1,15 @@
-# Copyright (C) 2025 WP connect
+# Copyright (C) 2026 WP connect
 # This file is distributed under the GPLv2 or later License.
 msgid ""
 msgstr ""
-"Project-Id-Version: Air WP Sync - Airtable to WordPress 2.7.0\n"
+"Project-Id-Version: Air WP Sync - Airtable to WordPress 2.8.0\n"
 "Report-Msgid-Bugs-To: https://wpconnect.freshdesk.com/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-06-20T07:28:25+00:00\n"
+"POT-Creation-Date: 2026-01-22T14:01:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: air-wp-sync\n"
@@ -121,7 +121,7 @@ msgid "You have unsaved changes."
 msgstr ""
 
 #: includes/admin/class-air-wp-sync-admin-connection.php:254
-msgid "This fields is required"
+msgid "This field is required"
 msgstr ""
 
 #: includes/admin/class-air-wp-sync-admin-connection.php:255
@@ -137,7 +137,7 @@ msgid "The base you have previously selected is not available anymore, please ch
 msgstr ""
 
 #: includes/admin/class-air-wp-sync-admin-connection.php:288
-msgid "Thank you for using the Free Version of our plugin! You already have an active connection. To be able to create as many active connections as you want, <a href=\"https://wpconnect.co/air-wp-sync-plugin/#pricing-plan\" target=\"_blank\">Upgrade to Pro+ Version</a>."
+msgid "Thank you for using the Free Version of our plugin! You already have an active connection. To be able to create as many active connections as you want, <a href=\"https://wpconnect.co/air-wp-sync-plugin/#compare-plans\" target=\"_blank\">Upgrade to Pro+ Version</a>."
 msgstr ""
 
 #: includes/admin/class-air-wp-sync-admin-connections-list.php:25
@@ -194,7 +194,7 @@ msgstr ""
 
 #: includes/admin/class-air-wp-sync-admin.php:54
 #: includes/admin/class-air-wp-sync-admin.php:55
-#: includes/class-air-wp-sync.php:171
+#: includes/class-air-wp-sync.php:176
 msgid "Add New"
 msgstr ""
 
@@ -220,37 +220,37 @@ msgid "Airtable Settings"
 msgstr ""
 
 #. translators: %1$s = access token creation URL
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-global-settings.php:75
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-global-settings.php:76
 msgid "This looks like a user API key that is now deprecated. Please replace it with a <a href=\"%1$s\" target=\"_blank\">personal access token</a>."
 msgstr ""
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-global-settings.php:351
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-global-settings.php:356
 msgid "No formula to check"
 msgstr ""
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:28
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:27
 msgid "Actions"
 msgstr ""
 
 #: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:77
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:154
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:155
 msgid "Finished with errors."
 msgstr ""
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:135
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:136
 msgid "Finished!"
 msgstr ""
 
 #. translators: %s = progress percentage
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:146
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:147
 msgid "In progress... %s"
 msgstr ""
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:180
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:182
 msgid "Canceled."
 msgstr ""
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:187
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:189
 msgid "Could not cancel import."
 msgstr ""
 
@@ -281,8 +281,12 @@ msgstr ""
 
 #: includes/class-air-wp-sync-filters.php:95
 #: includes/sources/class-air-wp-sync-collaborator-source.php:39
-#: modules/term/destinations/class-air-wp-sync-term-destination.php:239
+#: modules/term/destinations/class-air-wp-sync-term-destination.php:240
 msgid "Name"
+msgstr ""
+
+#: includes/class-air-wp-sync-helper.php:189
+msgid "Unauthorized"
 msgstr ""
 
 #: includes/class-air-wp-sync.php:108
@@ -293,51 +297,51 @@ msgstr ""
 msgid "Multiple Air WP Sync plugins should not be active at the same time. We've automatically deactivated all other Air WP Sync plugins."
 msgstr ""
 
-#: includes/class-air-wp-sync.php:138
+#: includes/class-air-wp-sync.php:143
 msgid "Every 5 minutes"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:142
+#: includes/class-air-wp-sync.php:147
 msgid "Every 10 minutes"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:146
+#: includes/class-air-wp-sync.php:151
 msgid "Every 30 minutes"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:169
+#: includes/class-air-wp-sync.php:174
 msgid "Connections"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:170
+#: includes/class-air-wp-sync.php:175
 msgid "Connection"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:172
+#: includes/class-air-wp-sync.php:177
 msgid "Add New Connection"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:173
+#: includes/class-air-wp-sync.php:178
 msgid "Edit Connection"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:174
+#: includes/class-air-wp-sync.php:179
 msgid "New Connection"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:175
+#: includes/class-air-wp-sync.php:180
 msgid "View Connection"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:176
+#: includes/class-air-wp-sync.php:181
 msgid "Search Connections"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:177
+#: includes/class-air-wp-sync.php:182
 msgid "No Connections found"
 msgstr ""
 
-#: includes/class-air-wp-sync.php:178
+#: includes/class-air-wp-sync.php:183
 msgid "No Connections found in Trash"
 msgstr ""
 
@@ -350,7 +354,7 @@ msgid "ID"
 msgstr ""
 
 #: includes/sources/class-air-wp-sync-collaborator-source.php:34
-#: modules/user/destinations/class-air-wp-sync-user-destination.php:127
+#: modules/user/destinations/class-air-wp-sync-user-destination.php:128
 msgid "Email"
 msgstr ""
 
@@ -370,40 +374,40 @@ msgstr ""
 msgid "This slug is already in use, please choose another."
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:124
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:125
 msgid "Post"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:136
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:137
 msgid "Title"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:142
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:143
 msgid "Content"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:148
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:149
 msgid "Excerpt"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:154
-#: modules/term/destinations/class-air-wp-sync-term-destination.php:245
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:155
+#: modules/term/destinations/class-air-wp-sync-term-destination.php:246
 msgid "Slug"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:160
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:161
 msgid "Author"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:166
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:167
 msgid "Status"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:172
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:173
 msgid "Publication Date"
 msgstr ""
 
-#: modules/post/destinations/class-air-wp-sync-post-destination.php:182
+#: modules/post/destinations/class-air-wp-sync-post-destination.php:184
 msgid "Post parent (ID)"
 msgstr ""
 
@@ -443,23 +447,23 @@ msgstr ""
 msgid "It is mandatory to map the term name."
 msgstr ""
 
-#: modules/term/destinations/class-air-wp-sync-term-destination.php:225
+#: modules/term/destinations/class-air-wp-sync-term-destination.php:226
 msgid "Terms"
 msgstr ""
 
-#: modules/term/destinations/class-air-wp-sync-term-destination.php:251
+#: modules/term/destinations/class-air-wp-sync-term-destination.php:252
 msgid "Taxonomy"
 msgstr ""
 
-#: modules/term/destinations/class-air-wp-sync-term-destination.php:257
+#: modules/term/destinations/class-air-wp-sync-term-destination.php:258
 msgid "Description"
 msgstr ""
 
-#: modules/term/destinations/class-air-wp-sync-term-destination.php:263
+#: modules/term/destinations/class-air-wp-sync-term-destination.php:264
 msgid "Parent (by ID)"
 msgstr ""
 
-#: modules/term/destinations/class-air-wp-sync-term-destination.php:269
+#: modules/term/destinations/class-air-wp-sync-term-destination.php:270
 msgid "Parent (by name)"
 msgstr ""
 
@@ -480,47 +484,47 @@ msgstr ""
 msgid "It is mandatory to map the Username field."
 msgstr ""
 
-#: modules/user/destinations/class-air-wp-sync-user-destination.php:90
+#: modules/user/destinations/class-air-wp-sync-user-destination.php:91
 msgid "User"
 msgstr ""
 
-#: modules/user/destinations/class-air-wp-sync-user-destination.php:102
+#: modules/user/destinations/class-air-wp-sync-user-destination.php:103
 msgid "Username"
 msgstr ""
 
-#: modules/user/destinations/class-air-wp-sync-user-destination.php:105
+#: modules/user/destinations/class-air-wp-sync-user-destination.php:106
 msgid "Please note that usernames cannot be changed once created."
 msgstr ""
 
-#: modules/user/destinations/class-air-wp-sync-user-destination.php:109
+#: modules/user/destinations/class-air-wp-sync-user-destination.php:110
 msgid "First name"
 msgstr ""
 
-#: modules/user/destinations/class-air-wp-sync-user-destination.php:115
+#: modules/user/destinations/class-air-wp-sync-user-destination.php:116
 msgid "Last name"
 msgstr ""
 
-#: modules/user/destinations/class-air-wp-sync-user-destination.php:121
+#: modules/user/destinations/class-air-wp-sync-user-destination.php:122
 msgid "Nickname"
 msgstr ""
 
-#: modules/user/destinations/class-air-wp-sync-user-destination.php:133
+#: modules/user/destinations/class-air-wp-sync-user-destination.php:134
 msgid "Website"
 msgstr ""
 
-#: modules/user/destinations/class-air-wp-sync-user-destination.php:139
+#: modules/user/destinations/class-air-wp-sync-user-destination.php:140
 msgid "Biographical Info"
 msgstr ""
 
-#: modules/user/destinations/class-air-wp-sync-user-destination.php:145
+#: modules/user/destinations/class-air-wp-sync-user-destination.php:146
 msgid "Role"
 msgstr ""
 
-#: modules/user/destinations/class-air-wp-sync-user-destination.php:151
+#: modules/user/destinations/class-air-wp-sync-user-destination.php:152
 msgid "Locale"
 msgstr ""
 
-#: modules/user/destinations/class-air-wp-sync-user-destination.php:157
+#: modules/user/destinations/class-air-wp-sync-user-destination.php:158
 msgid "Registered Date"
 msgstr ""
 
@@ -647,8 +651,24 @@ msgstr ""
 msgid "Last Sync"
 msgstr ""
 
-#: views/metabox-side/infos.php:29
-msgid "Scheduled Next Sync"
+#. translators: %s: Date
+#: views/metabox-side/infos.php:26
+msgid "Date: %s"
+msgstr ""
+
+#. translators: %d: Number of processed posts
+#: views/metabox-side/infos.php:42
+#: views/metabox-side/infos.php:50
+msgid "Processed posts: %d"
+msgstr ""
+
+#: views/metabox-side/infos.php:62
+msgid "Download the latest log file."
+msgstr ""
+
+#. translators: %s: Next sync date
+#: views/metabox-side/infos.php:76
+msgid "Scheduled Next Sync: %s"
 msgstr ""
 
 #: views/metabox-sync.php:13
