@@ -124,11 +124,11 @@ class Air_WP_Sync {
 	 */
 	public function load_textdomain() {
 		$t15s_updater = new Air_WP_Sync_Language_Packs(
-            'plugin',
-            'air-wp-sync',
+			'plugin',
+			'air-wp-sync',
 			'https://packages.translationspress.com/wp-connect/air-wp-sync/packages.json'
 		);
-        $project = $t15s_updater->add_project();
+		$project      = $t15s_updater->add_project();
 	}
 
 	/**

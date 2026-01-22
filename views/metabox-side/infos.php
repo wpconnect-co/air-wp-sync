@@ -19,7 +19,7 @@
 <h4><?php esc_html_e( 'Last Sync', 'air-wp-sync' ); ?></h4>
 <p>
 	<?php if ( $last_updated ) : ?>
-		<?php 
+		<?php
 			echo esc_html(
 				sprintf(
 					/* translators: %s: Date */
@@ -35,17 +35,17 @@
 
 <?php if ( ! empty( $content_ids ) ) : ?>
 	<p>
-		<?php 
-		echo esc_html( 
+		<?php
+		echo esc_html(
 			sprintf(
 				/* translators: %d: Number of processed posts */
 				__( 'Processed posts: %d', 'air-wp-sync' ),
 				count( $content_ids )
-			) 
+			)
 		);
 		?>
 	</p>
-<?php elseif( ! empty( $count_processed ) ): ?>
+<?php elseif ( ! empty( $count_processed ) ) : ?>
 	<p>
 		<?php echo esc_html( sprintf( __( 'Processed posts: %d', 'air-wp-sync' ), $count_processed ) ); ?>	
 	</p>
@@ -53,12 +53,12 @@
 
 <?php if ( ! empty( $latest_log_url ) ) : ?>
 	<p>
-		<?php 
-		echo wp_kses_post( 
+		<?php
+		echo wp_kses_post(
 			sprintf(
 				/* translators: %1$s: Download link | %2$s: Download link label */
 				'<a href="%s">%s</a>',
-				esc_url( $latest_log_url ), 
+				esc_url( $latest_log_url ),
 				__( 'Download the latest log file.', 'air-wp-sync' )
 			)
 		);
@@ -69,11 +69,11 @@
 <template x-if="config.scheduled_sync.type === 'cron'">
 	<div>
 		<p>
-			<?php 
-			echo esc_html( 
+			<?php
+			echo esc_html(
 				sprintf(
 					/* translators: %s: Next sync date */
-					__( 'Scheduled Next Sync: %s', 'air-wp-sync' ), 
+					__( 'Scheduled Next Sync: %s', 'air-wp-sync' ),
 					! empty( $next_sync ) ? \Air_WP_Sync_Free\Air_WP_Sync_Helper::get_formatted_date_time( $next_sync ) : '--'
 				)
 			);

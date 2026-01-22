@@ -173,13 +173,13 @@ abstract class Air_WP_Sync_Abstract_Importer {
 		$files = array_keys( $files );
 		if ( false !== $prefix ) {
 			$prefix = sanitize_file_name( (string) $prefix );
-			$files = array_filter(
+			$files  = array_filter(
 				$files,
 				function ( $file ) use ( $prefix ) {
 					return strpos( $file, trailingslashit( AIR_WP_SYNC_LOGDIR ) . $prefix ) === 0;
 				}
 			);
-			$files = array_values( $files );
+			$files  = array_values( $files );
 		}
 		return $files;
 	}
@@ -318,10 +318,10 @@ abstract class Air_WP_Sync_Abstract_Importer {
 	 */
 	public function end_run( $status = 'success', $error = null ) {
 		global $wpdb;
-		$importer_id = $this->infos()->get( 'id' );
-		$run_id      = $this->get_run_id();
-		$content_ids = get_post_meta( $importer_id, 'content_ids', true );
-		$count_processed = is_array( $content_ids ) ? count( $content_ids ) : 0;
+		$importer_id       = $this->infos()->get( 'id' );
+		$run_id            = $this->get_run_id();
+		$content_ids       = get_post_meta( $importer_id, 'content_ids', true );
+		$count_processed   = is_array( $content_ids ) ? count( $content_ids ) : 0;
 		$start_date_string = get_option( sprintf( 'airwpsync-%s-run-%s-start-date', $importer_id, $run_id ) );
 		$end_date_string   = gmdate( 'Y-m-d H:i:s' );
 		$latest_log_url    = $this->get_latest_log_file_url();
@@ -361,15 +361,15 @@ abstract class Air_WP_Sync_Abstract_Importer {
 		update_post_meta( $importer_id, 'status', $status );
 		update_post_meta( $importer_id, 'last_error', $error );
 		update_post_meta( $importer_id, 'latest_log_url', $latest_log_url );
-		
+
 		// Save date if success.
 		if ( 'success' === $status ) {
 			update_post_meta( $importer_id, 'last_updated', gmdate( 'Y-m-d H:i:s' ) );
 			update_post_meta( $importer_id, 'count_processed', $count_processed );
-			if( $start_date_string ){
+			if ( $start_date_string ) {
 				$start_datetime = DateTime::createFromFormat( 'Y-m-d H:i:s', $start_date_string );
-				$sync_time = date_diff( new DateTime( 'now' ), $start_datetime, true );
-				update_post_meta( $importer_id, 'last_sync_time', $sync_time->format('%s') );
+				$sync_time      = date_diff( new DateTime( 'now' ), $start_datetime, true );
+				update_post_meta( $importer_id, 'last_sync_time', $sync_time->format( '%s' ) );
 			}
 		}
 	}

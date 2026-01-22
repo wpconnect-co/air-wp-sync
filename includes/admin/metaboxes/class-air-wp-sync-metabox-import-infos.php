@@ -197,14 +197,14 @@ class Air_WP_Sync_Metabox_Import_Infos {
 	 */
 	protected function get_stats_html( $importer_id, $forced_error = null ) {
 		ob_start();
-		$status       = $forced_error ? 'error' : ( $importer_id ? get_post_meta( $importer_id, 'status', true ) : '' );
-		$last_updated = $importer_id ? get_post_meta( $importer_id, 'last_updated', true ) : '';
-		$next_sync    = $importer_id ? wp_next_scheduled( 'air_wp_sync_importer_' . $importer_id ) : '';
+		$status          = $forced_error ? 'error' : ( $importer_id ? get_post_meta( $importer_id, 'status', true ) : '' );
+		$last_updated    = $importer_id ? get_post_meta( $importer_id, 'last_updated', true ) : '';
+		$next_sync       = $importer_id ? wp_next_scheduled( 'air_wp_sync_importer_' . $importer_id ) : '';
 		$content_ids     = get_post_meta( $importer_id, 'content_ids', true );
 		$count_deleted   = get_post_meta( $importer_id, 'count_deleted', true );
 		$count_processed = get_post_meta( $importer_id, 'count_processed', true );
-		$latest_log_url = get_post_meta( $importer_id, 'latest_log_url', true );
-		
+		$latest_log_url  = get_post_meta( $importer_id, 'latest_log_url', true );
+
 		$last_error   = $forced_error ? $forced_error : ( $importer_id ? get_post_meta( $importer_id, 'last_error', true ) : '' );
 		$errors       = $importer_id ? get_post_meta( $importer_id, 'errors', true ) : array();
 		$status_class = '';
