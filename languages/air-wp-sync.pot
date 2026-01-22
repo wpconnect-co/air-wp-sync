@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-01-22T14:01:52+00:00\n"
+"POT-Creation-Date: 2026-01-22T14:43:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: air-wp-sync\n"
@@ -551,6 +551,7 @@ msgstr ""
 #: views/metabox-airtable-settings.php:16
 #: views/metabox-airtable-settings.php:44
 #: views/metabox-airtable-settings.php:63
+#: assets/js/metabox-mapping/main.js:2
 #: assets/src/metabox-mapping/src/App.js:40
 #: assets/src/metabox-mapping/src/App.js:45
 #: assets/src/metabox-mapping/src/MappingRow.js:43
@@ -739,248 +740,307 @@ msgstr ""
 msgid "Enables instant synchronization of your content. Using an Airtable automation, you can choose your own trigger and the connection will be updated as soon as the webhook url below is called."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:3
 msgid "+ Add Filter"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:4
 msgid "+ Add Filter Group"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:5
 msgid "Where"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:6
 msgid "And"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:7
 msgid "Or"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:8
 msgid "Conjunction"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:9
 msgid "Filter conditions can only be nested 3 levels deep"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:10
 msgid "Checked"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:12
 msgid "contains..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:13
 msgid "does not contain..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:14
 msgid "is..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:15
 msgid "is not..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:16
 msgid "is empty"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:17
 msgid "is not empty"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:18
 msgid "is within..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:19
 msgid "is before..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:20
 msgid "is after..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:21
 msgid "is on or before..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:22
 msgid "is on or after..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:23
 msgid "is any of..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:24
 msgid "is none of..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:25
 msgid "has any of..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:26
 msgid "has all of..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:27
 msgid "is exactly..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:28
 msgid "has none of..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:29
 msgid "filenames contain..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:30
 msgid "has file type..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:32
 msgid "Choose the field"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:33
 msgid "Choose the condition"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:34
 msgid "Set the value"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:36
 msgid "the past week"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:37
 msgid "the past month"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:38
 msgid "the past year"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:39
 msgid "the next week"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:40
 msgid "the next month"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:41
 msgid "the next year"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:42
 msgid "this calendar week"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:43
 msgid "this calendar month"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:44
 msgid "this calendar year"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:45
 msgid "the next number of days..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:46
 msgid "the past number of days..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:47
 msgid "exact date..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:48
 msgid "today"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:49
 msgid "tomorrow"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:50
 msgid "yesterday"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:51
 msgid "one week ago"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:52
 msgid "one week from now"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:53
 msgid "one month ago"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:54
 msgid "one month from now"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:55
 msgid "number of days ago..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:56
 msgid "number of days from now..."
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:59
 msgid "image"
 msgstr ""
 
+#: assets/js/filters/main.js:2
 #: assets/src/filters/src/resources/texts.js:60
 msgid "text"
 msgstr ""
 
+#: assets/js/metabox-mapping/main.js:2
 #: assets/src/metabox-mapping/src/App.js:38
 #: assets/src/metabox-mapping/src/MappingRow.js:105
 msgid "Airtable Field"
 msgstr ""
 
+#: assets/js/metabox-mapping/main.js:2
 #: assets/src/metabox-mapping/src/App.js:43
 #: assets/src/metabox-mapping/src/MappingRow.js:133
 msgid "Import As"
+msgstr ""
+
+#: assets/js/metabox-mapping/main.js:2
+#: assets/src/metabox-mapping/src/MappingRow.js:41
+msgid "Custom Field"
+msgstr ""
+
+#: assets/js/metabox-mapping/main.js:2
+#: assets/src/metabox-mapping/src/MappingRow.js:159
+msgid "Sort"
+msgstr ""
+
+#: assets/js/metabox-mapping/main.js:2
+#: assets/src/metabox-mapping/src/MappingRow.js:163
+msgid "Remove"
+msgstr ""
+
+#: assets/js/metabox-mapping/main.js:2
+#: assets/src/metabox-mapping/src/App.js:78
+msgid "+ Add Field"
 msgstr ""
 
 #: assets/src/metabox-mapping/src/App.js:60
 msgid "Click the <strong>+ Add Field</strong> button to create your first field."
 msgstr ""
 
-#: assets/src/metabox-mapping/src/App.js:78
-msgid "+ Add Field"
-msgstr ""
-
-#: assets/src/metabox-mapping/src/MappingRow.js:41
-msgid "Custom Field"
-msgstr ""
-
 #: assets/src/metabox-mapping/src/MappingRow.js:115
 msgid "Fields"
-msgstr ""
-
-#: assets/src/metabox-mapping/src/MappingRow.js:159
-msgid "Sort"
-msgstr ""
-
-#: assets/src/metabox-mapping/src/MappingRow.js:163
-msgid "Remove"
 msgstr ""
