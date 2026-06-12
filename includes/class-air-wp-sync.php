@@ -37,9 +37,11 @@ class Air_WP_Sync {
 
 		$this->load_importers();
 
+		$this->options = new Air_WP_Sync_Options();
+
 		// Admin
 		if ( is_admin() ) {
-			new Air_WP_Sync_Admin();
+			new Air_WP_Sync_Admin( $this->options );
 		}
 
 		// Initalize WP_CLI only in cli mode

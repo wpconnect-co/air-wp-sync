@@ -4,6 +4,7 @@ namespace Air_WP_Sync_Free;
 
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/class-air-wp-sync-admin-connections-list.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/class-air-wp-sync-admin-connection.php';
+require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/class-air-wp-sync-admin-page.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/metaboxes/class-air-wp-sync-metabox-field-mapping.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/metaboxes/class-air-wp-sync-metabox-global-settings.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/metaboxes/class-air-wp-sync-metabox-importer-settings.php';
@@ -16,8 +17,10 @@ require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/admin/metaboxes/class-air-wp-syn
 class Air_WP_Sync_Admin {
 	/**
 	 * Constructor
+	 *
+	 * @param Air_WP_Sync_Options $options Plugin settings.
 	 */
-	public function __construct() {
+	public function __construct( $options ) {
 
 		add_action( 'admin_menu', array( $this, 'add_menu' ) );
 		add_action( 'in_admin_header', array( $this, 'in_admin_header' ) );
@@ -29,6 +32,7 @@ class Air_WP_Sync_Admin {
 
 		new Air_WP_Sync_Admin_Connections_List();
 		new Air_WP_Sync_Admin_Connection();
+		new Air_WP_Sync_Admin_Page( $options );
 	}
 
 	/**
