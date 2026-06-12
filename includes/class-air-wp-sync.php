@@ -132,8 +132,6 @@ class Air_WP_Sync {
 	 */
 	public function init_services() {
 		$services = Air_WP_Sync_Services::get_instance();
-		$services->set( 'attachments_formatter', new Air_WP_Sync_Attachments_Formatter() );
-		$services->set( 'filters', new Air_WP_Sync_Filters() );
 		$services->set( 'options', new Air_WP_Sync_Options() );
 		do_action( 'airwpsync/init_services', $services );
 	}
