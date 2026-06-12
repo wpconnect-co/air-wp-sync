@@ -27,6 +27,7 @@ class Air_WP_Sync {
 	 * Init plugin
 	 */
 	public function init() {
+		$this->init_services();
 		$this->load_textdomain();
 		$this->setup();
 
@@ -119,6 +120,22 @@ class Air_WP_Sync {
 		<?php
 
 		delete_transient( 'airwpsync_deactivated_notice_id' );
+	}
+
+	/**
+	 * Init services.
+	 * Services are objects that can be shared across the plugin.
+	 * They are stored in a container and can be retrieved using the `get` method.
+	 *
+	 * @return void
+	 * @throws \Exception "{$dependency} not found".
+	 */
+	public function init_services() {
+		$services = Air_WP_Sync_Services::get_instance();
+		$services->set( 'attachments_formatter', new Air_WP_Sync_Attachments_Formatter() );
+		$services->set( 'filters', new Air_WP_Sync_Filters() );
+		$services->set( 'options', new Air_WP_Sync_Options() );
+		do_action( 'airwpsync/init_services', $services );
 	}
 
 	/**
