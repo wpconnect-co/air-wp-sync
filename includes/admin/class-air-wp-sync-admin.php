@@ -23,6 +23,7 @@ class Air_WP_Sync_Admin {
 		add_action( 'in_admin_header', array( $this, 'in_admin_header' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'register_styles_scripts' ) );
 		add_action( 'admin_notices', array( $this, 'add_notices' ) );
+		add_action( 'admin_print_footer_scripts', array( $this, 'admin_footer_scripts' ) );
 
 		add_filter( 'plugin_action_links_' . AIR_WP_SYNC_BASENAME, array( $this, 'plugin_action_links' ) );
 
@@ -56,6 +57,13 @@ class Air_WP_Sync_Admin {
 			apply_filters( 'airwpsync/manage_options_capability', 'manage_options' ),
 			'post-new.php?post_type=airwpsync-connection'
 		);
+		add_submenu_page(
+			'edit.php?post_type=airwpsync-connection',
+			__( 'Documentation', 'air-wp-sync' ),
+			__( 'Documentation', 'air-wp-sync' ),
+			apply_filters( 'airwpsync/manage_options_capability', 'manage_options' ),
+			'https://wpconnect.co/air-wp-sync-documentation'
+		);
 	}
 
 	/**
@@ -85,6 +93,22 @@ class Air_WP_Sync_Admin {
 				'upgrade' => '<a href="https://wpconnect.co/air-wp-sync-plugin/" target="_blank"><b>' . esc_html__( 'Upgrade to pro+ version', 'air-wp-sync' ) . '</b></a>',
 			)
 		);
+	}
+
+	/**
+	 * Adds target="_blank" to documentation link
+	 */
+	public function admin_footer_scripts() {
+		?>
+		<script>
+			document.addEventListener( 'DOMContentLoaded', function() {
+				const documentationLink = document.querySelector("#toplevel_page_edit-post_type-airwpsync-connection a[href^='https://wpconnect.co/air-wp-sync-documentation']");
+				if( documentationLink ){
+					documentationLink.setAttribute( 'target', '_blank' );
+				}
+			});
+		</script>
+		<?php
 	}
 
 	/**
