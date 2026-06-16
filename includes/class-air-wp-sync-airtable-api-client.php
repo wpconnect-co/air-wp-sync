@@ -25,7 +25,7 @@ class Air_WP_Sync_Airtable_Api_Client {
 	 */
 	public function __construct( $token ) {
 		$options              = Air_WP_Sync_Services::get_instance()->get( 'options' );
-		$this->token = $token;
+		$this->token          = $token;
 		$this->skip_cache     = defined( 'AIR_WP_SYNC_SKIP_API_CACHE' ) && AIR_WP_SYNC_SKIP_API_CACHE;
 		$this->cache_duration = ! empty( $options->get( 'cache_duration' ) ) ? (int) $options->get( 'cache_duration' ) : 15;
 	}
