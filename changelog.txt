@@ -1,6 +1,13 @@
 == Changelog ==
 === Air WP Sync - Airtable to WordPress ===
 
+= 2.9.0 =
+*Release Date: 30th June 2026*
+
+* Compatibility with WordPress 7.0
+* Improvement: Added settings page for cache duration option.
+* Improvement: Added documentation link in menu.
+
 = 2.8.0 =
 *Release Date: 10th Feb 2026*
 
