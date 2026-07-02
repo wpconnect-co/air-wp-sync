@@ -40,7 +40,6 @@ require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-abstract-desti
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-options.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-parsedown.php';
-require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-language-packs.php';
 
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-action-consumer.php';
 require_once AIR_WP_SYNC_PLUGIN_DIR . 'includes/class-air-wp-sync-importer-settings.php';
