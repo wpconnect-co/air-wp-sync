@@ -73,11 +73,13 @@
 
 .airwpsync-admin-header-wpco {
   display: block;
+  max-width: 105px;
 }
 
 .airwpsync-admin-header-wpco img {
-  width: auto;
   height: auto;
+  width: auto;
+  max-width: 100%;
 }
 
 .airwpsync-admin-header-link {
