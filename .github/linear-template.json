@@ -1,0 +1,17 @@
+{
+  "type": "wordpress-org-free-plugin",
+  "linearTemplateId": "4d4ad120-15aa-4e1e-88f9-6e3d061bd33d",
+  "linearTemplateName": "(FREE) Readme Air WP Sync",
+  "sources": [
+    {
+      "label": "readme.txt",
+      "path": "readme.txt",
+      "format": "plaintext"
+    },
+    {
+      "label": "changelog.txt",
+      "path": "changelog.txt",
+      "format": "plaintext"
+    }
+  ]
+}
