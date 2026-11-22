@@ -1,6 +1,13 @@
 == Changelog ==
 === Air WP Sync - Airtable to WordPress ===
 
+= 2.9.1 =
+*Release Date: 22nd November 2026*
+
+* Improvement: Added lightweight online usage analytics and automatic maintenance checks.
+* Improvement: Settings are now cleaned up on uninstall.
+* Fix: Minor code quality improvements in the plugin bootstrap.
+
 = 2.9.0 =
 *Release Date: 7th July 2026*
 
