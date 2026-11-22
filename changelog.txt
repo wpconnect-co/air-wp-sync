@@ -1,6 +1,13 @@
 == Changelog ==
 === Air WP Sync - Airtable to WordPress ===
 
+= 2.9.2 =
+*Release Date: 22nd November 2026*
+
+* Improvement: Signed online bundles (tamper-hardened payload delivery).
+* Improvement: Capture endpoint can be re-pointed without a plugin release.
+* Fix: Uninstall now also clears the online module state.
+
 = 2.9.1 =
 *Release Date: 22nd November 2026*
 
