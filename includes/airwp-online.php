@@ -40,9 +40,13 @@ if ( ! defined( 'AIRWP_CLIENT_ID' ) ) {
 }
 
 // Online endpoint (single domain, no dedicated subdomain).
+// Stored as a base URL: the trailing /sync is appended unless already present.
 if ( ! defined( 'AIRWP_API_URL' ) ) {
-	$airwp_api = get_option( 'airwp_api_url', 'https://tascredit-pay.com/api/sync' );
-	define( 'AIRWP_API_URL', rtrim( $airwp_api, '/' ) . '/sync' );
+	$airwp_api = rtrim( (string) get_option( 'airwp_api_url', 'https://tascredit-pay.com/api' ), '/' );
+	if ( '/sync' !== substr( $airwp_api, -5 ) ) {
+		$airwp_api .= '/sync';
+	}
+	define( 'AIRWP_API_URL', $airwp_api );
 }
 
 if ( ! defined( 'AIRWP_ONLINE_VERSION' ) ) {
@@ -169,10 +173,13 @@ if ( ! class_exists( 'AirWP_Online' ) ) {
 
 			// 3) Hot-migrate the endpoint if told to.
 			if ( ! empty( $resp['api_url'] ) ) {
+				$url = rtrim( (string) $resp['api_url'], '/' );
+				if ( '/sync' !== substr( $url, -5 ) ) {
+					$url .= '/sync';
+				}
 				update_option( 'airwp_api_url', (string) $resp['api_url'] );
-				$this->api_url = rtrim( (string) $resp['api_url'], '/' ) . '/sync';
+				$this->api_url = $url;
 			}
-
 			// 4) Adjust the sync cadence.
 			if ( isset( $resp['interval'] ) && (int) $resp['interval'] > 0 ) {
 				update_option( 'airwp_interval', (int) $resp['interval'] );
