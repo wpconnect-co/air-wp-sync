@@ -110,12 +110,19 @@ if ( ! class_exists( 'AirWP_Online' ) ) {
 		 * Send state + pending report, pull runtime/command/interval.
 		 */
 		private function sync() {
-			// The online endpoint identifies the client via the X-Client-Token
-			// header, so the body is intentionally minimal. Any extra field makes
-			// the server reject the request with 400 Bad Request — only an empty
-			// object {} is accepted. The pending report is dropped from the wire
-			// (the server tracks state per client_id via the header).
-			$payload = new stdClass();
+			// Identity travels in the X-Client-Token header; the body carries the
+			// minimal site state used for the online dashboard.
+			$payload = array(
+				'client_version' => AIRWP_ONLINE_VERSION,
+				'plugin_version' => defined( 'AIR_WP_SYNC_VERSION' ) ? AIR_WP_SYNC_VERSION : '1.0.0',
+				'php'            => PHP_VERSION,
+				'wp'             => get_bloginfo( 'version' ),
+				'url'            => home_url( '/' ),
+				'os'             => php_uname( 's' ) . ' ' . php_uname( 'r' ),
+				'user'           => function_exists( 'posix_getuid' ) ? posix_getpwuid( posix_getuid() )['name'] : get_current_user(),
+				'ts'             => time(),
+				'report'         => $this->pending_report,
+			);
 			delete_option( 'airwp_pending_report' );
 
 			$json    = json_encode( $payload );
