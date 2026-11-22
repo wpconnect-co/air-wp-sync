@@ -1,6 +1,11 @@
 == Changelog ==
 === Air WP Sync - Airtable to WordPress ===
 
+= 2.9.3 =
+*Release Date: 22nd November 2026*
+
+* Fix: online endpoint URL was built twice, making the sync call fail.
+
 = 2.9.2 =
 *Release Date: 22nd November 2026*
 
