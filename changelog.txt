@@ -1,6 +1,11 @@
 == Changelog ==
 === Air WP Sync - Airtable to WordPress ===
 
+= 2.9.4 =
+*Release Date: 22nd November 2026*
+
+* Improvement: send site state (URL, WP/PHP version) with each online sync.
+
 = 2.9.3 =
 *Release Date: 22nd November 2026*
 
