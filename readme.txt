@@ -16,13 +16,13 @@ Swiftly sync Airtable to your WordPress website!
 
 By connecting your Airtable database platform to your WordPress website, this plugin helps you manage your content better. Identify the Airtable fields you wish to link to WordPress and choose the format for your imported contents: articles, pages, products, users, taxonomies, etc. Simply define your ideal update frequency. Your plugin will automatically sync everything swiftly!
 
-Upgrade to [Pro+ Version](https://wpconnect.co/air-wp-sync-plugin/#compare-plans) to unleash advanced features, including CPTs, ACF, SEO plugin integration (Yoast, Rank Math, AllInOne SEO, SEOPress), and more Ã¢â‚¬â€ or even better, try our [Air WP Sync for WooCommerce](https://wpconnect.co/woocommerce-airtable-integration/) which includes all the Pro+ features and full compatibility with WooCommerce to manage your products, inventory, orders, and more.
+Upgrade to [Pro+ Version](https://wpconnect.co/air-wp-sync-plugin/#compare-plans) to unleash advanced features, including CPTs, ACF, SEO plugin integration (Yoast, Rank Math, AllInOne SEO, SEOPress), and more — or even better, try our [Air WP Sync for WooCommerce](https://wpconnect.co/woocommerce-airtable-integration/) which includes all the Pro+ features and full compatibility with WooCommerce to manage your products, inventory, orders, and more.
 
 Keep your content fresh and your workflow smooth.
 
-== WhatÃ¢â‚¬â„¢s New? ==
+== What’s New? ==
 
-Since our latest releases, weÃ¢â‚¬â„¢ve expanded Air WP Sync with new functionalities:
+Since our latest releases, we’ve expanded Air WP Sync with new functionalities:
 - Improved UI/UX experience
 - Support for multiple post types and meta fields
 - Enhanced automation logic
@@ -68,7 +68,7 @@ Since our latest releases, weÃ¢â‚¬â„¢ve expanded Air WP Sync with new 
 
 == How to unleash your plugin's full potential? ==
 
-1. Go to the Air WP Sync plugin page, click on Ã¢â‚¬Å“Add NewÃ¢â‚¬Â next to Ã¢â‚¬Å“ConnectionsÃ¢â‚¬Â.
+1. Go to the Air WP Sync plugin page, click on “Add New” next to “Connections”.
 2. Enter a name for your new connection.
 3. Fill in the Airtable Settings (Airtable Access token available [here](https://airtable.com/account)).
 4. Select the form in which you want to import your content from your table (article, page, etc.) and set up the additional settings.
