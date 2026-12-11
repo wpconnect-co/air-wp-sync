@@ -366,7 +366,6 @@ function airWpSyncSettingsHandler() {
                 fields: settingsHandler.fields(),
                 config: {
                     post_type: settingsHandler.config.post_type,
-                    post_type_slug: settingsHandler.config.post_type_slug,
                 },
                 localValidation: settingsHandler.localValidation && settingsHandler.localValidation['mapping'] ? settingsHandler.localValidation['mapping'] : {
                     errorMessages: [],

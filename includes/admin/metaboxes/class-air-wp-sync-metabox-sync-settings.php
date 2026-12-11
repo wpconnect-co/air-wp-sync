@@ -30,8 +30,6 @@ class Air_WP_Sync_Metabox_Sync_Settings {
 	 * Output metabox HTML
 	 */
 	public function display( $post ) {
-		$importer        = Air_WP_Sync_Helper::get_importer_by_id( $post->ID );
-		$webhook_url     = $importer ? get_rest_url( null, 'airwpsync/v1/import/' . $importer->infos()->get( 'hash' ) ) : null;
 		$sync_strategies = $this->get_sync_strategies();
 		$schedules       = $this->get_schedules();
 		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-sync.php';
@@ -64,11 +62,10 @@ class Air_WP_Sync_Metabox_Sync_Settings {
 
 		foreach ( $wp_schedules as $key => $schedule ) {
 			if ( in_array( $key, $whitelist, true ) || strpos( $key, 'airwpsync_' ) === 0 ) {
-				$enabled                            = $schedule['interval'] >= DAY_IN_SECONDS;
 				$schedules[ $schedule['interval'] ] = array(
 					'value'   => $key,
-					'label'   => $schedule['display'] . ( ! $enabled ? ' ' . __( '(Pro+ version)', 'airwpsync' ) : '' ),
-					'enabled' => $enabled,
+					'label'   => $schedule['display'],
+					'enabled' => true,
 				);
 			}
 		}

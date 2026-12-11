@@ -64,9 +64,6 @@ class Air_WP_Sync_Admin_Connections_List {
 						}
 					}
 				}
-				if ( 'instant' === $importer->config()->get( 'scheduled_sync.type' ) ) {
-					esc_html_e( 'Instant via Webhook', 'air-wp-sync' );
-				}
 				break;
 			case 'sync-date':
 				$last_updated = get_post_meta( $post_id, 'last_updated', true );
@@ -89,21 +86,6 @@ class Air_WP_Sync_Admin_Connections_List {
 	public function connection_row_actions( $actions, $post ) {
 		if ( 'airwpsync-connection' === $post->post_type ) {
 			unset( $actions['inline hide-if-no-js'] );
-
-			if ( isset( $actions['trash'] ) ) {
-				$importer = Air_WP_Sync_Helper::get_importer_by_id( $post->ID );
-				if ( $importer && $importer->config()->get( 'post_type' ) === 'custom' ) {
-					$title            = _draft_or_post_title();
-					$actions['trash'] = sprintf(
-						'<a href="%s" class="submitdelete" aria-label="%s" onclick="return confirm(\'%s\')">%s</a>',
-						get_delete_post_link( $post->ID ),
-						/* translators: %s: Post title. */
-						esc_attr( sprintf( __( 'Move &#8220;%s&#8221; to the Trash' ), $title ) ),
-						__( 'You have a Custom Post Type declared using this connection. Are you sure to delete it?', 'air-wp-sync' ),
-						_x( 'Trash', 'verb' )
-					);
-				}
-			}
 		}
 		return $actions;
 	}

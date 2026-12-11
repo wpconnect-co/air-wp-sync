@@ -25,7 +25,6 @@ class Air_WP_Sync_Post_Module extends Air_WP_Sync_Abstract_Module {
 		parent::__construct();
 
 		add_action( 'admin_enqueue_scripts', array( $this, 'register_styles_scripts' ) );
-		add_filter( 'airwpsync/get_l10n_strings', array( $this, 'add_l10n_strings' ) );
 		add_action( 'airwpsync/register_destination', array( $this, 'register_destinations' ) );
 		add_action( 'airwpsync/connections_list_type_column', array( $this, 'connections_list_type_column' ) );
 	}
@@ -55,32 +54,15 @@ class Air_WP_Sync_Post_Module extends Air_WP_Sync_Abstract_Module {
 	}
 
 	/**
-	 * Add module l10n strings
-	 */
-	public function add_l10n_strings( $l10n_strings ) {
-		return array_merge(
-			$l10n_strings,
-			array(
-				'deleteActionConfirmation'   => __( 'You have a Custom Post Type declared using this connection. Are you sure to delete it?', 'air-wp-sync' ),
-				'slugErrorMessage'           => __( 'Only lowercase alphanumeric characters, dashes, and underscores are allowed.', 'air-wp-sync' ),
-				'allowedCptSlugErrorMessage' => __( 'This slug is already in use, please choose another.', 'air-wp-sync' ),
-			)
-		);
-	}
-
-	/**
 	 * Render module settings
 	 */
 	public function render_settings( $post ) {
-		$importer     = Air_WP_Sync_Helper::get_importer_by_id( $post->ID );
-		$post_types   = array_filter(
-			Air_WP_Sync_Post_Helpers::get_post_types(),
-			function ( $post_type ) use ( $importer ) {
-				return ! $importer || ( $importer->config()->get( 'post_type' ) !== 'custom' || $importer->config()->get( 'post_type_name' ) !== $post_type['value'] );
-			}
-		);
-		$post_stati   = Air_WP_Sync_Post_Helpers::get_post_stati();
-		$post_authors = Air_WP_Sync_Post_Helpers::get_post_authors();
+		$importer                = Air_WP_Sync_Helper::get_importer_by_id( $post->ID );
+		$post_types              = Air_WP_Sync_Post_Helpers::get_post_types();
+		$post_stati              = Air_WP_Sync_Post_Helpers::get_post_stati();
+		$post_authors            = Air_WP_Sync_Post_Helpers::get_post_authors();
+		// Legacy connections created with the removed "Create new post type" option.
+		$legacy_custom_post_type = $importer && 'custom' === $importer->config()->get( 'post_type' );
 		include_once __DIR__ . '/views/settings.php';
 	}
 
@@ -113,16 +95,8 @@ class Air_WP_Sync_Post_Module extends Air_WP_Sync_Abstract_Module {
 	 */
 	public function get_extra_config() {
 		return array(
-			'reservedCptSlugs'   => $this->get_reserved_cpt_slugs(),
 			'featuresByPostType' => $this->get_features_by_post_type(),
 		);
-	}
-
-	/**
-	 * Get reserved CPT slugs
-	 */
-	protected function get_reserved_cpt_slugs() {
-		return array_values( get_post_types() );
 	}
 
 	/**
@@ -137,22 +111,6 @@ class Air_WP_Sync_Post_Module extends Air_WP_Sync_Abstract_Module {
 				$post_type['value']
 			);
 		}
-		// Default features for custom post type
-		$features['custom'] = array(
-			'post' => array(
-				'post_name',
-				'post_date',
-				'post_title',
-				'post_excerpt',
-				'post_content',
-				'post_author',
-				'post_status',
-			),
-			'meta' => array(
-				'_thumbnail_id',
-				'custom_field',
-			),
-		);
 		return $features;
 	}
 }

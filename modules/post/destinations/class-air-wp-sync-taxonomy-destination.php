@@ -70,11 +70,12 @@ class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination 
 	 * Get mapping fields
 	 */
 	protected function get_mapping_fields() {
-		$whitelist        = array( 'category', 'post_tag' );
-		$excluded         = array( 'link_category' );
+		$excluded         = array( 'link_category', 'wp_pattern_category' );
 		$taxonomies       = get_taxonomies(
 			array(
-				'show_ui' => 1,
+				'_builtin' => true,
+				'show_ui'  => true,
+				'public'   => true,
 			),
 			'objects'
 		);
@@ -82,11 +83,10 @@ class Air_WP_Sync_Taxonomy_Destination extends Air_WP_Sync_Abstract_Destination 
 
 		foreach ( $taxonomies as $taxonomy ) {
 			if ( ! in_array( $taxonomy->name, $excluded, true ) ) {
-				$enabled            = in_array( $taxonomy->name, $whitelist, true );
 				$taxonomy_options[] = array(
 					'value'             => $taxonomy->name,
-					'label'             => sprintf( '%s (%s)', $taxonomy->labels->singular_name, $taxonomy->name ) . ( ! $enabled ? ' ' . __( '(Pro+ version)', 'airwpsync' ) : '' ),
-					'enabled'           => $enabled,
+					'label'             => sprintf( '%s (%s)', $taxonomy->labels->singular_name, $taxonomy->name ),
+					'enabled'           => true,
 					'form_options'      => array(
 						array(
 							'name'  => 'split_comma_separated_string_into_terms',

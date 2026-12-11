@@ -7,15 +7,6 @@ namespace Air_WP_Sync_Free;
  */
 class Air_WP_Sync_Post_Importer extends Air_WP_Sync_Abstract_Importer {
 	/**
-	 * Init
-	 */
-	protected function init() {
-		if ( $this->config()->get( 'post_type' ) === 'custom' ) {
-			$this->register_post_type();
-		}
-	}
-
-	/**
 	 * @inheritDoc
 	 */
 	protected function load_settings( $importer_post_object ) {
@@ -37,35 +28,6 @@ class Air_WP_Sync_Post_Importer extends Air_WP_Sync_Abstract_Importer {
 					$this->config->get( 'mapping' )
 				)
 			);
-		}
-	}
-
-	/**
-	 * Register associated post type
-	 */
-	protected function register_post_type() {
-		$cpt_slug = sanitize_key( $this->config()->get( 'post_type_slug' ) );
-		$cpt_name = $this->config()->get( 'post_type_name' );
-
-		if ( $cpt_slug && $cpt_name ) {
-			$result = register_post_type(
-				$cpt_slug,
-				array(
-					'labels'   => array(
-						'name'          => $cpt_name,
-						'singular_name' => $cpt_name,
-					),
-					'public'   => true,
-					'supports' => array( 'title', 'editor', 'author', 'excerpt', 'thumbnail', 'custom-fields' ),
-					'rewrite'  => array(
-						'slug'       => $cpt_slug,
-						'with_front' => false,
-					),
-				)
-			);
-			if ( is_wp_error( $result ) ) {
-				$this->add_error( $result );
-			}
 		}
 	}
 
@@ -124,6 +86,11 @@ class Air_WP_Sync_Post_Importer extends Air_WP_Sync_Abstract_Importer {
 	 */
 	protected function import_record( $record, $post_id = null ) {
 		$this->log( sprintf( $post_id ? '- Update record %s' : '- Create record %s', $record->id ) );
+
+		// Legacy connections (post type "custom", no longer supported) or removed post types must not create posts of an unregistered type.
+		if ( ! post_type_exists( $this->get_post_type() ) ) {
+			throw new \Exception( __( 'The post type selected for this connection is not available. Please edit the connection and select an existing post type.', 'air-wp-sync' ) );
+		}
 
 		$record = apply_filters( 'airwpsync/import_record_data', $record, $this );
 		$fields = $this->get_mapped_fields( $record );
@@ -215,6 +182,6 @@ class Air_WP_Sync_Post_Importer extends Air_WP_Sync_Abstract_Importer {
 	 * Post Type getter
 	 */
 	public function get_post_type() {
-		return $this->config()->get( 'post_type' ) === 'custom' ? $this->config()->get( 'post_type_slug' ) : $this->config()->get( 'post_type' );
+		return $this->config()->get( 'post_type' );
 	}
 }

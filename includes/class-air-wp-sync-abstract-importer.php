@@ -466,7 +466,6 @@ abstract class Air_WP_Sync_Abstract_Importer {
 			'slug'     => $importer_post_object->post_name,
 			'title'    => $importer_post_object->post_title,
 			'modified' => $importer_post_object->post_modified_gmt,
-			'hash'     => wp_hash( $importer_post_object->ID ),
 		);
 
 		$this->infos = new Air_WP_Sync_Importer_Settings( $infos );

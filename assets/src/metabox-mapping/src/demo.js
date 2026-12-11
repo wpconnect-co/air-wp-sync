@@ -2,7 +2,6 @@ export default function demo(renderMetaboxMapping) {
 	const i18n = { __: string => string };
 	const config = {
 		post_type: 'post',
-		post_type_slug: '',
 	};
 	const defaultMappingOptions = {
 		"acf": {
@@ -1524,31 +1523,12 @@ export default function demo(renderMetaboxMapping) {
 				"_thumbnail_id"
 			],
 			"taxonomy": []
-		},
-		"custom": {
-			"post": [
-				"post_name",
-				"post_date",
-				"post_title",
-				"post_excerpt",
-				"post_content"
-			],
-			"meta": [
-				"_thumbnail_id",
-				"custom_field"
-			]
 		}
 	};
 	const isOptionAvailable = function (value) {
 		let available = false;
 
 		let postType = config.post_type;
-		if (postType === 'custom') {
-			const newPostType = config.post_type_slug;
-			if (newPostType && featuresByPostType.hasOwnProperty(newPostType)) {
-				postType = newPostType;
-			}
-		}
 
 		const group = value.substring(0, value.indexOf('::'));
 		const feature = value.substring(value.indexOf('::') + 2);
