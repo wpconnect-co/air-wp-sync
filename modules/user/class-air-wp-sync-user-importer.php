@@ -35,8 +35,8 @@ class Air_WP_Sync_User_Importer extends Air_WP_Sync_Abstract_Importer {
 
 		$count_deleted = 0;
 		foreach ( $users as $user_id ) {
-			// Never delete a user having a blacklisted role (Administrator by default).
-			if ( Air_WP_Sync_User_Helpers::user_has_blacklisted_role( $user_id, $this ) ) {
+			// Never delete a user having a protected role (Administrator by default).
+			if ( Air_WP_Sync_User_Helpers::user_has_protected_role( $user_id, $this ) ) {
 				$this->log( sprintf( '- Skip deletion of user %s: the user has a protected role', $user_id ), 'warning' );
 				continue;
 			}
@@ -54,8 +54,8 @@ class Air_WP_Sync_User_Importer extends Air_WP_Sync_Abstract_Importer {
 	protected function import_record( $record, $user_id = null ) {
 		$this->log( sprintf( $user_id ? '- Update record %s' : '- Create record %s', $record->id ) );
 
-		// Never update a user having a blacklisted role (Administrator by default).
-		if ( $user_id && Air_WP_Sync_User_Helpers::user_has_blacklisted_role( $user_id, $this ) ) {
+		// Never update a user having a protected role (Administrator by default).
+		if ( $user_id && Air_WP_Sync_User_Helpers::user_has_protected_role( $user_id, $this ) ) {
 			throw new \Exception( sprintf( 'Skip update of user %d: the user has a protected role', (int) $user_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Caught and logged by the importer, never displayed.
 		}
 
@@ -82,13 +82,13 @@ class Air_WP_Sync_User_Importer extends Air_WP_Sync_Abstract_Importer {
 			$user_data['locale'] = $this->config()->get( 'default_locale' );
 		}
 
-		// Never assign a blacklisted role (Administrator by default): the role is left untouched instead.
-		if ( ! empty( $user_data['role'] ) && Air_WP_Sync_User_Helpers::is_role_blacklisted( $user_data['role'], $this ) ) {
+		// Never assign a protected role (Administrator by default): the role is left untouched instead.
+		if ( ! empty( $user_data['role'] ) && Air_WP_Sync_User_Helpers::is_role_protected( $user_data['role'], $this ) ) {
 			$this->log( sprintf( '- Skip role assignment: the role "%s" is protected', $user_data['role'] ), 'warning' );
 			unset( $user_data['role'] );
 		}
-		// WordPress assigns the site default role to new users without role: make sure it is not a blacklisted one.
-		if ( ! $user_id && empty( $user_data['role'] ) && Air_WP_Sync_User_Helpers::is_role_blacklisted( get_option( 'default_role' ), $this ) ) {
+		// WordPress assigns the site default role to new users without role: make sure it is not a protected one.
+		if ( ! $user_id && empty( $user_data['role'] ) && Air_WP_Sync_User_Helpers::is_role_protected( get_option( 'default_role' ), $this ) ) {
 			throw new \Exception( 'Skip creation of user: no allowed role available (the site default role is protected)' ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Caught and logged by the importer, never displayed.
 		}
 

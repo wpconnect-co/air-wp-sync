@@ -59,7 +59,7 @@ class Air_WP_Sync_User_Module extends Air_WP_Sync_Abstract_Module {
 	 */
 	public function render_settings( $post ) {
 		$importer       = Air_WP_Sync_Helper::get_importer_by_id( $post->ID );
-		$role_blacklist = Air_WP_Sync_User_Helpers::get_role_blacklist( $importer ?: null );
+		$protected_roles = Air_WP_Sync_User_Helpers::get_protected_roles( $importer ?: null );
 		$roles          = get_editable_roles();
 		include_once __DIR__ . '/views/settings.php';
 	}

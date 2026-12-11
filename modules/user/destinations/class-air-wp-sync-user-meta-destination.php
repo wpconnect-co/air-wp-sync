@@ -46,8 +46,8 @@ class Air_WP_Sync_User_Meta_Destination extends Air_WP_Sync_Abstract_Destination
 			} elseif ( ! empty( $mapped_field['options']['name'] ) ) {
 				$key = $mapped_field['options']['name'];
 			}
-			// Roles and capabilities are stored as user meta: do not let a custom field bypass the role blacklist.
-			if ( ! empty( $key ) && preg_match( '/(capabilities|user_level)$/', $key ) && count( Air_WP_Sync_User_Helpers::get_role_blacklist( $importer ) ) > 0 ) {
+			// Roles and capabilities are stored as user meta: do not let a custom field bypass the protected roles.
+			if ( ! empty( $key ) && preg_match( '/(capabilities|user_level)$/', $key ) && count( Air_WP_Sync_User_Helpers::get_protected_roles( $importer ) ) > 0 ) {
 				$importer->log( sprintf( '- Skip custom field "%s": roles and capabilities cannot be set with a custom field', $key ), 'warning' );
 				continue;
 			}

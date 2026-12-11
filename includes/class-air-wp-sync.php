@@ -82,7 +82,7 @@ class Air_WP_Sync {
 	}
 
 	/**
-	 * 2.9.6: the Administrator role is now blacklisted for user connections.
+	 * 2.9.6: the Administrator role is now protected for user connections.
 	 * Existing user connections whose default role is Administrator are flagged, so they keep working.
 	 */
 	protected function upgrade_2_9_6() {

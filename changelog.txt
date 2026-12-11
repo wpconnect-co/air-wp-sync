@@ -6,7 +6,7 @@
 
 * Compatibility with WordPress 6.9 (now the minimum required version, with Action Scheduler 4.2.0)
 * Feature: All features are now available in the free version: multiple connections, all public built-in post types, post statuses and taxonomies, custom fields and shorter synchronization schedules
-* Feature: User connections can no longer assign the Administrator role, nor update or delete Administrator users. Use the `airwpsync/user_role_blacklist` filter to change this. Existing connections that already use the Administrator role keep working
+* Feature: User connections can no longer assign the Administrator role, nor update or delete Administrator users. Use the `airwpsync/user_sync_protected_roles` filter to change this. Existing connections that already use the Administrator role keep working
 * Improvement: Sync log files are now protected against direct access and downloaded securely from the connection screen
 * Improvement: External services (Airtable API) and source code are now documented in the readme
 * Improvement: Removed the "Create new post type" and "Instant via Webhook" placeholders
