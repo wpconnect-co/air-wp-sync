@@ -205,7 +205,12 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		$content_ids     = get_post_meta( $importer_id, 'content_ids', true );
 		$count_deleted   = get_post_meta( $importer_id, 'count_deleted', true );
 		$count_processed = get_post_meta( $importer_id, 'count_processed', true );
-		$latest_log_file = get_post_meta( $importer_id, 'latest_log_file', true );
+		$latest_log_file = $importer_id ? get_post_meta( $importer_id, 'latest_log_file', true ) : '';
+		// Connections that last ran before 2.9.6 have no "latest_log_file" meta yet: look for their latest log file.
+		if ( $importer_id && empty( $latest_log_file ) ) {
+			$importer        = Air_WP_Sync_Helper::get_importer_by_id( $importer_id );
+			$latest_log_file = $importer ? $importer->get_latest_log_file_name() : '';
+		}
 
 		$last_error   = $forced_error ? $forced_error : ( $importer_id ? get_post_meta( $importer_id, 'last_error', true ) : '' );
 		$errors       = $importer_id ? get_post_meta( $importer_id, 'errors', true ) : array();
