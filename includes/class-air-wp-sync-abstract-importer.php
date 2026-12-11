@@ -105,7 +105,7 @@ abstract class Air_WP_Sync_Abstract_Importer {
 	 */
 	public function run() {
 		if ( $this->get_run_id() ) {
-			return new WP_Error( 'air-wp-sync-run-error', __( 'A sync is already running.', 'air-wpsync' ) );
+			return new WP_Error( 'air-wp-sync-run-error', __( 'A sync is already running.', 'air-wp-sync' ) );
 		}
 
 		try {
@@ -321,7 +321,7 @@ abstract class Air_WP_Sync_Abstract_Importer {
 					$table_id = $this->config()->get( 'table' );
 					$record   = $this->get_api_client()->get_record( $base_id, $table_id, $record->id, array( 'returnFieldsByFieldId' => true ) );
 				} catch ( \Throwable $exception ) {
-					$this->log( sprintf( __( 'Could not refresh attachment URLs: %s', '' ), $exception->getMessage() ) );
+					$this->log( sprintf( 'Could not refresh attachment URLs: %s', $exception->getMessage() ) );
 				}
 			}
 		}

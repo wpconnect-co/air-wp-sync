@@ -53,19 +53,46 @@ class Air_WP_Sync_Metabox_Global_Settings {
 		include_once AIR_WP_SYNC_PLUGIN_DIR . 'views/metabox-airtable-settings.php';
 	}
 
-	public function get_airtable_bases() {
-		// Data check
-		if ( empty( $_POST['apiKey'] ) ) {
-			wp_die();
+	/**
+	 * Get a text value from the POST data. The nonce is verified by the AJAX handlers calling this method.
+	 *
+	 * @param string $key POST key.
+	 * @return string Sanitized value, or an empty string.
+	 */
+	protected function get_posted_text( $key ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( ! isset( $_POST[ $key ] ) || ! is_string( $_POST[ $key ] ) ) {
+			return '';
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		return sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
+	}
+
+	/**
+	 * Get a list of text values from the POST data (e.g. `search[]`). The nonce is verified by the AJAX handlers calling this method.
+	 *
+	 * @param string $key POST key.
+	 * @return string[] Sanitized values.
+	 */
+	protected function get_posted_text_list( $key ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( ! isset( $_POST[ $key ] ) || ! is_array( $_POST[ $key ] ) ) {
+			return array();
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		return array_values( array_filter( array_map( 'sanitize_text_field', array_filter( wp_unslash( $_POST[ $key ] ), 'is_string' ) ), 'strlen' ) );
+	}
+
+	public function get_airtable_bases() {
 		// Nonce check
 		check_ajax_referer( 'air-wp-sync-ajax', 'nonce' );
 		Air_WP_Sync_Helper::check_ajax_admin_user_access();
 
 		// Get data
-		$params  = array_merge( $_POST );
-		$params  = wp_unslash( $params );
-		$api_key = sanitize_text_field( $params['apiKey'] );
+		$api_key = $this->get_posted_text( 'apiKey' );
+		if ( '' === $api_key ) {
+			wp_die();
+		}
 
 		try {
 			$offset = null;
@@ -100,24 +127,20 @@ class Air_WP_Sync_Metabox_Global_Settings {
 	}
 
 	public function get_airtable_tables() {
-		// Data check
-		if ( empty( $_POST['apiKey'] ) || empty( $_POST['appId'] ) ) {
-			wp_die();
-		}
 		// Nonce check
 		check_ajax_referer( 'air-wp-sync-ajax', 'nonce' );
 		Air_WP_Sync_Helper::check_ajax_admin_user_access();
 
 		// Get data
-		$params  = array_merge( $_POST );
-		$params  = wp_unslash( $params );
-		$api_key = sanitize_text_field( $params['apiKey'] );
-		$app_id  = sanitize_text_field( $params['appId'] );
+		$api_key = $this->get_posted_text( 'apiKey' );
+		$app_id  = $this->get_posted_text( 'appId' );
+		if ( '' === $api_key || '' === $app_id ) {
+			wp_die();
+		}
 
-		$options = array();
-		try {
-			$options = json_decode( sanitize_text_field( $params['options'] ), true );
-		} catch ( \Exception $e ) {
+		$options = json_decode( $this->get_posted_text( 'options' ), true );
+		if ( ! is_array( $options ) ) {
+			$options = array();
 		}
 
 		try {
@@ -156,23 +179,20 @@ class Air_WP_Sync_Metabox_Global_Settings {
 	 * @return void
 	 */
 	public function get_airtable_table_users() {
-		// Data check.
-		if ( empty( $_POST['apiKey'] ) || empty( $_POST['appId'] ) || empty( $_POST['table'] ) || empty( $_POST['userFieldName'] ) || ( empty( $_POST['search'] ) && empty( $_POST['search[]'] ) ) ) {
-			wp_die();
-		}
 		// Nonce check.
 		check_ajax_referer( 'air-wp-sync-ajax', 'nonce' );
 		Air_WP_Sync_Helper::check_ajax_admin_user_access();
 
 		// Get data.
-		$params          = array_merge( $_POST );
-		$params          = wp_unslash( $params );
-		$api_key         = sanitize_text_field( $params['apiKey'] );
-		$app_id          = sanitize_text_field( $params['appId'] );
-		$table_id        = sanitize_text_field( $params['table'] );
-		$user_field_name = sanitize_text_field( $params['userFieldName'] );
-		$search          = sanitize_text_field( $params['search'] ?? '' );
-		$search_multi    = ! empty( $params['search[]'] ) ? array_map( 'sanitize_text_field', $params['search[]'] ) : array();
+		$api_key         = $this->get_posted_text( 'apiKey' );
+		$app_id          = $this->get_posted_text( 'appId' );
+		$table_id        = $this->get_posted_text( 'table' );
+		$user_field_name = $this->get_posted_text( 'userFieldName' );
+		$search          = $this->get_posted_text( 'search' );
+		$search_multi    = $this->get_posted_text_list( 'search' );
+		if ( '' === $api_key || '' === $app_id || '' === $table_id || '' === $user_field_name || ( '' === $search && empty( $search_multi ) ) ) {
+			wp_die();
+		}
 		try {
 			$client = new Air_WP_Sync_Airtable_Api_Client( $api_key );
 
@@ -231,23 +251,20 @@ class Air_WP_Sync_Metabox_Global_Settings {
 	 * @return void
 	 */
 	public function get_airtable_table_records() {
-		// Data check.
-		if ( empty( $_POST['apiKey'] ) || empty( $_POST['appId'] ) || empty( $_POST['table'] ) || empty( $_POST['recordFieldName'] ) || ( empty( $_POST['search'] ) && empty( $_POST['search[]'] ) ) ) {
-			wp_die();
-		}
 		// Nonce check.
 		check_ajax_referer( 'air-wp-sync-ajax', 'nonce' );
 		Air_WP_Sync_Helper::check_ajax_admin_user_access();
 
 		// Get data.
-		$params            = array_merge( $_POST );
-		$params            = wp_unslash( $params );
-		$api_key           = sanitize_text_field( $params['apiKey'] );
-		$app_id            = sanitize_text_field( $params['appId'] );
-		$table_id          = sanitize_text_field( $params['table'] );
-		$record_field_name = sanitize_text_field( $params['recordFieldName'] );
-		$search            = sanitize_text_field( $params['search'] ?? '' );
-		$search_multi      = ! empty( $params['search[]'] ) ? array_map( 'sanitize_text_field', $params['search[]'] ) : array();
+		$api_key           = $this->get_posted_text( 'apiKey' );
+		$app_id            = $this->get_posted_text( 'appId' );
+		$table_id          = $this->get_posted_text( 'table' );
+		$record_field_name = $this->get_posted_text( 'recordFieldName' );
+		$search            = $this->get_posted_text( 'search' );
+		$search_multi      = $this->get_posted_text_list( 'search' );
+		if ( '' === $api_key || '' === $app_id || '' === $table_id || '' === $record_field_name || ( '' === $search && empty( $search_multi ) ) ) {
+			wp_die();
+		}
 		try {
 			$client = new Air_WP_Sync_Airtable_Api_Client( $api_key );
 
@@ -326,22 +343,20 @@ class Air_WP_Sync_Metabox_Global_Settings {
 	}
 
 	public function check_formula_filter() {
-		// Data check
-		if ( empty( $_POST['apiKey'] ) || empty( $_POST['appId'] ) || empty( $_POST['table'] ) ) {
-			wp_die();
-		}
 		// Nonce check
 		check_ajax_referer( 'air-wp-sync-ajax', 'nonce' );
 		Air_WP_Sync_Helper::check_ajax_admin_user_access();
 
 		// Get data
-		$params         = array_merge( $_POST );
-		$params         = wp_unslash( $params );
-		$api_key        = sanitize_text_field( $params['apiKey'] );
-		$app_id         = sanitize_text_field( $params['appId'] );
-		$table          = sanitize_text_field( $params['table'] );
-		$view           = sanitize_text_field( $params['view'] ?? '' );
-		$formula_filter = sanitize_text_field( $params['formulaFilter'] ?? '' );
+		$api_key        = $this->get_posted_text( 'apiKey' );
+		$app_id         = $this->get_posted_text( 'appId' );
+		$table          = $this->get_posted_text( 'table' );
+		$view           = $this->get_posted_text( 'view' );
+		$formula_filter = $this->get_posted_text( 'formulaFilter' );
+		if ( '' === $api_key || '' === $app_id || '' === $table ) {
+			wp_die();
+		}
+		$nonce = wp_create_nonce( 'air-wp-sync-ajax' );
 
 		$options = array();
 		if ( ! empty( $view ) ) {
@@ -357,8 +372,6 @@ class Air_WP_Sync_Metabox_Global_Settings {
 				)
 			);
 		}
-
-		$nonce = wp_create_nonce( 'air-wp-sync-ajax' );
 
 		try {
 			$client  = new Air_WP_Sync_Airtable_Api_Client( $api_key );

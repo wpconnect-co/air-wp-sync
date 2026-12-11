@@ -70,8 +70,11 @@ class Air_WP_Sync_Link_To_Another_Record_Source {
 							'type'       => 'airwpsyncProxyRecordLinks|' . $other_record_field->type,
 							'proxy_type' => $other_record_field->type,
 							'id'         => '__rel__' . $field->id . '|__proxy__|' . $other_record_field->id,
-							// Translators: %s the field name.
-							'name'       => sprintf( __( '[All records] %s' ), $other_record_field->name ),
+							'name'       => sprintf(
+								/* translators: %s: name of an Airtable field */
+								__( '[All records] %s', 'air-wp-sync' ),
+								$other_record_field->name
+							),
 							'group'      => '→ ' . $field->name,
 						);
 					}

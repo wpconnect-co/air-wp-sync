@@ -50,7 +50,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		check_ajax_referer( 'air-wp-sync-trigger-update', 'nonce' );
 		Air_WP_Sync_Helper::check_ajax_admin_user_access();
 
-		$importer_id = (int) $_POST['importer'] ?? 0;
+		$importer_id = isset( $_POST['importer'] ) ? absint( wp_unslash( $_POST['importer'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above.
 
 		try {
 			$importer = Air_WP_Sync_Helper::get_importer_by_id( $importer_id );
@@ -89,7 +89,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		check_ajax_referer( 'air-wp-sync-trigger-update', 'nonce' );
 		Air_WP_Sync_Helper::check_ajax_admin_user_access();
 
-		$importer_id = (int) $_POST['importer'] ?? 0;
+		$importer_id = isset( $_POST['importer'] ) ? absint( wp_unslash( $_POST['importer'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above.
 
 		try {
 			$importer = Air_WP_Sync_Helper::get_importer_by_id( $importer_id );
@@ -167,7 +167,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		check_ajax_referer( 'air-wp-sync-trigger-update', 'nonce' );
 		Air_WP_Sync_Helper::check_ajax_admin_user_access();
 
-		$importer_id = (int) $_POST['importer'] ?? 0;
+		$importer_id = isset( $_POST['importer'] ) ? absint( wp_unslash( $_POST['importer'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above.
 
 		try {
 			$importer = Air_WP_Sync_Helper::get_importer_by_id( $importer_id );

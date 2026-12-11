@@ -62,7 +62,8 @@ class Air_WP_Sync_Admin_Page {
 	 * Update settings based on form submission
 	 */
 	protected function maybe_update_settings() {
-		if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( $_POST['_wpnonce'], 'air-wp-sync-settings-form' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'air-wp-sync-settings-form' ) ) {
 			return;
 		}
 
@@ -74,7 +75,7 @@ class Air_WP_Sync_Admin_Page {
 		}
 
 		if ( isset( $_POST['air-wp-sync-settings-update'] ) ) {
-			$cache_duration = ! empty( $_POST['cache_duration'] ) ? max( 2, (int) $_POST['cache_duration'] ) : 15;
+			$cache_duration = ! empty( $_POST['cache_duration'] ) ? max( 2, absint( wp_unslash( $_POST['cache_duration'] ) ) ) : 15;
 			$this->options->set( 'cache_duration', $cache_duration );
 
 			// Save options.

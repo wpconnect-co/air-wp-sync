@@ -65,10 +65,10 @@ if ( ! defined( 'WPINC' ) ) {
 			</tr>
 	<?php endif; ?>
 	<tr valign="top">
-		<th scope="row"><?php _e( 'Send User Notification', 'air-wp-sync' ); ?></th>
+		<th scope="row"><?php esc_html_e( 'Send User Notification', 'air-wp-sync' ); ?></th>
 		<td>
 			<input type="checkbox" name="airwpsync::send_user_notification" id="send_user_notification" x-model="config.send_user_notification" value="1" />
-			<label for="send_user_notification"><?php _e( 'Send the new user an email about their account.' ); ?></label>
+			<label for="send_user_notification"><?php esc_html_e( 'Send the new user an email about their account.', 'air-wp-sync' ); ?></label>
 		</td>
 	</tr>
 </table>
