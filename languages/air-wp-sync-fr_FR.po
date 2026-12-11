@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WP connect - air-wp-sync\n"
 "Report-Msgid-Bugs-To: https://wpconnect.freshdesk.com/\n"
-"POT-Creation-Date: 2026-07-03T07:22:27+00:00\n"
+"POT-Creation-Date: 2026-12-11T11:39:42+00:00\n"
 "PO-Revision-Date: 2026-07-03 09:22+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16,75 +16,77 @@ msgstr ""
 "X-Generator: Poedit 3.9\n"
 
 #. Plugin Name of the plugin
-#: air-wp-sync.php
+#: air-wp-sync.php:3
 msgid "Air WP Sync - Airtable to WordPress"
 msgstr "Air WP Sync - Airtable to WordPress"
 
 #. Plugin URI of the plugin
-#: air-wp-sync.php
+#: air-wp-sync.php:4
 msgid "https://wpconnect.co/air-wp-sync-plugin/"
 msgstr "https://wpconnect.co/air-wp-sync-plugin/"
 
 #. Description of the plugin
-#: air-wp-sync.php
+#: air-wp-sync.php:5
 msgid "Swiftly sync Airtable to your WordPress website!"
 msgstr "Synchronisez rapidement Airtable avec votre site WordPress !"
 
 #. Author of the plugin
-#: air-wp-sync.php
+#: air-wp-sync.php:9
 msgid "WP connect"
 msgstr "WP connect"
 
 #. Author URI of the plugin
-#: air-wp-sync.php
+#: air-wp-sync.php:10
 msgid "https://wpconnect.co/"
 msgstr "https://wpconnect.co/"
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:46
+#: includes/admin/class-air-wp-sync-admin-connection.php:37
 msgid "Error:"
 msgstr "Erreur :"
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:46
+#: includes/admin/class-air-wp-sync-admin-connection.php:37
 msgid "One or more fields have an error. Please check and try again."
 msgstr ""
 "Un ou plusieurs champs comportent une erreur. Veuillez vérifier et essayer à "
 "nouveau."
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:175
+#: includes/admin/class-air-wp-sync-admin-connection.php:148
 msgid "Back to list"
 msgstr "Retour à la liste"
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:182
-#: includes/admin/class-air-wp-sync-admin-connection.php:183
+#: includes/admin/class-air-wp-sync-admin-connection.php:155
+#: includes/admin/class-air-wp-sync-admin-connection.php:156
 msgid "Connection updated."
 msgstr "Connexion mise à jour."
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:184
+#: includes/admin/class-air-wp-sync-admin-connection.php:157
 msgid "Connection published."
 msgstr "Connexion publiée."
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:185
+#: includes/admin/class-air-wp-sync-admin-connection.php:158
 msgid "Connection saved."
 msgstr "Connexion sauvegardée."
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:186
+#: includes/admin/class-air-wp-sync-admin-connection.php:159
 msgid "Connection draft updated."
 msgstr "Brouillon de connexion mis à jour."
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:205
+#: includes/admin/class-air-wp-sync-admin-connection.php:178
+#, php-format
 msgid "%s connection updated."
 msgid_plural "%s connections updated."
 msgstr[0] "%s connexion mise à jour."
 msgstr[1] "%s connexions mises à jour."
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:206
+#: includes/admin/class-air-wp-sync-admin-connection.php:179
 msgid "1 connection not updated, somebody is editing it."
 msgstr ""
 "Une connexion n’a pas été mise à jour, quelqu’un est en train de la modifier."
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:208
+#: includes/admin/class-air-wp-sync-admin-connection.php:181
+#, php-format
 msgid "%s connection not updated, somebody is editing it."
 msgid_plural "%s connections not updated, somebody is editing them."
 msgstr[0] ""
@@ -93,72 +95,63 @@ msgstr[1] ""
 "%s connexions non mises à jour, quelqu’un est en train de les modifier."
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:210
+#: includes/admin/class-air-wp-sync-admin-connection.php:183
+#, php-format
 msgid "%s connection permanently deleted."
 msgid_plural "%s connections permanently deleted."
 msgstr[0] "%s connexion définitivement supprimée."
 msgstr[1] "%s connexions définitivement supprimées."
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:212
+#: includes/admin/class-air-wp-sync-admin-connection.php:185
+#, php-format
 msgid "%s connection moved to the Trash."
 msgid_plural "%s connections moved to the Trash."
 msgstr[0] "%s connexion déplacée dans la corbeille."
 msgstr[1] "%s connexions déplacées dans la corbeille."
 
 #. translators: %s: Number of connections.
-#: includes/admin/class-air-wp-sync-admin-connection.php:214
+#: includes/admin/class-air-wp-sync-admin-connection.php:187
+#, php-format
 msgid "%s connection restored from the Trash."
 msgid_plural "%s connections restored from the Trash."
 msgstr[0] "%s connexion restaurée à partir de la corbeille."
 msgstr[1] "%s connexions restaurées à partir de la corbeille."
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:251
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:70
+#: includes/admin/class-air-wp-sync-admin-connection.php:224
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:72
 msgid "In progress..."
 msgstr "En cours…"
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:252
+#: includes/admin/class-air-wp-sync-admin-connection.php:225
 msgid "Canceling..."
 msgstr "Annulation…"
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:253
+#: includes/admin/class-air-wp-sync-admin-connection.php:226
 msgid "You have unsaved changes."
 msgstr "Vous avez des modifications non enregistrées."
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:254
+#: includes/admin/class-air-wp-sync-admin-connection.php:227
 msgid "This field is required"
 msgstr "Ce champ est requis"
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:255
+#: includes/admin/class-air-wp-sync-admin-connection.php:228
 msgid "Please select an option in the \"Import As\" column for all mappings"
 msgstr ""
 "Veuillez sélectionner une option dans la colonne \"Importer en tant que\" "
 "pour tous les mappages"
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:256
+#: includes/admin/class-air-wp-sync-admin-connection.php:229
 msgid "\"Custom Field\" fields can't be empty."
 msgstr "Les champs \"Champ personnalisé\" ne peuvent pas être vides."
 
-#: includes/admin/class-air-wp-sync-admin-connection.php:257
+#: includes/admin/class-air-wp-sync-admin-connection.php:230
 msgid ""
 "The base you have previously selected is not available anymore, please check "
 "your Airtable token access"
 msgstr ""
 "La base que vous avez sélectionnée précédemment n'est plus disponible, "
 "veuillez vérifier l'accès à votre token Airtable"
-
-#: includes/admin/class-air-wp-sync-admin-connection.php:288
-msgid ""
-"Thank you for using the Free Version of our plugin! You already have an "
-"active connection. To be able to create as many active connections as you "
-"want, <a href=\"https://wpconnect.co/air-wp-sync-plugin/#compare-plans\" "
-"target=\"_blank\">Upgrade to Pro+ Version</a>."
-msgstr ""
-"Merci d'utiliser la version gratuite de notre plugin ! Vous disposez déjà "
-"d'une connexion active. Pour pouvoir créer autant de connexions actives que "
-"vous le souhaitez, <a href=\"https://wpconnect.co/air-wp-sync-plugin/"
-"#compare-plans\" target=\"_blank\">passez à la version Pro+</a>."
 
 #: includes/admin/class-air-wp-sync-admin-connections-list.php:25
 msgid "Last Modified On"
@@ -179,6 +172,7 @@ msgstr "Déclencheur"
 
 #. Translators: %s Importer's module name (like "Post", "User")
 #: includes/admin/class-air-wp-sync-admin-connections-list.php:49
+#, php-format
 msgid "%s Importer"
 msgstr "Outil dʼImportation %s"
 
@@ -192,35 +186,22 @@ msgstr "Manuel uniquement"
 msgid "Recurring"
 msgstr "Récurrent"
 
-#: includes/admin/class-air-wp-sync-admin-connections-list.php:68
-msgid "Instant via Webhook"
-msgstr "Instantané via un crochet web"
-
-#: includes/admin/class-air-wp-sync-admin-connections-list.php:102
-#: modules/post/class-air-wp-sync-post-module.php:64
-msgid ""
-"You have a Custom Post Type declared using this connection. Are you sure to "
-"delete it?"
-msgstr ""
-"Vous avez un type de publication personnalisé utilisant cette connexion. "
-"Confirmez-vous de vouloir la supprimer ?"
-
 #: includes/admin/class-air-wp-sync-admin-page.php:44
 #: includes/admin/class-air-wp-sync-admin-page.php:45
 #: views/settings-page.php:20
 msgid "Settings"
 msgstr "Réglages"
 
-#: includes/admin/class-air-wp-sync-admin-page.php:73
+#: includes/admin/class-air-wp-sync-admin-page.php:74
 msgid "Table cache cleared!"
 msgstr "Le cache des tables a été vidé !"
 
-#: includes/admin/class-air-wp-sync-admin-page.php:82
+#: includes/admin/class-air-wp-sync-admin-page.php:83
 msgid "Settings saved!"
 msgstr "Réglages sauvegardés !"
 
 #: includes/admin/class-air-wp-sync-admin.php:43
-#: includes/admin/class-air-wp-sync-admin.php:44 views/header.php:13
+#: includes/admin/class-air-wp-sync-admin.php:44 views/header.php:12
 msgid "Air WP Sync"
 msgstr "Air WP Sync"
 
@@ -231,7 +212,7 @@ msgstr "Toutes les connexions"
 
 #: includes/admin/class-air-wp-sync-admin.php:59
 #: includes/admin/class-air-wp-sync-admin.php:60
-#: includes/class-air-wp-sync.php:188
+#: includes/class-air-wp-sync.php:227
 msgid "Add New"
 msgstr "Ajouter un nouveau"
 
@@ -246,6 +227,7 @@ msgstr "Mise à niveau vers la version Pro+"
 
 #. translators: %s = list of connections using deprecated API keys
 #: includes/admin/class-air-wp-sync-admin.php:139
+#, php-format
 msgid ""
 "<strong>Air WP Sync:</strong> The following connections use API Keys that "
 "will be deprecated. To benefit from all the features of our plugin in a more "
@@ -274,7 +256,8 @@ msgid "Airtable Settings"
 msgstr "Réglages Airtable"
 
 #. translators: %1$s = access token creation URL
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-global-settings.php:76
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-global-settings.php:103
+#, php-format
 msgid ""
 "This looks like a user API key that is now deprecated. Please replace it "
 "with a <a href=\"%1$s\" target=\"_blank\">personal access token</a>."
@@ -282,33 +265,34 @@ msgstr ""
 "Les clés d’API sont obsolètes. Veuillez les remplacer par <a href=\"%1$s\" "
 "target=\"_blank\">un jeton d’accès personnel</a>."
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-global-settings.php:356
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-global-settings.php:371
 msgid "No formula to check"
 msgstr "Aucune formule à vérifier"
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:27
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:28
 msgid "Actions"
 msgstr "Actions"
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:77
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:155
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:79
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:157
 msgid "Finished with errors."
 msgstr "Terminé avec des erreurs."
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:136
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:138
 msgid "Finished!"
 msgstr "Terminé !"
 
 #. translators: %s = progress percentage
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:147
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:149
+#, php-format
 msgid "In progress... %s"
 msgstr "En cours… %s"
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:182
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:184
 msgid "Canceled."
 msgstr "Annulé(e)."
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:189
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-import-infos.php:191
 msgid "Could not cancel import."
 msgstr "Impossible d’annuler l’importation."
 
@@ -320,17 +304,21 @@ msgstr "Importer sous..."
 msgid "Sync Settings"
 msgstr "Réglages de synchronisation"
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-sync-settings.php:45
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-sync-settings.php:43
 msgid "Add, Update & Delete"
 msgstr "Ajouter, mettre à jour et supprimer"
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-sync-settings.php:46
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-sync-settings.php:44
 msgid "Add & Update"
 msgstr "Ajouter et mettre à jour"
 
-#: includes/admin/metaboxes/class-air-wp-sync-metabox-sync-settings.php:47
+#: includes/admin/metaboxes/class-air-wp-sync-metabox-sync-settings.php:45
 msgid "Add"
 msgstr "Ajouter"
+
+#: includes/class-air-wp-sync-abstract-importer.php:108
+msgid "A sync is already running."
+msgstr "Une synchronisation est déjà en cours."
 
 #: includes/class-air-wp-sync-filters.php:73
 #: includes/sources/class-air-wp-sync-barcode-source.php:27
@@ -343,11 +331,16 @@ msgstr "Valeur"
 msgid "Name"
 msgstr "Nom"
 
-#: includes/class-air-wp-sync-helper.php:189
+#: includes/class-air-wp-sync-helper.php:225
+#: includes/class-air-wp-sync-helper.php:257
 msgid "Unauthorized"
 msgstr "Non autorisé"
 
-#: includes/class-air-wp-sync.php:111
+#: includes/class-air-wp-sync-helper.php:233
+msgid "Log file not found."
+msgstr "Fichier de log introuvable."
+
+#: includes/class-air-wp-sync.php:150
 msgid ""
 "Multiple Air WP Sync plugins should not be active at the same time. We've "
 "automatically deactivated Air WP Sync."
@@ -355,7 +348,7 @@ msgstr ""
 "Plusieurs extensions Air WP Sync ne doivent pas être actives en même temps. "
 "Nous avons automatiquement désactivé Air WP Sync."
 
-#: includes/class-air-wp-sync.php:113
+#: includes/class-air-wp-sync.php:152
 msgid ""
 "Multiple Air WP Sync plugins should not be active at the same time. We've "
 "automatically deactivated all other Air WP Sync plugins."
@@ -363,51 +356,51 @@ msgstr ""
 "Plusieurs extensions Air WP Sync ne doivent pas être actives en même temps. "
 "Nous avons automatiquement désactivé les autres extensions Air WP Sync."
 
-#: includes/class-air-wp-sync.php:155
+#: includes/class-air-wp-sync.php:194
 msgid "Every 5 minutes"
 msgstr "Toutes les 5 minutes"
 
-#: includes/class-air-wp-sync.php:159
+#: includes/class-air-wp-sync.php:198
 msgid "Every 10 minutes"
 msgstr "Toutes les 10 minutes"
 
-#: includes/class-air-wp-sync.php:163
+#: includes/class-air-wp-sync.php:202
 msgid "Every 30 minutes"
 msgstr "Toutes les 30 minutes"
 
-#: includes/class-air-wp-sync.php:186
+#: includes/class-air-wp-sync.php:225
 msgid "Connections"
 msgstr "Connexions"
 
-#: includes/class-air-wp-sync.php:187
+#: includes/class-air-wp-sync.php:226
 msgid "Connection"
 msgstr "Connexion"
 
-#: includes/class-air-wp-sync.php:189
+#: includes/class-air-wp-sync.php:228
 msgid "Add New Connection"
 msgstr "Ajouter une nouvelle connexion"
 
-#: includes/class-air-wp-sync.php:190
+#: includes/class-air-wp-sync.php:229
 msgid "Edit Connection"
 msgstr "Modifier la connexion"
 
-#: includes/class-air-wp-sync.php:191
+#: includes/class-air-wp-sync.php:230
 msgid "New Connection"
 msgstr "Nouvelle connexion"
 
-#: includes/class-air-wp-sync.php:192
+#: includes/class-air-wp-sync.php:231
 msgid "View Connection"
 msgstr "Voir la connexion"
 
-#: includes/class-air-wp-sync.php:193
+#: includes/class-air-wp-sync.php:232
 msgid "Search Connections"
 msgstr "Rechercher des connexions"
 
-#: includes/class-air-wp-sync.php:194
+#: includes/class-air-wp-sync.php:233
 msgid "No Connections found"
 msgstr "Aucune connexion trouvée"
 
-#: includes/class-air-wp-sync.php:195
+#: includes/class-air-wp-sync.php:234
 msgid "No Connections found in Trash"
 msgstr "Aucune connexion trouvée dans la corbeille"
 
@@ -424,24 +417,23 @@ msgstr "ID"
 msgid "Email"
 msgstr "E-mail"
 
-#: modules/post/class-air-wp-sync-post-helpers.php:82
-msgid "Create new post type... (Pro+ version)"
-msgstr "Créer un nouveau type de publication... (Version Pro+)"
+#. translators: %s: name of an Airtable field
+#: includes/sources/class-air-wp-sync-link-to-another-record-source.php:75
+#, php-format
+msgid "[All records] %s"
+msgstr "[Tous les enregistrements] %s"
 
-#: modules/post/class-air-wp-sync-post-module.php:39
+#: modules/post/class-air-wp-sync-post-importer.php:92
+msgid ""
+"The post type selected for this connection is not available. Please edit the "
+"connection and select an existing post type."
+msgstr ""
+"Le type de contenu sélectionné pour cette connexion n’est pas disponible. "
+"Veuillez modifier la connexion et sélectionner un type de contenu existant."
+
+#: modules/post/class-air-wp-sync-post-module.php:38
 msgid "Importing as: "
 msgstr "Importer en tant que : "
-
-#: modules/post/class-air-wp-sync-post-module.php:65
-msgid ""
-"Only lowercase alphanumeric characters, dashes, and underscores are allowed."
-msgstr ""
-"Seuls les caractères alphanumériques en minuscules, les tirets et les traits "
-"de soulignement sont autorisés."
-
-#: modules/post/class-air-wp-sync-post-module.php:66
-msgid "This slug is already in use, please choose another."
-msgstr "Ce slug est déjà utilisé, veuillez en choisir un autre."
 
 #: modules/post/destinations/class-air-wp-sync-post-destination.php:125
 msgid "Post"
@@ -485,8 +477,10 @@ msgid "Featured Image"
 msgstr "Image mise en avant"
 
 #: modules/post/destinations/class-air-wp-sync-post-meta-destination.php:96
-msgid "Custom Field... (Pro+ version)"
-msgstr "Champ personnalisé... (version Pro+)"
+#: modules/term/destinations/class-air-wp-sync-term-meta-destination.php:104
+#: modules/user/destinations/class-air-wp-sync-user-meta-destination.php:77
+msgid "Custom Field..."
+msgstr "Champ personnalisé…"
 
 #: modules/post/destinations/class-air-wp-sync-taxonomy-destination.php:64
 msgid "Taxonomies"
@@ -500,11 +494,25 @@ msgstr "Découper la chaîne de caractères séparée par des virgules en termes
 msgid "Post Type"
 msgstr "Type de publication"
 
+#: modules/post/views/settings.php:17
+msgid "Select a post type..."
+msgstr "Sélectionnez un type de contenu..."
+
 #: modules/post/views/settings.php:24
+msgid ""
+"This connection was set up to create a new post type, which is no longer "
+"supported. Please select an existing post type, otherwise the "
+"synchronization will fail."
+msgstr ""
+"Cette connexion a été configurée pour créer un nouveau type de contenu, ce "
+"qui n’est plus pris en charge. Veuillez sélectionner un type de contenu "
+"existant, sinon la synchronisation échouera."
+
+#: modules/post/views/settings.php:30
 msgid "Default Post Status"
 msgstr "État par défaut de la publication"
 
-#: modules/post/views/settings.php:36
+#: modules/post/views/settings.php:42
 msgid "Default Post Author"
 msgstr "Auteur/Autrice par défaut des articles"
 
@@ -536,21 +544,16 @@ msgstr "Parent (par ID)"
 msgid "Parent (by name)"
 msgstr "Parent (par nom)"
 
-#: modules/term/destinations/class-air-wp-sync-term-meta-destination.php:104
-#: modules/user/destinations/class-air-wp-sync-user-meta-destination.php:72
-msgid "Custom Field..."
-msgstr "Champ personnalisé…"
-
 #: modules/term/views/settings.php:18
 msgid "Default taxonomy"
 msgstr "Taxonomie par défaut"
 
-#: modules/user/class-air-wp-sync-user-module.php:50
+#: modules/user/class-air-wp-sync-user-module.php:51
 msgid "It is mandatory to map the user e-mail address."
 msgstr ""
 "Il est obligatoire de mapper l’adresse e-mail de l’utilisateur/utilisatrice."
 
-#: modules/user/class-air-wp-sync-user-module.php:51
+#: modules/user/class-air-wp-sync-user-module.php:52
 msgid "It is mandatory to map the Username field."
 msgstr "Il est obligatoire de mapper le champ identifiant."
 
@@ -604,15 +607,29 @@ msgstr "Date d’inscription"
 msgid "Default role"
 msgstr "Rôle par défaut"
 
-#: modules/user/views/settings.php:29
+#. translators: %s: name of a WordPress filter, wrapped in a <code> tag.
+#: modules/user/views/settings.php:28
+#, php-format
+msgid ""
+"Since version 2.9.6, users can no longer be created or updated with the "
+"Administrator role. To allow it, use the %s filter."
+msgstr ""
+"Depuis la version 2.9.6, les utilisateurs ne peuvent plus être créés ou mis "
+"à jour avec le rôle Administrateur. Pour l’autoriser, utilisez le filtre %s."
+
+#: modules/user/views/settings.php:44
 msgid "Language"
 msgstr "Langue"
 
-#: modules/user/views/settings.php:53
+#: modules/user/views/settings.php:68
 msgid "Send User Notification"
 msgstr "Envoyer une notification à l’utilisateur/utilisatrice"
 
-#: views/header.php:18
+#: modules/user/views/settings.php:71
+msgid "Send the new user an email about their account."
+msgstr "Envoyer au nouvel utilisateur un e-mail à propos de son compte."
+
+#: views/header.php:17
 msgid "👋 Want more features? <strong>Upgrade to Pro+ version</strong>! 🚀"
 msgstr ""
 "👋 Vous souhaitez plus de fonctionnalités? <strong>Passer à la version Pro+</"
@@ -767,20 +784,23 @@ msgstr "Dernière synchronisation"
 
 #. translators: %s: Date
 #: views/metabox-side/infos.php:26
+#, php-format
 msgid "Date: %s"
 msgstr "Date : %s"
 
 #. translators: %d: Number of processed posts
-#: views/metabox-side/infos.php:42 views/metabox-side/infos.php:50
+#: views/metabox-side/infos.php:42 views/metabox-side/infos.php:54
+#, php-format
 msgid "Processed posts: %d"
 msgstr "Publications traités : %d"
 
-#: views/metabox-side/infos.php:62
+#: views/metabox-side/infos.php:70
 msgid "Download the latest log file."
 msgstr "Télécharger le fichier journal le plus récent."
 
 #. translators: %s: Next sync date
-#: views/metabox-side/infos.php:76
+#: views/metabox-side/infos.php:84
+#, php-format
 msgid "Scheduled Next Sync: %s"
 msgstr "Prochaine synchronisation planifiée : %s"
 
@@ -871,21 +891,6 @@ msgstr "Dimanche"
 #: views/metabox-sync.php:78
 msgid "Time"
 msgstr "Horaire"
-
-#: views/metabox-sync.php:85
-msgid "Instant via Webhook (Pro+ version)"
-msgstr "Instantané via Webhook (version Pro+)"
-
-#: views/metabox-sync.php:86
-msgid ""
-"Enables instant synchronization of your content. Using an Airtable "
-"automation, you can choose your own trigger and the connection will be "
-"updated as soon as the webhook url below is called."
-msgstr ""
-"Permet la synchronisation instantanée de votre contenu. En utilisant une "
-"automatisation Airtable, vous pouvez choisir votre propre déclencheur et la "
-"connexion sera mise à jour dès que l’URL du crochet web ci-dessous sera "
-"appelée."
 
 #: views/settings-page.php:29
 msgid "Cache duration (minutes)"
