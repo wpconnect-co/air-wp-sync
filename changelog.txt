@@ -2,7 +2,7 @@
 === Air WP Sync - Airtable to WordPress ===
 
 = 2.9.6 =
-*Release Date: TBD*
+*Release Date: 11th December 2026*
 
 * Compatibility with WordPress 6.9 (now the minimum required version, with Action Scheduler 4.2.0)
 * Feature: All features are now available in the free version: multiple connections, all public built-in post types, post statuses and taxonomies, custom fields and shorter synchronization schedules
