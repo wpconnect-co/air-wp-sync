@@ -80,7 +80,7 @@ class Air_WP_Sync_Metabox_Global_Settings {
 			return array();
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing
-		return array_values( array_filter( array_map( 'sanitize_text_field', array_filter( wp_unslash( $_POST[ $key ] ), 'is_string' ) ), 'strlen' ) );
+		return array_values( array_filter( array_map( 'sanitize_text_field', wp_unslash( $_POST[ $key ] ) ), 'strlen' ) );
 	}
 
 	public function get_airtable_bases() {

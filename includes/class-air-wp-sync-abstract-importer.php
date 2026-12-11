@@ -144,12 +144,16 @@ abstract class Air_WP_Sync_Abstract_Importer {
 	 */
 	public function log( $message, $level = 'log' ) {
 		Air_WP_Sync_Helper::protect_log_dir();
-		$file = fopen( trailingslashit( AIR_WP_SYNC_LOGDIR ) . $this->get_log_file_name(), 'a' );
 		if ( ! is_string( $message ) ) {
-			$message = var_export( $message, true );
+			$message = var_export( $message, true ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export -- Log file content, not a debug output.
 		}
-		fwrite( $file, "\n" . gmdate( 'Y-m-d H:i:s' ) . ' ' . $level . ' :: ' . $message );
-		fclose( $file );
+		// phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_fopen, WordPress.WP.AlternativeFunctions.file_system_operations_fwrite, WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Appending lines to a log file.
+		$file = fopen( trailingslashit( AIR_WP_SYNC_LOGDIR ) . $this->get_log_file_name(), 'a' );
+		if ( $file ) {
+			fwrite( $file, "\n" . gmdate( 'Y-m-d H:i:s' ) . ' ' . $level . ' :: ' . $message );
+			fclose( $file );
+		}
+		// phpcs:enable
 
 		if ( class_exists( 'WP_CLI' ) ) {
 			$method = method_exists( 'WP_CLI', $level ) ? $level : 'log';
@@ -369,6 +373,7 @@ abstract class Air_WP_Sync_Abstract_Importer {
 			\ActionScheduler::store()->cancel_action( $action_id );
 		}
 		// Delete temporary options
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bulk deletion of temporary options, prepared.
 		$wpdb->query(
 			$wpdb->prepare(
 				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",

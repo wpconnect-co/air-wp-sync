@@ -47,7 +47,15 @@
 	</p>
 <?php elseif ( ! empty( $count_processed ) ) : ?>
 	<p>
-		<?php echo esc_html( sprintf( __( 'Processed posts: %d', 'air-wp-sync' ), $count_processed ) ); ?>	
+		<?php
+		echo esc_html(
+			sprintf(
+				/* translators: %d: Number of processed posts */
+				__( 'Processed posts: %d', 'air-wp-sync' ),
+				$count_processed
+			)
+		);
+		?>
 	</p>
 <?php endif; ?>
 

@@ -89,7 +89,7 @@ class Air_WP_Sync_Post_Importer extends Air_WP_Sync_Abstract_Importer {
 
 		// Legacy connections (post type "custom", no longer supported) or removed post types must not create posts of an unregistered type.
 		if ( ! post_type_exists( $this->get_post_type() ) ) {
-			throw new \Exception( __( 'The post type selected for this connection is not available. Please edit the connection and select an existing post type.', 'air-wp-sync' ) );
+			throw new \Exception( __( 'The post type selected for this connection is not available. Please edit the connection and select an existing post type.', 'air-wp-sync' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Caught and logged by the importer.
 		}
 
 		$record = apply_filters( 'airwpsync/import_record_data', $record, $this );
