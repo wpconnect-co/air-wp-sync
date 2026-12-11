@@ -143,10 +143,8 @@ abstract class Air_WP_Sync_Abstract_Importer {
 	 * Log message to file and WPCLI output
 	 */
 	public function log( $message, $level = 'log' ) {
-		if ( ! is_dir( AIR_WP_SYNC_LOGDIR ) ) {
-			wp_mkdir_p( AIR_WP_SYNC_LOGDIR );
-		}
-		$file = fopen( AIR_WP_SYNC_LOGDIR . '/' . sanitize_file_name( (string) $this->infos()->get( 'slug' ) ) . '-' . gmdate( 'Y-m-d' ) . '-' . $this->get_run_id() . '.log', 'a' );
+		Air_WP_Sync_Helper::protect_log_dir();
+		$file = fopen( trailingslashit( AIR_WP_SYNC_LOGDIR ) . $this->get_log_file_name(), 'a' );
 		if ( ! is_string( $message ) ) {
 			$message = var_export( $message, true );
 		}
@@ -157,6 +155,19 @@ abstract class Air_WP_Sync_Abstract_Importer {
 			$method = method_exists( 'WP_CLI', $level ) ? $level : 'log';
 			WP_CLI::$method( $message );
 		}
+	}
+
+	/**
+	 * Returns the name of the current log file.
+	 * The name ends with a hash derived from the site salts, so that it cannot be guessed.
+	 *
+	 * @return string
+	 */
+	protected function get_log_file_name() {
+		$slug = sanitize_file_name( (string) $this->infos()->get( 'slug' ) );
+		$date = gmdate( 'Y-m-d' );
+		$run  = (string) $this->get_run_id();
+		return $slug . '-' . $date . '-' . $run . '-' . substr( wp_hash( $slug . '|' . $date . '|' . $run ), 0, 20 ) . '.log';
 	}
 
 	/**
@@ -186,18 +197,32 @@ abstract class Air_WP_Sync_Abstract_Importer {
 
 
 	/**
-	 * Returns the latest log file URL if any.
+	 * Returns the latest log file name (without path) if any.
 	 *
 	 * @return string|false
 	 */
-	public function get_latest_log_file_url() {
+	public function get_latest_log_file_name() {
 		$log_files = $this->get_log_files( sanitize_file_name( (string) $this->infos()->get( 'slug' ) ) );
 		if ( count( $log_files ) === 0 ) {
 			return false;
 		}
-		$latest_log_file = array_shift( $log_files );
+		return basename( array_shift( $log_files ) );
+	}
 
-		return str_replace( trailingslashit( ABSPATH ), trailingslashit( get_site_url() ), $latest_log_file );
+	/**
+	 * Returns the latest log file URL in the uploads directory if any.
+	 * Direct access to this URL is denied by the web server: use `Air_WP_Sync_Helper::get_log_download_url()` to download a log file from the admin.
+	 *
+	 * @return string|false
+	 */
+	public function get_latest_log_file_url() {
+		$log_file = $this->get_latest_log_file_name();
+		if ( false === $log_file ) {
+			return false;
+		}
+		$upload_dir = wp_upload_dir( null, false );
+
+		return trailingslashit( $upload_dir['baseurl'] ) . 'airwpsync-logs/' . $log_file;
 	}
 
 	/**
@@ -325,6 +350,7 @@ abstract class Air_WP_Sync_Abstract_Importer {
 		$start_date_string = get_option( sprintf( 'airwpsync-%s-run-%s-start-date', $importer_id, $run_id ) );
 		$end_date_string   = gmdate( 'Y-m-d H:i:s' );
 		$latest_log_url    = $this->get_latest_log_file_url();
+		$latest_log_file   = $this->get_latest_log_file_name();
 
 		// Delete any remaining AS actions
 		$action_ids = \ActionScheduler::store()->query_actions(
@@ -361,6 +387,7 @@ abstract class Air_WP_Sync_Abstract_Importer {
 		update_post_meta( $importer_id, 'status', $status );
 		update_post_meta( $importer_id, 'last_error', $error );
 		update_post_meta( $importer_id, 'latest_log_url', $latest_log_url );
+		update_post_meta( $importer_id, 'latest_log_file', $latest_log_file ? $latest_log_file : '' );
 
 		// Save date if success.
 		if ( 'success' === $status ) {

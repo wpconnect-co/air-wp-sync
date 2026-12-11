@@ -16,6 +16,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		add_action( 'wp_ajax_air_wp_sync_trigger_update', array( $this, 'trigger_update' ) );
 		add_action( 'wp_ajax_air_wp_sync_get_progress', array( $this, 'get_progress' ) );
 		add_action( 'wp_ajax_air_wp_sync_cancel_import', array( $this, 'cancel_import' ) );
+		add_action( 'admin_post_airwpsync_download_log', array( 'Air_WP_Sync_Free\Air_WP_Sync_Helper', 'download_log' ) );
 	}
 
 	/**
@@ -203,7 +204,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		$content_ids     = get_post_meta( $importer_id, 'content_ids', true );
 		$count_deleted   = get_post_meta( $importer_id, 'count_deleted', true );
 		$count_processed = get_post_meta( $importer_id, 'count_processed', true );
-		$latest_log_url  = get_post_meta( $importer_id, 'latest_log_url', true );
+		$latest_log_file = get_post_meta( $importer_id, 'latest_log_file', true );
 
 		$last_error   = $forced_error ? $forced_error : ( $importer_id ? get_post_meta( $importer_id, 'last_error', true ) : '' );
 		$errors       = $importer_id ? get_post_meta( $importer_id, 'errors', true ) : array();

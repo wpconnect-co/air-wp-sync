@@ -51,14 +51,14 @@
 	</p>
 <?php endif; ?>
 
-<?php if ( ! empty( $latest_log_url ) ) : ?>
+<?php if ( ! empty( $latest_log_file ) ) : ?>
 	<p>
 		<?php
 		echo wp_kses_post(
 			sprintf(
 				/* translators: %1$s: Download link | %2$s: Download link label */
-				'<a href="%s">%s</a>',
-				esc_url( $latest_log_url ),
+				'<a href="%1$s">%2$s</a>',
+				esc_url( \Air_WP_Sync_Free\Air_WP_Sync_Helper::get_log_download_url( $latest_log_file ) ),
 				__( 'Download the latest log file.', 'air-wp-sync' )
 			)
 		);
