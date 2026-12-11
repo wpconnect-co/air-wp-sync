@@ -27,6 +27,7 @@ class Air_WP_Sync {
 	 * Init plugin
 	 */
 	public function init() {
+		$this->maybe_upgrade();
 		$this->init_services();
 		$this->load_textdomain();
 		$this->setup();
@@ -61,6 +62,44 @@ class Air_WP_Sync {
 
 		// Init Destinations with Formatters
 		do_action( 'airwpsync/register_destination' );
+	}
+
+	/**
+	 * Run the version update routines once, when the plugin has been updated.
+	 * The last version for which routines have been run is stored in the `airwpsync_db_version` option.
+	 */
+	public function maybe_upgrade() {
+		$db_version = get_option( 'airwpsync_db_version', '0' );
+		if ( version_compare( $db_version, AIR_WP_SYNC_VERSION, '>=' ) ) {
+			return;
+		}
+
+		if ( version_compare( $db_version, '2.9.6', '<' ) ) {
+			$this->upgrade_2_9_6();
+		}
+
+		update_option( 'airwpsync_db_version', AIR_WP_SYNC_VERSION );
+	}
+
+	/**
+	 * 2.9.6: the Administrator role is now blacklisted for user connections.
+	 * Existing user connections whose default role is Administrator are flagged, so they keep working.
+	 */
+	protected function upgrade_2_9_6() {
+		$connections = get_posts(
+			array(
+				'post_type'      => 'airwpsync-connection',
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
+				'posts_per_page' => -1,
+				'no_found_rows'  => true,
+			)
+		);
+		foreach ( $connections as $connection ) {
+			$config = json_decode( $connection->post_content, true );
+			if ( is_array( $config ) && 'user' === ( $config['module'] ?? '' ) && 'administrator' === ( $config['default_role'] ?? '' ) ) {
+				update_post_meta( $connection->ID, Air_WP_Sync_User_Helpers::ALLOW_ADMIN_ROLE_META, 1 );
+			}
+		}
 	}
 
 	/**

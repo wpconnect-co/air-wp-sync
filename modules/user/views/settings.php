@@ -14,10 +14,25 @@ if ( ! defined( 'WPINC' ) ) {
 		<td>
 			
 			<select class="regular-text ltr" name="airwpsync::default_role" x-model="config.default_role" x-init="config.default_role = config.default_role || $el.value;">
-				<?php
-					wp_dropdown_roles( get_option( 'default_role' ) );
-				?>
+				<?php foreach ( $roles as $role_slug => $role_details ) : ?>
+					<?php $role_disabled = in_array( strtolower( $role_slug ), $role_blacklist, true ); ?>
+					<option value="<?php echo esc_attr( $role_slug ); ?>" <?php selected( ! $role_disabled && get_option( 'default_role' ) === $role_slug ); ?> <?php disabled( $role_disabled ); ?>><?php echo esc_html( translate_user_role( $role_details['name'] ) ); ?></option>
+				<?php endforeach; ?>
 			</select>
+			<?php if ( in_array( 'administrator', $role_blacklist, true ) ) : ?>
+				<p class="description">
+					<?php
+					echo wp_kses(
+						sprintf(
+							/* translators: %s: name of a WordPress filter, wrapped in a <code> tag. */
+							__( 'Since version 2.9.6, users can no longer be created or updated with the Administrator role. To allow it, use the %s filter.', 'air-wp-sync' ),
+							'<code>airwpsync/user_role_blacklist</code>'
+						),
+						array( 'code' => array() )
+					);
+					?>
+				</p>
+			<?php endif; ?>
 		</td>
 	</tr>
 	<?php
