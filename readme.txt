@@ -3,10 +3,10 @@ Author: WP connect
 Author URI: https://wpconnect.co/
 Contributors: wpconnectco, thomascharbit, vincentdubroeucq
 Tags: airtable, integration, api, automation, synchronization
-Requires at least: 5.7
+Requires at least: 6.9
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.9.5
+Stable tag: 2.9.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,7 +33,7 @@ Since our latest releases, we’ve expanded Air WP Sync with new functionalities
 
 = Create connections to your Airtable tables =
 * Set up as many connections as you want  
-* Publish an unlimited number of connections ([Pro+ Version](https://wpconnect.co/air-wp-sync-plugin/#compare-plans))
+* Publish an unlimited number of connections
 
 = Choose the content format you want to import =
 * Import your contents in your preferred format: articles, pages, etc.
@@ -41,12 +41,12 @@ Since our latest releases, we’ve expanded Air WP Sync with new functionalities
 * Link Airtable columns to WordPress fields  
 
 = Sync your personalized data =
-* Create new custom fields ([Pro+ Version](https://wpconnect.co/air-wp-sync-plugin/#compare-plans))  
+* Create new custom fields  
 * Use specific content formats "Custom Post Types" ([Pro+ Version](https://wpconnect.co/air-wp-sync-plugin/#compare-plans))
 
 = Define synchronization setups =
 * Sync your data manually or automatically  
-* Select update frequency ([Pro+ Version](https://wpconnect.co/air-wp-sync-plugin/#compare-plans))  
+* Select update frequency  
 * Set up synchronization method (add, update, delete)
 
 = Third-party plugins support =
@@ -89,7 +89,7 @@ Air WP Sync plugin uses the Airtable Access token to link columns with fields an
 Not necessarily. Airtable offers a free plan with up to 1000 records per base and 1GB attachments, enough for many projects.
 
 = What do I get with Pro+ version? =  
-- Pro+ adds CPTs, custom fields, unlimited scheduling, ACF, SEO support, and extra power features.  
+- Pro+ adds CPTs, ACF, SEO plugins support, and extra power features.  
 See details: [Compare Plans](https://wpconnect.co/air-wp-sync-plugin/#pricing-plan)
 
 
@@ -103,6 +103,20 @@ Depending on your needs, several paid subscriptions allow you to unlock these li
 = How are my databases synchronized? =
 Once you have defined the synchronization frequency and published your connection, relax: everything is automatic. It is also possible to manually synchronize the connection - whenever you want - using the 'Sync Now' button.
 
+
+== External services ==
+
+This plugin connects to the Airtable API (https://api.airtable.com/v0/), a third-party service provided by Formagrid Inc. (Airtable), to read the content you choose to synchronize with your WordPress website. The plugin does not work without it. It never writes anything to your Airtable bases.
+
+**What it is used for:** listing your Airtable bases, tables, views and fields (Airtable Meta API, `/meta/bases` and `/meta/bases/{baseId}/tables`), and reading the records of the table you connected (`/{baseId}/{tableId}`), including linked records. Files attached to Airtable records (attachments) are downloaded from the file URLs provided by Airtable when you map them to WordPress media.
+
+**What data is sent, and when:**
+* Your Airtable personal access token, sent as an authorization header with every request.
+* The identifiers of the base, table, view and record you selected, and the filters or formula you defined to restrict the records to import.
+* This happens when you set up or edit a connection in the WordPress admin (to load your bases, tables, fields and to check your filters), when you click "Sync Now", and on each scheduled synchronization.
+* No data about your visitors is sent. Data returned by Airtable is stored in your WordPress database as the content you mapped.
+
+This service is provided by Airtable: [Terms of Service](https://www.airtable.com/company/tos) and [Privacy Policy](https://www.airtable.com/company/privacy).
 
 == Screenshots ==
 
@@ -119,9 +133,23 @@ Once you have defined the synchronization frequency and published your connectio
 == Troubleshooting ==
 
 Make sure you have created your databases and Airtable columns names before adding a new connection. If you don't see it, wait 15 minutes. For performance reasons, your Airtable elements are cached for 15 minutes.
-If needed, you can access to logs from a FTP server in this folder: /wp-content/uploads/airwpsync-logs/
+If needed, you can download the latest log file of a connection from the "Actions" box of the connection screen. Log files are stored in /wp-content/uploads/airwpsync-logs/, a folder protected against direct access.
 
 == Support ==
 
 Open a ticket via the [WordPress support forum](https://wordpress.org/support/plugin/air-wp-sync/)
 
+== Source code and build ==
+
+The full source code of this plugin, including the unminified JavaScript sources, is publicly available at https://github.com/wpconnect-co/air-wp-sync
+
+The compiled JavaScript files shipped in `assets/js/` are built from the sources in `assets/src/`:
+
+* `assets/src/filters/` (React app) builds `assets/js/filters/main.js` (connection filters).
+* `assets/src/metabox-mapping/` (React app) builds `assets/js/metabox-mapping/main.js` (fields mapping).
+* `assets/src/air-wp-sync-ui/` (React/TypeScript component library and icons, in `assets/src/air-wp-sync-ui/icons/`) builds `assets/js/air-wp-sync-ui/library/`.
+* `assets/js/admin-page.js` and `modules/*/assets/js/*.js` are not compiled. `assets/js/alpinejs@3.10.2.min.js` is the unmodified minified build of [Alpine.js 3.10.2](https://github.com/alpinejs/alpine).
+
+To build them, run `npm ci && npm run build` in each of the folders above (see the README file of each folder for details; start with `assets/src/air-wp-sync-ui/`, as the other two use it).
+
+PHP dependencies (Action Scheduler) are declared in `composer.json`: run `composer install --no-dev --optimize-autoloader` at the root of the plugin to install them in `vendor/`.

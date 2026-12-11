@@ -65,6 +65,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 
 			// Unlock Action Scheduler, force queue to start now
 			delete_option( 'action_scheduler_lock_async-request-runner' );
+			wp_cache_delete( 'action_scheduler_lock_async-request-runner', 'action_scheduler_locks' );
 
 			wp_send_json_success(
 				array(
