@@ -1,6 +1,6 @@
 {
   "name": "air-wp-sync",
-  "version": "2.9.5",
+  "version": "2.9.6",
   "description": "Swiftly sync Airtable to your WordPress website!",
   "main": "index.js",
   "scripts": {
@@ -16,6 +16,6 @@
     "type": "git",
     "url": "https://github.com/wpconnect-co/air-wp-sync/"
   },
-  "author": "WP Connect",
+  "author": "WP connect",
   "license": "GPL-3.0-or-later"
 }

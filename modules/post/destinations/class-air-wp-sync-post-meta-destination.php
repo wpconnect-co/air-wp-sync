@@ -93,8 +93,8 @@ class Air_WP_Sync_Post_Meta_Destination extends Air_WP_Sync_Abstract_Destination
 			),
 			array(
 				'value'             => 'custom_field',
-				'label'             => __( 'Custom Field... (Pro+ version)', 'air-wp-sync' ),
-				'enabled'           => false,
+				'label'             => __( 'Custom Field...', 'air-wp-sync' ),
+				'enabled'           => true,
 				'allow_multiple'    => true,
 				'supported_sources' => array(
 					'autoNumber',

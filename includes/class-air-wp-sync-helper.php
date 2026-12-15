@@ -175,6 +175,74 @@ class Air_WP_Sync_Helper {
 	}
 
 	/**
+	 * Create the log directory if needed, and make sure it is protected from direct access.
+	 */
+	public static function protect_log_dir() {
+		$dir = trailingslashit( AIR_WP_SYNC_LOGDIR );
+		if ( ! is_dir( $dir ) ) {
+			wp_mkdir_p( $dir );
+		}
+		if ( ! is_dir( $dir ) ) {
+			return;
+		}
+		$protections = array(
+			'index.php'  => "<?php\n// Silence is golden.\n",
+			'.htaccess'  => "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n",
+			'web.config' => "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<configuration>\n<system.webServer>\n<authorization>\n<deny users=\"*\" />\n</authorization>\n</system.webServer>\n</configuration>\n",
+		);
+		foreach ( $protections as $name => $content ) {
+			if ( ! file_exists( $dir . $name ) ) {
+				file_put_contents( $dir . $name, $content ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			}
+		}
+	}
+
+	/**
+	 * Get the admin URL to download a log file.
+	 *
+	 * @param string $file_name Log file name (without path).
+	 * @return string
+	 */
+	public static function get_log_download_url( $file_name ) {
+		$file_name = sanitize_file_name( $file_name );
+		return wp_nonce_url(
+			add_query_arg(
+				array(
+					'action' => 'airwpsync_download_log',
+					'file'   => rawurlencode( $file_name ),
+				),
+				admin_url( 'admin-post.php' )
+			),
+			'airwpsync_download_log_' . $file_name
+		);
+	}
+
+	/**
+	 * Send a log file to the browser, then exit. Hooked on `admin_post_airwpsync_download_log`.
+	 */
+	public static function download_log() {
+		if ( ! current_user_can( apply_filters( 'airwpsync/manage_options_capability', 'manage_options' ) ) ) {
+			wp_die( esc_html__( 'Unauthorized', 'air-wp-sync' ), '', array( 'response' => 403 ) );
+		}
+
+		$file_name = isset( $_GET['file'] ) ? sanitize_file_name( wp_unslash( $_GET['file'] ) ) : '';
+		check_admin_referer( 'airwpsync_download_log_' . $file_name );
+
+		$path = trailingslashit( AIR_WP_SYNC_LOGDIR ) . $file_name;
+		if ( '' === $file_name || '.log' !== substr( $file_name, -4 ) || ! is_file( $path ) ) {
+			wp_die( esc_html__( 'Log file not found.', 'air-wp-sync' ), '', array( 'response' => 404 ) );
+		}
+
+		nocache_headers();
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'X-Content-Type-Options: nosniff' );
+		header( 'Content-Disposition: attachment; filename="' . $file_name . '"' );
+		header( 'Content-Length: ' . filesize( $path ) );
+		readfile( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
+		exit;
+	}
+
+	/**
 	 * Check user access.
 	 *
 	 * @param string $error_key Error key for the response.

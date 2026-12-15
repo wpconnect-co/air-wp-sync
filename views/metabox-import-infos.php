@@ -24,6 +24,6 @@ if ( ! defined( 'WPINC' ) ) {
 </template>
 
 <div id="airwpsync-import-stats">
-	<?php echo $this->get_stats_html( $importer_id ); ?>
+	<?php echo $this->get_stats_html( $importer_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the template. ?>
 </div>
 

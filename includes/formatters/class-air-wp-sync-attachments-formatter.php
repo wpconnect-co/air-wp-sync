@@ -102,7 +102,9 @@ class Air_WP_Sync_Attachments_Formatter {
 	 * Fetch a media using WP core functions
 	 */
 	protected function fetch_media( $url, $filename = null, $desc = null, $post_data = array(), $post_meta = array() ) {
-		require_once ABSPATH . 'wp-admin/includes/admin.php';
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
 
 		if ( empty( $url ) || ! wp_http_validate_url( $url ) ) {
 			return new WP_Error( 'air_wp_sync_fetch_media_invalid_url', 'Invalid URL.' );

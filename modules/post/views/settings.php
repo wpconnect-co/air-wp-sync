@@ -13,10 +13,16 @@ if ( ! defined( 'WPINC' ) ) {
 		</th>
 		<td>
 			<select class="regular-text ltr" name="airwpsync::post_type" x-model="config.post_type" x-init="config.post_type = config.post_type || $el.value;" @change="updateWordPressOptions();">
+				<?php if ( ! empty( $legacy_custom_post_type ) ) : ?>
+					<option value="custom" disabled="disabled"><?php esc_html_e( 'Select a post type...', 'air-wp-sync' ); ?></option>
+				<?php endif; ?>
 				<?php foreach ( $post_types as $post_type ) : ?>
 					<option value="<?php echo esc_attr( $post_type['value'] ); ?>" <?php echo ! $post_type['enabled'] ? 'disabled="disabled"' : ''; ?>><?php echo esc_html( $post_type['label'] ); ?></option>
 				<?php endforeach; ?>
 			</select>
+			<?php if ( ! empty( $legacy_custom_post_type ) ) : ?>
+				<p class="description"><?php esc_html_e( 'This connection was set up to create a new post type, which is no longer supported. Please select an existing post type, otherwise the synchronization will fail.', 'air-wp-sync' ); ?></p>
+			<?php endif; ?>
 		</td>
 	</tr>
 	<tr valign="top">

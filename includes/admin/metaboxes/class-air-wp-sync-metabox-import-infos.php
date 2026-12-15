@@ -16,6 +16,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		add_action( 'wp_ajax_air_wp_sync_trigger_update', array( $this, 'trigger_update' ) );
 		add_action( 'wp_ajax_air_wp_sync_get_progress', array( $this, 'get_progress' ) );
 		add_action( 'wp_ajax_air_wp_sync_cancel_import', array( $this, 'cancel_import' ) );
+		add_action( 'admin_post_airwpsync_download_log', array( 'Air_WP_Sync_Free\Air_WP_Sync_Helper', 'download_log' ) );
 	}
 
 	/**
@@ -49,7 +50,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		check_ajax_referer( 'air-wp-sync-trigger-update', 'nonce' );
 		Air_WP_Sync_Helper::check_ajax_admin_user_access();
 
-		$importer_id = (int) $_POST['importer'] ?? 0;
+		$importer_id = isset( $_POST['importer'] ) ? absint( wp_unslash( $_POST['importer'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above.
 
 		try {
 			$importer = Air_WP_Sync_Helper::get_importer_by_id( $importer_id );
@@ -64,6 +65,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 
 			// Unlock Action Scheduler, force queue to start now
 			delete_option( 'action_scheduler_lock_async-request-runner' );
+			wp_cache_delete( 'action_scheduler_lock_async-request-runner', 'action_scheduler_locks' );
 
 			wp_send_json_success(
 				array(
@@ -88,7 +90,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		check_ajax_referer( 'air-wp-sync-trigger-update', 'nonce' );
 		Air_WP_Sync_Helper::check_ajax_admin_user_access();
 
-		$importer_id = (int) $_POST['importer'] ?? 0;
+		$importer_id = isset( $_POST['importer'] ) ? absint( wp_unslash( $_POST['importer'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above.
 
 		try {
 			$importer = Air_WP_Sync_Helper::get_importer_by_id( $importer_id );
@@ -166,7 +168,7 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		check_ajax_referer( 'air-wp-sync-trigger-update', 'nonce' );
 		Air_WP_Sync_Helper::check_ajax_admin_user_access();
 
-		$importer_id = (int) $_POST['importer'] ?? 0;
+		$importer_id = isset( $_POST['importer'] ) ? absint( wp_unslash( $_POST['importer'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above.
 
 		try {
 			$importer = Air_WP_Sync_Helper::get_importer_by_id( $importer_id );
@@ -203,7 +205,12 @@ class Air_WP_Sync_Metabox_Import_Infos {
 		$content_ids     = get_post_meta( $importer_id, 'content_ids', true );
 		$count_deleted   = get_post_meta( $importer_id, 'count_deleted', true );
 		$count_processed = get_post_meta( $importer_id, 'count_processed', true );
-		$latest_log_url  = get_post_meta( $importer_id, 'latest_log_url', true );
+		$latest_log_file = $importer_id ? get_post_meta( $importer_id, 'latest_log_file', true ) : '';
+		// Connections that last ran before 2.9.6 have no "latest_log_file" meta yet: look for their latest log file.
+		if ( $importer_id && empty( $latest_log_file ) ) {
+			$importer        = Air_WP_Sync_Helper::get_importer_by_id( $importer_id );
+			$latest_log_file = $importer ? $importer->get_latest_log_file_name() : '';
+		}
 
 		$last_error   = $forced_error ? $forced_error : ( $importer_id ? get_post_meta( $importer_id, 'last_error', true ) : '' );
 		$errors       = $importer_id ? get_post_meta( $importer_id, 'errors', true ) : array();

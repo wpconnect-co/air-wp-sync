@@ -13,13 +13,6 @@ namespace Air_WP_Sync_Free;
 class Air_WP_Sync_Admin_Connection {
 
 	/**
-	 * Whether we should display max connection notice.
-	 *
-	 * @var bool
-	 */
-	protected $display_max_connection = false;
-
-	/**
 	 * Constructor
 	 */
 	public function __construct() {
@@ -33,8 +26,6 @@ class Air_WP_Sync_Admin_Connection {
 		add_action( 'wp_insert_post_data', array( $this, 'wp_insert_post_data' ), 10, 2 );
 		add_filter( 'post_updated_messages', array( $this, 'post_updated_messages' ) );
 		add_filter( 'bulk_post_updated_messages', array( $this, 'bulk_post_updated_messages' ), 10, 2 );
-		add_filter( 'redirect_post_location', array( $this, 'redirect_post_location' ), 10, 2 );
-		add_action( 'admin_notices', array( $this, 'admin_notices' ), 10 );
 	}
 
 	/**
@@ -135,24 +126,6 @@ class Air_WP_Sync_Admin_Connection {
 	public function wp_insert_post_data( $data, $postarr ) {
 		if ( 'airwpsync-connection' !== $postarr['post_type'] ) {
 			return $data;
-		}
-
-		// Limit active importers.
-		$post_id = $postarr['ID'] ?? 0;
-
-		if ( ! isset( $data['post_status'] ) || 'publish' === $data['post_status'] ) {
-			$importers = get_posts(
-				array(
-					'post_type'      => 'airwpsync-connection',
-					'post_status'    => 'publish',
-					'posts_per_page' => -1,
-					'post__not_in'   => array( $post_id ),
-				)
-			);
-			if ( count( $importers ) > 0 ) {
-				$data['post_status']          = 'draft';
-				$this->display_max_connection = true;
-			}
 		}
 
 		// Update slug.
@@ -257,43 +230,5 @@ class Air_WP_Sync_Admin_Connection {
 			'baseNotAvailable' => __( 'The base you have previously selected is not available anymore, please check your Airtable token access', 'air-wp-sync' ),
 		);
 		return apply_filters( 'airwpsync/get_l10n_strings', $l10n_strings );
-	}
-
-
-	/**
-	 * Add display max connection parameter to location url
-	 *
-	 * @param  string $location  Original location url.
-	 * @param  int    $post_id Post ID.
-	 * @return  string  $location
-	 */
-	public function redirect_post_location( $location, $post_id ) {
-		if ( $this->display_max_connection ) {
-			$location = add_query_arg( 'display_max_connection', 1, $location );
-			$location = remove_query_arg( 'message', $location );
-		}
-		return $location;
-	}
-
-	/**
-	 * Display max connection mesage if parameter was added
-	 */
-	public function admin_notices() {
-		// phpcs:ignore
-		if ( ! empty( $_GET['display_max_connection'] ) && '1' === $_GET['display_max_connection'] ) {
-			printf(
-				'<div class="%1$s"><p>%2$s</p></div>',
-				esc_attr( 'notice notice-error' ),
-				wp_kses(
-					__( 'Thank you for using the Free Version of our plugin! You already have an active connection. To be able to create as many active connections as you want, <a href="https://wpconnect.co/air-wp-sync-plugin/#compare-plans" target="_blank">Upgrade to Pro+ Version</a>.', 'air-wp-sync' ),
-					array(
-						'a' => array(
-							'href'   => array(),
-							'target' => array(),
-						),
-					)
-				)
-			);
-		}
 	}
 }
